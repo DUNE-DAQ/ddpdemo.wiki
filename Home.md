@@ -1,3 +1,3 @@
 Welcome to the ddpdemo wiki!
 
-[[Meeting minutes|Meeting minutes]]
+[[Notes from meetings|Notes from meetings]]
