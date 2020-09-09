@@ -1,3 +1,10 @@
+09-Sep-2020, Daily meeting, Kurt's notes
+* Adam and Carlos were successful in creating a software working area and building the initial _ddpdemo_ code.
+* It was noted that working in parallel is a little hard at this point because so many of the tasks are related.  Hopefully, that will become less of an issue as we get beyond the first simple demo.
+* Adam will work on the "storage key" (Issue #4)
+* Kurt will work on the "data container" and "data storage interface (Issues #5 and #7)
+* Carlos will work on unit tests for these basic classes (Issue #8)
+* We agreed to use git branches for our work.
 
 08-Sep-2020, Sprint 1 Planning, Kurt's notes
 * 07:30-07:55 CDT; attending: Adam, Carlos, Kurt
