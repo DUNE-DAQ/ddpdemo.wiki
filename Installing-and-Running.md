@@ -2,7 +2,7 @@ Here are instructions for creating a software work area, including this repo, an
 * follow the instructions on the [Compiling and Running page](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running).  Specifically, the commands that you want are the following:
   * log into a computer that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, such as one of the lxplus nodes
   * create a fresh directory to serve as your software work area
-  * `cd <work_area>`
+  * `cd <MyTopDir>`
   * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
   * `chmod +x quick-start.sh`
   * `./quick-start.sh`
@@ -14,3 +14,10 @@ Here are instructions for creating a software work area, including this repo, an
 * `. ./setup_runtime_environment`
 * `daq_application -c QueryResponseCommandFacility -j build/ddpdemo/test/disk_writer_demo.json`
   * enter commands like `configure`, `start`, `stop`, and `quit`
+
+To enable and view TRACE messages:
+* `export TRACE_FILE=<MyTopDir>/log/<username>_dunedaq.trace`
+* run the application to get the TRACE names populated in the TRACE buffer, if needed
+* `tlvls` to view the available TRACE names and their currently enabled levels
+* `tonM -n <TRACE_NAME> <level>` to enable a desired level (e.g. `tonM -n SimpleDiskWriter 15`)
+* `tshow | tdelta -ct 1` to view the TRACE messages (in reverse order, with human-readable timestamps)
