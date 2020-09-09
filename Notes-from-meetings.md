@@ -1,6 +1,7 @@
 09-Sep-2020, Daily meeting, Kurt's notes
 * Adam and Carlos were successful in creating a software working area and building the initial _ddpdemo_ code.
 * It was noted that working in parallel is a little hard at this point because so many of the tasks are related.  Hopefully, that will become less of an issue as we get beyond the first simple demo.
+* We talked a bit about what the "storage key" will be used for.  (For example, creating the Group & Dataset names in an HDF5 file.)
 * Adam will work on the "storage key" (Issue #4)
 * Kurt will work on the "data container" and "data storage interface (Issues #5 and #7)
 * Carlos will work on unit tests for these basic classes (Issue #8)
