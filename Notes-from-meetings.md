@@ -1,3 +1,8 @@
+10-Sep-2020, Daily meeting, Kurt's notes
+* Adam described his StorageKey class; I described the KeyedDataBlock class
+* We agreed that we will merge the code that we have created so far into the _develop_ branch.  We will use the Pull Request model.  Adam will move the StorageKey header file to the include/ddpdemo directory and then create the PR.  Carlos will look at the changes, approve the PR, and merge the code to _develop_.  Then, I will pull the StorageKey class into the _feature/Issue5_DataBlock_ branch, test the changes, create a PR, and Carlos will verify, approve, and merge.  Ditto for the creation of the DataStore class on the _feature/Issue7_DataStore_ branch.
+* We will talk tomorrow about the next step, the HDF5DataStore class.
+
 09-Sep-2020, Daily meeting, Kurt's notes
 * Adam and Carlos were successful in creating a software working area and building the initial _ddpdemo_ code.
 * It was noted that working in parallel is a little hard at this point because so many of the tasks are related.  Hopefully, that will become less of an issue as we get beyond the first simple demo.
