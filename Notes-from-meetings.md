@@ -1,3 +1,9 @@
+14-Sep-2020, Daily meeting, Kurt's notes
+* Adam mentioned that he also was unsuccessful in his attempts to include the HighFive library in our _ddpdemo_ builds.  I will ask Pengfei and John about this, and then Adam will work on the HDF5DataStore class.
+* I described a little about Carlos' and my discussion about ERS/TRACE messages, and Adam asked about keeping both types in the code.  That is desirable, in my opinion, to demonstrate how each type works.
+* I also described a little about my idea for a set of cooperating demo apps that write several HDF5 data files, read them in, and write out a single file.
+* We talked about the possibility of a presentation at this week's Dataflow working group meeting, in the spirit of a stakeholders meeting.  Adam liked this idea.  I will work on the slides.
+
 11-Sep-2020, Daily meeting, Kurt's notes
 * Carlos asked about the difference between ERS and TRACE messages.  I explained about the 'logging' and 'debugging' focus of each.
 * We talked a little about different types of tests.  Carlos will look at some unit tests for ddpdemo.
