@@ -1,3 +1,10 @@
+11-Sep-2020, Daily meeting, Kurt's notes
+* Carlos asked about the difference between ERS and TRACE messages.  I explained about the 'logging' and 'debugging' focus of each.
+* We talked a little about different types of tests.  Carlos will look at some unit tests for ddpdemo.
+* The build environment was broken at the time of the meeting.  I talked with Pengfei, and learned that we need to add the following line to our setup_build_environment script:
+  * `. /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup`
+* Once the build environment is working again, the Pull Request for feature/Issue7_DataStore will be ready to review.  I added a simple DataStore implementation to verify that the interface class compiles.
+
 10-Sep-2020, Daily meeting, Kurt's notes
 * Adam described his StorageKey class; I described the KeyedDataBlock class
 * We agreed that we will merge the code that we have created so far into the _develop_ branch.  We will use the Pull Request model.  Adam will move the StorageKey header file to the include/ddpdemo directory and then create the PR.  Carlos will look at the changes, approve the PR, and merge the code to _develop_.  Then, I will pull the StorageKey class into the _feature/Issue5_DataBlock_ branch, test the changes, create a PR, and Carlos will verify, approve, and merge.  Ditto for the creation of the DataStore class on the _feature/Issue7_DataStore_ branch.
