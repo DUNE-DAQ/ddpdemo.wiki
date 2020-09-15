@@ -1,3 +1,8 @@
+15-Sep-2020, Daily meeting, Kurt's notes
+* Adam has a preliminary HDF5DataStore class that writes a dummy value to an HDF5 Attribute in a file with a hard-coded path.  We talked about writing the fake data to an HDF5 DataSet, to match what was done with the protoDUNE SP long-readout-window data.  He will continue filling in the details of this class, including fetching the file path and filename pattern from JSON configuration parameters.
+* Carlos is learning about the Boost unit test framework and will work on an example unit once he is ready.
+* I've worked on draft slides for the presentation of our _ddpdemo_ work at the DFWG meeting tomorrow.  I'll send around a preliminary copy for comments.
+
 14-Sep-2020, Daily meeting, Kurt's notes
 * Adam mentioned that he also was unsuccessful in his attempts to include the HighFive library in our _ddpdemo_ builds.  I will ask Pengfei and John about this, and then Adam will work on the HDF5DataStore class.
 * I described a little about Carlos' and my discussion about ERS/TRACE messages, and Adam asked about keeping both types in the code.  That is desirable, in my opinion, to demonstrate how each type works.
