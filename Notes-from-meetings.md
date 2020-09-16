@@ -1,3 +1,10 @@
+16-Sep-2020, Stakeholder Presentation at DFWG meeting, Kurt's notes
+* Here's a link to the Indico agenda that has the presentation (uploaded with comments after the meeting):  [https://indico.fnal.gov/event/45617](https://indico.fnal.gov/event/45617)
+* Listeners didn't immediately understand what I was talking about regarding an "interface" to different storage technologies.  I/we simply meant a software interface that would allow a single software entity to talk to a single storage &lt;unit&gt; while allowing different technologies to be selected at configuration time.  Listeners wondered whether we were talking about a broker that would support multi-threaded or multi-process access to a single data storage &lt;unit&gt; (e.g. a single HDF5 file).  It probably would have been helpful to have some diagrams that showed different use cases.  For example,
+  * a single DAQProcess with 2 DAQModules, each talking to different storage &lt;units&gt; (e.g. different HDF5 files)
+  * a single DAQProcess with 2 DAQModules, both of which talking to the same storage &lt;unit&gt; and therefore needing some sort of Broker DAQProcess to manage the access to the storage &lt;unit&gt;
+  * two DAQProcesses, each with a single DAQModule, both of which need to access the same storage &lt;unit&gt;, and therefor need some sort of Broker process to manage that access
+
 16-Sep-2020, Daily meeting, Kurt's notes
 * Adam mentioned that he made a change to the HDF5DataStore class to move the passing of the configuration parameters into constructor arguments, as we discussed yesterday on Slack.  He will work on writing the data to the HDF5 file next.
 * Carlos has made progress on the unit tests and will commit those and create a pull request when he has a chance.
