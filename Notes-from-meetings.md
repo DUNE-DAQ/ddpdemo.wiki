@@ -1,3 +1,10 @@
+16-Sep-2020, Daily meeting, Kurt's notes
+* Adam mentioned that he made a change to the HDF5DataStore class to move the passing of the configuration parameters into constructor arguments, as we discussed yesterday on Slack.  He will work on writing the data to the HDF5 file next.
+* Carlos has made progress on the unit tests and will commit those and create a pull request when he has a chance.
+* We talked a bit about the draft slides that I prepared for the DFWG meeting later today.  Carlos and Adam suggested that I mention that they are finding the development process a good way to learn about the _appfwk_ and other aspects of the DUNE DAQ SW environment.
+* In response to questions from me, Adam proposed that we finish Sprint 1 this Friday and that we talk tomorrow about what the goals of the second Sprint should be (once we've heard feedback at the DFWG meeting during my presentation).  It seemed reasonable to the three of us that we might start the second Sprint next week.
+* [A thought after the meeting - it would be good to have instructions on the Wiki page for checking out and running the result of Sprint 1, so that anyone can try it out, if they want.]
+
 15-Sep-2020, Daily meeting, Kurt's notes
 * Adam has a preliminary HDF5DataStore class that writes a dummy value to an HDF5 Attribute in a file with a hard-coded path.  We talked about writing the fake data to an HDF5 DataSet, to match what was done with the protoDUNE SP long-readout-window data.  He will continue filling in the details of this class, including fetching the file path and filename pattern from JSON configuration parameters.
 * Carlos is learning about the Boost unit test framework and will work on an example unit once he is ready.
