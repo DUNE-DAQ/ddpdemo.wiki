@@ -4,7 +4,7 @@
   * a single DAQProcess with 2 DAQModules, each talking to different storage &lt;units&gt; (e.g. different HDF5 files)
   * a single DAQProcess with 2 DAQModules, both of which talking to the same storage &lt;unit&gt; and therefore needing some sort of Broker DAQProcess to manage the access to the storage &lt;unit&gt;
   * two DAQProcesses, each with a single DAQModule, both of which need to access the same storage &lt;unit&gt;, and therefor need some sort of Broker process to manage that access
-  * these use cases could have been used to demonstrate that the same software interface would be used in all of them at the point where the DAQModules talking to separate &lt;units&gt; or the Brokers were talking to the storage.
+  * these use cases could have been used to demonstrate that the same software interface would be used in all of them at the point where the DAQModules or Brokers talk to separate storage &lt;units&gt;.
 * When we talked about the simple interface for specifying a location in memory to be written to storage, Brett recommended that we consider code generation for handling the serialization that will be needed in the software layer(s) on top of the simple _write bytes_ layer. He recommended that the DAQ software development use a common serialization scheme.  He volunteered to help with serialization in this demo work, when we get to that point.
 * When we talked about the ability for the _KeyedDataStore_ to handle both owned and un-owned memory, it was pointed out that maybe we are making this more complicated than it needs to be.  We should look into whether simply copying the data (and therefore making the KeyedDataStore interface and implementation simpler) would be sufficiently performant.
 
