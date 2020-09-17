@@ -1,6 +1,16 @@
 17-Sep-2020, Daily meeting, Kurt's notes
 * We talked briefly about the feedback from the presentation at the DFWG meeting yesterday.  It was pointed out that the source/sink classes were felt to *not* be needed (I added a note to the summary below), and it was asked whether we have received feedback from Alessandro (not yet, I will ask).
 * Adam asked about traditional event building vs. distributed file writing.  Both are still on the table, but clearly, we're investigating the latter quite seriously with the demos that we are working on.
+* Adam has thought about the big picture and suggested a realistic demo
+  * this would include components like the following:
+    * an app that would write out fake data fragments in a simple format, e.g. binary.  This app would mimic the behavior of an Upstream DAQ readout app, and it could be written in Python (a file generator Python script).
+    * a Dispatcher or EventBuilder app that would read in the various fragments and write out a fully-assembled event in HDF5.
+  * We should definitely include this in our plans.  We talked about the possibility of creating a BinaryFileDataStore class to handle in the reading of the fragments and the desire to have a `read()` method in the existing HDF5DataStore class for a couple of reasons: for completeness, and because the DataStore interface will require it (since we expect that the `read()` method in the DataStore interface will be pure virtual, which will require that all child classes implement it).
+* Carlos is finding the Boost unit test framework to be more complicated than expected, but he still expects to have sample unit tests soon.
+* Adam talked a little bit about the code that he will write next in the HDF5DataStore, and I sent him an example of writing from a memory block to an HDF5 DataSet using a HighFive routine.
+* I said that I would ask Brett for the link to ZIO that he mentioned yesterday (he sent that info in the meantime).
+* I will create more 'Product Backlog' and 'Sprint Planning' cards on our Scrum Board to help us organize the information and tasks that we can consider for the next Sprint.
+
 
 16-Sep-2020, Stakeholder Presentation at DFWG meeting, Kurt's notes
 * Here's a link to the Indico agenda page that has the presentation (which was re-uploaded with comments after the meeting):  [https://indico.fnal.gov/event/45617](https://indico.fnal.gov/event/45617)
