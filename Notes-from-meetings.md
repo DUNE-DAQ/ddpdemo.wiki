@@ -1,3 +1,7 @@
+17-Sep-2020, Daily meeting, Kurt's notes
+* We talked briefly about the feedback from the presentation at the DFWG meeting yesterday.  It was pointed out that the source/sink classes were felt to *not* be needed (I added a note to the summary below), and it was asked whether we have received feedback from Alessandro (not yet, I will ask).
+* Adam asked about traditional event building vs. distributed file writing.  Both are still on the table, but clearly, we're investigating the latter quite seriously with the demos that we are working on.
+
 16-Sep-2020, Stakeholder Presentation at DFWG meeting, Kurt's notes
 * Here's a link to the Indico agenda page that has the presentation (which was re-uploaded with comments after the meeting):  [https://indico.fnal.gov/event/45617](https://indico.fnal.gov/event/45617)
 * Listeners didn't immediately understand what I was talking about regarding an "interface" to different storage technologies.  I/we simply meant a **software** interface that would allow a single software entity to talk to a single storage &lt;unit&gt; while allowing different technologies to be selected at configuration time.  Listeners wondered whether we were talking about a broker that would support multi-threaded or multi-process access to a single data storage &lt;unit&gt; (e.g. a single HDF5 file, which is not thread-safe without doing some work).  It probably would have been helpful to have some diagrams that showed different use cases.  For example,
@@ -7,7 +11,7 @@
   * these use cases could have been used to demonstrate that the same software interface would be used in all of them at the point where the DAQModules or Brokers talk to separate storage &lt;units&gt;.
 * When we talked about the simple interface for specifying a location in memory to be written to storage, Brett recommended that we consider code generation for handling the serialization that will be needed in the software layer(s) on top of the simple _write bytes_ layer. He recommended that the DAQ software development use a common serialization scheme.  He volunteered to help with serialization in this demo work, when we get to that point.
 * When we talked about the ability for the _KeyedDataStore_ to handle both owned and un-owned memory, it was pointed out that maybe we are making this more complicated than it needs to be.  We should look into whether simply copying the data (and therefore making the KeyedDataStore interface and implementation simpler) would be sufficiently performant.
-* John Freeman voted for *not* having separate Source and Sink classes.
+* In response to our question about whether DataStore wrapper classes are needed for read and write operations (similar to the DAQSource and DAQSink classes for Queue in _appfwk_), John Freeman voted no, and there weren't any other comments from the group.
 
 16-Sep-2020, Daily meeting, Kurt's notes
 * Adam mentioned that he made a change to the HDF5DataStore class to move the passing of the configuration parameters into constructor arguments, as we discussed yesterday on Slack.  He will work on writing the data to the HDF5 file next.
