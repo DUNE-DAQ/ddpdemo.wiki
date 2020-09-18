@@ -1,3 +1,10 @@
+18-Sep-2020, Daily meeting, Kurt's notes
+* Adam has spent some time looking into memset and std::fill; these may be useful later. There is already some code in SimpleDiskWriter.cpp to populate the fake event data with incrementing integers.
+* Adam asked if Brett's ZIO email and pointers were in the spirit of traditional event building.  I wasn't sure, but I will take a look.  (My initial guess is that they are more in the spirit of having a Broker process in front of HDF5 files.)
+* We talked briefly about the next Sprint [adding more developers? (not yet); more opportunities for parallel work].
+* I offered to help with the HDF5DataStore class, if needed.
+* Carlos was unable to attend, but hopes to make progress on the unit tests by the Monday daily meeting.
+
 17-Sep-2020, Daily meeting, Kurt's notes
 * We talked briefly about the feedback from the presentation at the DFWG meeting yesterday.  It was pointed out that the source/sink classes were felt to *not* be needed (I added a note to the summary below), and it was asked whether we have received feedback from Alessandro (not yet, I will ask).
 * Adam asked about traditional event building vs. distributed file writing.  Both are still on the table, but clearly, we're investigating the latter quite seriously with the demos that we are working on.
