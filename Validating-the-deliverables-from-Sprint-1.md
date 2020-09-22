@@ -1,6 +1,6 @@
 22-Sep-2020, Kurt, Adam, and Carlos - This page is intended to provide the instructions that will allow anyone to validate the deliverables that we produced in our first Sprint working on the _ddpdemo_.  
 
-The deliverables are the following:
+The deliverables were the following:
 * a simple application (based on the DUNE DAQ _appfwk_) that periodically generates fake data and writes it to an HDF5 file (the `DiskWriterDemo`)
 * unit tests that verify the behavior of several of the classes that are used in the `DiskWriterDemo`
 
@@ -14,6 +14,16 @@ Here are the steps for creating the software area and building the code:
 * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
 * `chmod +x quick-start.sh`
 * `./quick-start.sh`
+* **Important note**: add the following lines to the `setup_build_environment` script that has been generated in `<MyTopDir>`:
+
+<pre>
+8d7
+< . /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
+31,32d29
+< setup_returns=$setup_returns"$? "
+< setup highfive v2_2_2 -q e19:prof
+</pre>
+
 * `. ./setup_build_environment`  # Only needs to be done once in a given shell
 * `./build_daq_software.sh --install`
 * `git clone https://github.com/DUNE-DAQ/ddpdemo.git`
