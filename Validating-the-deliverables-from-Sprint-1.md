@@ -17,11 +17,12 @@ Here are the steps for creating the software area and building the code:
 * **Important note**: add the following lines to the `setup_build_environment` script that has been generated in `<MyTopDir>`:
 
 <pre>
-8d7
-< . /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
-31,32d29
-< setup_returns=$setup_returns"$? "
-< setup highfive v2_2_2 -q e19:prof
+7a8
+> . /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
+30a32,34
+> setup highfive v2_2_2 -q e19:prof
+> setup_returns=$setup_returns"$? "
+>
 </pre>
 
 * `. ./setup_build_environment`  # Only needs to be done once in a given shell
