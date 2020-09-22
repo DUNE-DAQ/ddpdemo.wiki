@@ -13,7 +13,7 @@ Here are instructions for creating a software work area, including this repo, an
 * `./build_daq_software.sh --pkgname ddpdemo`
 * `. ./setup_runtime_environment`
 * `daq_application -c QueryResponseCommandFacility -j build/ddpdemo/test/disk_writer_demo.json`
-  * enter commands like `configure`, `start`, `stop`, and `quit`
+  * enter commands `configure`, `start`, `stop`, and `quit`
 
 To enable and view TRACE messages:
 * `export TRACE_FILE=<MyTopDir>/log/<username>_dunedaq.trace`
