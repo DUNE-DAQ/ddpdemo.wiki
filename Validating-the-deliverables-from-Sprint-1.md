@@ -29,12 +29,6 @@ Here are the steps for running the `DiskWriterDemo`:
 * `daq_application -c QueryResponseCommandFacility -j ddpdemo/test/disk_writer_demo.json`
   * enter commands `configure`, `start`, `stop`, and `quit`
 
-To validate the data that was written to the HDF5 file, you can run `h5dump demo.hdf5` from `<MyTopDir>` and check that there are N top-level Groups with names 1..N (where N is the number of fake events that were created between the times that you commanded the application to `start` and `stop`.
+To validate the data that was written to the HDF5 file, you can run `h5dump demo.hdf5` from `<MyTopDir>` and check that there are N top-level Groups with names 1..N (where N is the number of fake events that were created between the times that you commanded the application to `start` and `stop`).  The DataSets within the high-level Groups should have `4 times M` bytes, where M is the configured number of `nIntsPerFakeEvent` in `ddpdemo/test/disk_writer_demo.json`, the first byte should have value `1`, and every fourth byte after that should have incrementing integers (2, 3, etc.)
 
-To enable and view TRACE messages:
-* `export TRACE_FILE=<MyTopDir>/log/<username>_dunedaq.trace`
-* run the application to get the TRACE names populated in the TRACE buffer, if needed
-* `tlvls` to view the available TRACE names and their currently enabled levels
-* `tonM -n <TRACE_NAME> <level>` to enable a desired level (e.g. `tonM -n SimpleDiskWriter 15`)
-* re-run the application to get the TRACE messages stored in the TRACE buffer
-* `tshow | tdelta -ct 1` to view the TRACE messages (in reverse order, with human-readable timestamps)
+To run the unit tests, you can run `./build_daq_software.sh --pkgname ddpdemo --unittest` from `<MyTopDir>` and verify that all tests pass.
