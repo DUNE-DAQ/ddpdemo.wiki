@@ -28,4 +28,4 @@ Here are the steps for running the `DiskWriterDemo`:
 
 To validate the data that was written to the HDF5 file, you can run `h5dump demo.hdf5` from `<MyTopDir>` and check that there are N top-level Groups with names 1..N (where N is the number of fake events that were created between the times that you commanded the application to `start` and `stop`).  The DataSets within the high-level Groups should have `4 times M` bytes, where M is the configured number of `nIntsPerFakeEvent` in `ddpdemo/test/disk_writer_demo.json`, the first byte should have value `1`, and every fourth byte after that should have incrementing integers (2, 3, etc.)
 
-To run the unit tests, you can run `./build_daq_software.sh --pkgname ddpdemo --unittest` from `<MyTopDir>` and verify that all tests pass.
+To run the unit tests, you can use `./build_daq_software.sh --pkgname ddpdemo --unittest` from `<MyTopDir>` and verify that all tests pass.
