@@ -9,22 +9,27 @@ The deliverables are the following:
 
 The instructions for setting up a software area to run the `DiskWriterDemo` are very similar to the [Installing and Running](https://github.com/DUNE-DAQ/ddpdemo/wiki/Installing-and-Running) instructions for this project and borrow heavily from the instructions for [Compiling and Running the appfwk](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running).
 
-Here are the steps for creating the software area:
+Here are the steps for creating the software area and building the code:
 
- * log into a computer that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, such as one of the lxplus nodes
-  * create a fresh directory to serve as your software work area
-  * `cd <MyTopDir>`
-  * `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
-  * `chmod +x quick-start.sh`
-  * `./quick-start.sh`
-  * `. ./setup_build_environment`  # Only needs to be done once in a given shell
-  * `./build_daq_software.sh --install`
+* log into a computer that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, such as one of the lxplus nodes
+* create a fresh directory to serve as your software work area
+* `cd <MyTopDir>`
+* `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
+* `chmod +x quick-start.sh`
+* `./quick-start.sh`
+* `. ./setup_build_environment`  # Only needs to be done once in a given shell
+* `./build_daq_software.sh --install`
 * `git clone https://github.com/DUNE-DAQ/ddpdemo.git`
 * `. ./setup_build_environment`  # Only needs to be done once in a given shell
 * `./build_daq_software.sh --pkgname ddpdemo`
+
+Here are the steps for running the `DiskWriterDemo`:
+
 * `. ./setup_runtime_environment`
-* `daq_application -c QueryResponseCommandFacility -j build/ddpdemo/test/disk_writer_demo.json`
-  * enter commands like `configure`, `start`, `stop`, and `quit`
+* `daq_application -c QueryResponseCommandFacility -j ddpdemo/test/disk_writer_demo.json`
+  * enter commands `configure`, `start`, `stop`, and `quit`
+
+To validate the data that was written to the HDF5 file, you can run `h5dump demo.hdf5` from `<MyTopDir>` and check that there are N top-level Groups with names 1..N (where N is the number of fake events that were created between the times that you commanded the application to `start` and `stop`.
 
 To enable and view TRACE messages:
 * `export TRACE_FILE=<MyTopDir>/log/<username>_dunedaq.trace`
