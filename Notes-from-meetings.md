@@ -1,3 +1,10 @@
+22-Sep-2020, Daily meeting, Kurt's notes
+* Adam has looked into the _HighFive::write_raw()_ method, and that does seem to be the right one to use.  We agreed to stick with _char*_ for the write interface method, for now, in the interest of finishing things up.  And, to stay with the generation of incrementing integers in SimpleDiskWriter.  Adam will change _HDF5DataStore::write()_ to use _HighFive::write_raw()_.
+* Carlos has recovered from a messed-up shell environment (actually _screen_), in which he couldn't build.  He expects to finish the two unit tests that we want to include in this Sprint in the next 24 hours.
+
+21-Sep-2020, Daily meeting, Kurt's notes
+* Adam changed the _DataStore::write()_ interface to use _char*_ instead of _uint8_t*_ based on his prior experience.  And, changed SimpleDiskWriter to write a block of 10k bytes filled with 'X's.  The latest HDF5DataStore code is on the _HDF5_layer_ branch.
+
 18-Sep-2020, Daily meeting, Kurt's notes
 * Adam has spent some time looking into memset and std::fill; these may be useful later. (There is already some code in SimpleDiskWriter.cpp to populate the fake event data with incrementing integers.)
 * Adam asked if Brett's ZIO email and pointers were in the spirit of traditional event building.  I wasn't sure, but I will take a look.  (My initial guess is that they are more in the spirit of having a Broker process in front of HDF5 files.)
