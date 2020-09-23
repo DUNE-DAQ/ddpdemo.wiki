@@ -1,3 +1,6 @@
+23-Sep-2020, Sprint 1 Retrospective meeting, Kurt's notes
+* Please see [the PDF of the slides and notes from our discussion](https://github.com/DUNE-DAQ/ddpdemo/files/5268694/DDPDemo_Sprint1_RetrospectiveNotes_KAB_23Sep2020.pdf).
+
 22-Sep-2020, Daily meeting, Kurt's notes
 * Adam has looked into the _HighFive::write_raw()_ method, and that does seem to be the right one to use.  We agreed to stick with _char*_ for the write interface method, for now, in the interest of finishing things up.  And, to stay with the generation of incrementing integers in SimpleDiskWriter.  Adam will change _HDF5DataStore::write()_ to use _HighFive::write_raw()_.
 * Carlos has recovered from a messed-up shell environment (actually _screen_), in which he couldn't build.  He expects to finish the two unit tests that we want to include in this Sprint in the next 24 hours.
