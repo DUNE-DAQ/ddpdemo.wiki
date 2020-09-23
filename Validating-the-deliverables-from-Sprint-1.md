@@ -2,7 +2,7 @@
 
 The deliverables were the following:
 * a simple application (based on the DUNE DAQ _appfwk_) that periodically generates fake data and writes it to an HDF5 file (the `DiskWriterDemo`)
-* unit tests that verify the behavior of several of the classes that are used in the `DiskWriterDemo`
+* an example unit test that verifies the behavior of one of the classes that are used in the `DiskWriterDemo`
 
 The instructions for setting up a software area to run the `DiskWriterDemo` are very similar to the [Installing and Running](https://github.com/DUNE-DAQ/ddpdemo/wiki/Installing-and-Running) instructions for this project and borrow heavily from the instructions for [Compiling and Running the appfwk](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running), but they have a couple of extra steps and are explicitly listed below for easy reference.
 
