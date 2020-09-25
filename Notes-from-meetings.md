@@ -1,3 +1,7 @@
+25-Sep-2020, Sprint 2 Planning meeting, Kurt's notes
+
+24-Sep-2020, Sprint 2 Planning meeting, Kurt's notes
+
 23-Sep-2020, Sprint 1 Retrospective meeting, Kurt's notes
 * Please see [the PDF of the slides and notes from our discussion](https://github.com/DUNE-DAQ/ddpdemo/files/5268694/DDPDemo_Sprint1_RetrospectiveNotes_KAB_23Sep2020.pdf).
 
