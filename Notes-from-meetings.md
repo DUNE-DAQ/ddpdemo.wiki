@@ -1,8 +1,11 @@
 25-Sep-2020, Sprint 2 Planning meeting, Kurt's notes
-* Please see [the PDF of the slides and notes from our discussion](https://github.com/DUNE-DAQ/ddpdemo/files/5283330/ddpdemo_Sprint2_SecondDiscussion.pdf).
+* Please see [the PDF of the slides and notes from our discussion](https://github.com/DUNE-DAQ/ddpdemo/files/5283330/ddpdemo_Sprint2_SecondDiscussion.pdf).  Unfortunately, these are a little scattered, and I haven't made a good distinction between what was prepared beforehand and what was added during the meeting.  So, they are included mainly as an internal reference.
+* Adam suggested, and we all agreed, that it is worthwhile to continue the planning discussions for at least one more meeting so that we have a good basis of understanding for what we choose to work on in Sprint 2.
+* To give a sense of what we've discussed and decided upon so far, I'll copy a snippet of text from the slides that we used today:
+  * "Thinking about a possible longer-term model of reading data out of an ObjectStore and writing it to HDF5 files makes me think that we should have 2 HDF5DataStore instances in the CombinerDemo that we are thinking about, that those two instances would deal with the input and output files in two separate directories, the getExistingKeys() method would return identical results whether a directory has N files with one fragment per file or 1 file with all N fragments stored in the same ‘event’ file, and we need some way to specify to the HDF5DataStore::write() method how to package the data (e.g. all N fragments in one ‘event’ file)."
 
 24-Sep-2020, Sprint 2 Planning meeting, Kurt's notes
-* Please see [the PDF of the slides and notes from our discussion](https://github.com/DUNE-DAQ/ddpdemo/files/5283325/ddpdemo_Sprint2_InitialDiscussion.pptx).
+* Please see [the PDF of the slides and notes from our discussion](https://github.com/DUNE-DAQ/ddpdemo/files/5283351/ddpdemo_Sprint2_InitialDiscussion.pdf).
 
 23-Sep-2020, Sprint 1 Retrospective meeting, Kurt's notes
 * Please see [the PDF of the slides and notes from our discussion](https://github.com/DUNE-DAQ/ddpdemo/files/5268694/DDPDemo_Sprint1_RetrospectiveNotes_KAB_23Sep2020.pdf).
