@@ -1,6 +1,6 @@
 28-Sep-2020, Sprint 2 Planning meeting, Kurt's notes
 * Carlos and Kurt talked through [these slides](https://github.com/DUNE-DAQ/ddpdemo/files/5298743/ddpdemo_Sprint2_ThirdDiscussion.pdf).
-* We will think more about the design and talk with Adam on Tuesday.
+* We will think more about the design, send questions on Slack, and talk with Adam on Tuesday.
 
 25-Sep-2020, Sprint 2 Planning meeting, Kurt's notes
 * Please see [the PDF of the slides and notes from our discussion](https://github.com/DUNE-DAQ/ddpdemo/files/5283330/ddpdemo_Sprint2_SecondDiscussion.pdf).  Unfortunately, these are a little scattered, and I haven't made a good distinction between what was prepared beforehand and what was added during the meeting.  So, they are included mainly as an internal reference.
