@@ -1,7 +1,22 @@
 05-Oct-2020, Daily meeting, Kurt's notes
-* Carlos is working on an HDF5DataReader class, in which he will work out how to reads.  (We will want to merge this into HDF5DataStore, when the time is right.)  And, he is looking at the HighFive classes.
+* Carlos is working on an HDF5DataReader class, in which he will work out how to implement reads.  (We will want to merge this into HDF5DataStore, when the time is right.)  And, he is looking at the HighFive classes.
 * Adam is working on the `write()` method and is having a little trouble writing multiple DataSets within one Group.  He is focusing on event-based HDF5 files at the moment.
 * I mentioned my question about zero-padding the EventID that is used as the top-level group in our HDF5 files (easier for people to understand when "11" is displayed after "2", rather than before).  And, my question about the HDF5 file open flags (I needed to remove the Truncate flag).  
+* After some discussion, I withdrew my second question somewhat, because there will likely need to be file open & close calls in the write and read methods.  This is based on the fact that our initial user code will look like the following:
+
+```
+GeneratorDemo:
+
+<create the HDF5Datastore>
+// something like "DataStore ds = new HDF5DataStore(<args>)"
+
+loop
+  - create a new fake fragment 
+  - write that one fragment with something like "ds->write(keyedDataBlock)"
+endloop
+
+// We won't have a way to indicate that files should be opened or closed via the DataStore interface, so the HDF5DataStore write (and read) methods will need to take care of that.
+```
 
 
 02-Oct-2020, Daily meeting, Kurt's notes
