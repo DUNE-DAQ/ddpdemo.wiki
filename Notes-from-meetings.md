@@ -1,3 +1,15 @@
+02-Oct-2020, Daily meeting, Kurt's notes
+* Branch names - descriptive is good, but we don't have a standard pattern that we're using
+* Carlos and I talked about our read() and getAllExistingKeys() work - we have branches on which we're starting to put changes; we agreed that we would start with reading in demo.hdf5 file from Sprint 1
+* Carlos has looked through Brett's "void*" email and is thinking about ways that we might change KeyedDataBlock
+* We talked a bit about incorporating existing, independent development.  A balance between defining (and explaining) the need and learning about the features of an external package seems best ("in manageable-sized steps" would be my addition).
+
+01-Oct-2020
+
+30-Sep-2020
+
+29-Sep-2020
+
 28-Sep-2020, Sprint 2 Planning meeting, Kurt's notes
 * Carlos and Kurt talked through [these slides](https://github.com/DUNE-DAQ/ddpdemo/files/5298743/ddpdemo_Sprint2_ThirdDiscussion.pdf).
 * We will think more about the design, send questions on Slack, and talk with Adam on Tuesday.
