@@ -18,6 +18,8 @@ endloop
 // We won't have a way to indicate that files should be opened or closed via the DataStore interface, so the HDF5DataStore write (and read) methods will need to take care of that.
 ```
 
+* As part this discussion, we talked about future `write()` methods that will take more than one fragment as an argument and can do efficient things with the writing. 
+   * e.g. `write(std::vector<KeyedDataBlock>)` and `write(std::map<EventID, std::vector<KeyedDataBlock>>)`
 
 02-Oct-2020, Daily meeting, Kurt's notes
 * Branch names - descriptive is good, but we don't have a standard pattern that we're using
