@@ -1,3 +1,9 @@
+05-Oct-2020, Daily meeting, Kurt's notes
+* Carlos is working on an HDF5DataReader class, in which he will work out how to reads.  (We will want to merge this into HDF5DataStore, when the time is right.)  And, he is looking at the HighFive classes.
+* Adam is working on the `write()` method and is having a little trouble writing multiple DataSets within one Group.  He is focusing on event-based HDF5 files at the moment.
+* I mentioned my question about zero-padding the EventID that is used as the top-level group in our HDF5 files (easier for people to understand when "11" is displayed after "2", rather than before).  And, my question about the HDF5 file open flags (I needed to remove the Truncate flag).  
+
+
 02-Oct-2020, Daily meeting, Kurt's notes
 * Branch names - descriptive is good, but we don't have a standard pattern that we're using
 * Carlos and I talked about our read() and getAllExistingKeys() work - we have branches on which we're starting to put changes; we agreed that we would start with reading in demo.hdf5 file from Sprint 1
