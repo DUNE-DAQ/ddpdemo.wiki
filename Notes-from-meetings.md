@@ -20,6 +20,7 @@ endloop
 
 * As part this discussion, we talked about future `write()` methods that will take more than one fragment as an argument and can do efficient things with the writing. 
    * e.g. `write(std::vector<KeyedDataBlock>)` and `write(std::map<EventID, std::vector<KeyedDataBlock>>)`
+* As a reminder, the DataStore interface doesn't have any methods that say "open/close a file now" because someday we might have a RootDataStore or an ObjectStore_DataStore, and those implementation classes will likely have very different ideas on file handling.
 
 02-Oct-2020, Daily meeting, Kurt's notes
 * Branch names - descriptive is good, but we don't have a standard pattern that we're using
