@@ -1,6 +1,6 @@
 07-Oct-2020, Daily meeting, Kurt's notes
 * Carlos ran into problems using the latest/greatest build instructions. Alessandro recommended that we stay with the v1.1.0 instructions, and that makes sense (we likely prefer stability in the build tools and _appfwk_ code).
-* Carlos had troubles with an HDF5 file that had empty DataSets.  [We believe that this turned out to be a little bug in the new `HDF5DataStore::write()` code in which non-existent Groups/DataSets were created but not always populated.'
+* Carlos had troubles with an HDF5 file that had empty DataSets.  [We believe that this turned out to be a little bug in the new `HDF5DataStore::write()` code in which non-existent Groups/DataSets were created but not always populated.]
 * Adam implemented the directory path trailing slash change that we talked about yesterday on Slack (code robust against its presence or absence) and is choosing to keep the hard-coded appending of the ".hdf5" suffix in the code.
 * I mentioned my initial work on the HDF5KeyTranslator class.
 * After the meeting, I will approve Adam's 'writer' PullRequest and merge that code to the `develop` branch.
