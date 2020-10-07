@@ -1,3 +1,12 @@
+07-Oct-2020, Daily meeting, Kurt's notes
+* Carlos ran into problems using the latest/greatest build instructions. Alessandro recommended that we stay with the v1.1.0 instructions, and that makes sense (we likely prefer stability in the build tools and _appfwk_ code).
+* Carlos had troubles with an HDF5 file that had empty DataSets.  [We believe that this turned out to be a little bug in the new `HDF5DataStore::write()` code in which non-existent Groups/DataSets were created but not always populated.'
+* Adam implemented the directory path trailing slash change that we talked about yesterday on Slack (code robust against its presence or absence) and is choosing to keep the hard-coded appending of the ".hdf5" suffix in the code.
+* I mentioned my initial work on the HDF5KeyTranslator class.
+* After the meeting, I will approve Adam's 'writer' PullRequest and merge that code to the `develop` branch.
+
+06-Oct-2020, Daily meeting
+
 05-Oct-2020, Daily meeting, Kurt's notes
 * Carlos is working on an HDF5DataReader class, in which he will work out how to implement reads.  (We will want to merge this into HDF5DataStore, when the time is right.)  And, he is looking at the HighFive classes.
 * Adam is working on the `write()` method and is having a little trouble writing multiple DataSets within one Group.  He is focusing on event-based HDF5 files at the moment.
@@ -28,11 +37,11 @@ endloop
 * Carlos has looked through Brett's "void*" email and is thinking about ways that we might change KeyedDataBlock
 * We talked a bit about incorporating existing, independent development.  A balance between defining (and explaining) the need and learning about the features of an external package seems best ("in manageable-sized steps" would be my addition).
 
-01-Oct-2020
+01-Oct-2020, Daily meeting
 
-30-Sep-2020
+30-Sep-2020, Daily meeting
 
-29-Sep-2020
+29-Sep-2020, Daily meeting
 
 28-Sep-2020, Sprint 2 Planning meeting, Kurt's notes
 * Carlos and Kurt talked through [these slides](https://github.com/DUNE-DAQ/ddpdemo/files/5298743/ddpdemo_Sprint2_ThirdDiscussion.pdf).
