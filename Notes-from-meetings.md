@@ -7,7 +7,7 @@
   * we will have an explicit "mode" parameter in the configuration
   * the filename_pattern config param will become a filename_prefix
   * we will move the creation of the "event%e_geo%g" part of the filename into the code
-  * we can imagine a utility method that takes the relevant information and creates the fully-specified file path+name for us
+  * we can imagine a utility method that takes the relevant information and creates the fully-specified file path+name for us. This method would have knowledge of which StorageKey parameters to use in the filename.
   * here is a cleaned-up copy of the JSON config file that we worked on during our discussion:
 
 ```
