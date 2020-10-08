@@ -1,3 +1,53 @@
+08-Oct-2020, Daily meeting, Kurt's notes
+* Adam is working on translating the filename pattern to the name that should be used for each file, and working on writeEvent and writeFragment methods
+* Carlos is almost ready to create Pull Request for the read() code. We talked about returning a KeyedDataBlock with a unique_ptr to the memory that he allocations in the read() method.
+* I described the addition of the KeyTranslator class that I'm proposing.
+* Our plan is for Carlos to submit a PR first for the read() code, then I will submit a PR for the KeyTranslator code
+* Adam asked about a simpler way to configure the different HDF5 storage modes (all data in one file, event-based files, and fragment-based files).  After discussing this a little bit, we agreed to change the way that we specify the mode.
+  * we will have an explicit "mode" parameter in the configuration
+  * the filename_pattern config param will become a filename_prefix
+  * we will move the creation of the "event%e_geo%g" part of the filename into the code
+  * we can imagine a utility method that takes the relevant information and creates the fully-specified file path+name for us
+  * here is a cleaned-up copy of the JSON config file that we worked on during our discussion:
+
+```
+$ cat binary_writer_demo.json 
+{
+  "queues": {
+  },
+  "modules": {
+    "disk_writer": {
+      "user_module_type": "BinaryWriter",
+      "nFakeEvent": 5, 
+      "nGeoLoc": 10, 
+      "io_size":1048576,
+      "waitBetweenSendsMsec": 1000,
+
+      "data_store_parameters": {
+        "data_store_module": "HDF5DataStore",
+        "directory_path": ".",
+
+        "filename_prefix": "demo",      # users have flexibility to specify other options like "np04_raw"
+        "mode": "one-fragment-per-file" # other options would be "one-event-per-file" and "all-data-in-one-file"
+
+        # with the "mode" parameter, we would move the specification of the "event%e_geo%g" part of
+        # the filename into our code.
+        #
+        # And given that, we can imagine a utility function like the following:
+        #  std::string getFilePath(directoryPath, filenamePrefix, operationalMode, StorageKey)
+        #
+        # This function would have the intelligence to know which StorageKey parameters we are current
+        # using in our filenames.  At the moment, that is EventID, and GeoLocation.  That may change later.
+      }
+    }
+  },
+  "commands": {
+    "start": [ "disk_writer" ],
+    "stop": [ "disk_writer" ]
+  }
+}
+```
+
 07-Oct-2020, Daily meeting, Kurt's notes
 * Carlos ran into problems using the latest/greatest build instructions. Alessandro recommended that we stay with the v1.1.0 instructions, and that makes sense (we likely prefer stability in the build tools and _appfwk_ code).
 * Carlos had troubles with an HDF5 file that had empty DataSets.  [We believe that this turned out to be a little bug in the new `HDF5DataStore::write()` code in which non-existent Groups/DataSets were created but not always populated.]
