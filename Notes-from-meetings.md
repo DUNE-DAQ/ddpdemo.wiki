@@ -1,3 +1,10 @@
+09-Oct-2020, Daily meeting, Kurt's notes
+* We talked about deleting branches in GitHub when Pull Requests are approved and the code is merged to `develop`.  I've turned that feature **off** in the _ddpdemo_ repo so that we can continue to use our branches for additional changes associated with given Issues.
+* PR #33 was approved and merged, and PR #35 was created.  When #35 gets approved, I'd like to create another PR with my initial `getAllExistingKeys()` functionality.  Adam mentioned that his `write()` changes will likely be ready to go as the next PR after that.
+* Adam is making good progress on adding _operational modes_ to the `write()` code.  He feels that the code is a little bit messy, with "if" statements.  We discussed moving forward with whatever he has now and thinking about different ways of handling the different modes in parallel and/or later.
+* Carlos wants to look at the utilities that are available in KeyTranslator and will work on `read()` functionality for different _modes_.
+* I'll let everyone know what my availability is for the daily meeting on Monday.  (Thanks for the offer to move the time.)
+
 08-Oct-2020, Daily meeting, Kurt's notes
 * Adam is working on translating the filename pattern to the name that should be used for each file, and working on writeEvent and writeFragment methods
 * Carlos is almost ready to create Pull Request for the read() code. We talked about returning a KeyedDataBlock with a unique_ptr to the memory that he allocations in the read() method.
