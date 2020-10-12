@@ -4,7 +4,7 @@ Notes for our Daily meeting on Tuesday:
   * at our Thursday meeting, go over the changes to the interface to use `void *`, and to go over our choice of how we specify the HDF5DataStore type
   * at our Wednesday meeting, do the final review of the running of the `HDF5Write_test.cpp` and `HDF5WriteAndRead_test.cpp` unit tests and the running of the `data_generator_demo.json` and `data_combiner_demo.json` test configurations
   * at our Tuesday meeting, work through the final integration of our `write()`, `getAllExistingKeys()`, and `read()` functionality
-* Can we commit to finishing Sprint 2 on Tuesday, October 20th?  This would make it 2 weeks long, instead of the desired 2 weeks.
+* Can we commit to finishing Sprint 2 on Tuesday, October 20th?  This would make it 3 weeks long, instead of the desired 2 weeks.
 
 12-Oct-2020, Daily meeting, Kurt's notes
 * Adam's code for writeEvent and writeFragment is ready, so he will submit the next Pull Request.  There is a little cleanup that he wants to do first.  He mentioned a 2-d vector for keeping track of the events/fragments that he has in mind for future improvement.  We talked about a method to write all of the data to a single file, and we agreed that this should be added as a next step (after this PR).
