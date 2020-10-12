@@ -3,7 +3,7 @@
 * Adam demonstrated the creation of files with the new code, and showed us the EventID (Group) and GeoLoc (DataSet) structure inside the files.  Independent of that, he has created an ERS Issue for invalid Groups and started to use that in HDF5DataStore.
 * We talked briefly about the KeyTranslator PR that was approved and merged earlier today.  I've included that code in my `getAllExistingKeys()` code, and Carlos will look into using parts of it in his `read()` code.
 * Carlos will work on read-event and read-fragment functionality next.
-* We agreed that it would be give an update on our progress at the Dataflow Working Group meeting this week.
+* We agreed that it would be good to give an update on our progress at the Dataflow Working Group meeting this week.
 
 09-Oct-2020, Daily meeting, Kurt's notes
 * We talked about deleting branches in GitHub when Pull Requests are approved and the code is merged to `develop`.  I've turned that feature **off** in the _ddpdemo_ repo so that we can continue to use our branches for additional changes associated with given Issues.
