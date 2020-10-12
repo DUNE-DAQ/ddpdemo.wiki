@@ -1,3 +1,10 @@
+12-Oct-2020, Daily meeting, Kurt's notes
+* Adam's code for writeEvent and writeFragment is ready, so he will submit the next Pull Request.  There is a little cleanup that he wants to do first.  He mentioned a 2-d vector for keeping track of the events/fragments that he has in mind for future improvement.  We talked about a method to write all of the data to a single file, and we agreed that this should be added as a next step (after this PR).
+* Adam demonstrated the creation of files with the new code, and showed us the EventID (Group) and GeoLoc (DataSet) structure inside the files.  Independent of that, he has created an ERS Issue for invalid Groups and started to use that in HDF5DataStore.
+* We talked briefly about the KeyTranslator PR that was approved and merged earlier today.  I've included that code in my `getAllExistingKeys()` code, and Carlos will look into using parts of it in his `read()` code.
+* Carlos will work on read-event and read-fragment functionality next.
+* We agreed that it would be give an update on our progress at the Dataflow Working Group meeting this week.
+
 09-Oct-2020, Daily meeting, Kurt's notes
 * We talked about deleting branches in GitHub when Pull Requests are approved and the code is merged to `develop`.  I've turned that feature **off** in the _ddpdemo_ repo so that we can continue to use our branches for additional changes associated with given Issues.
 * PR #33 was approved and merged, and PR #35 was created.  When #35 gets approved, I'd like to create another PR with my initial `getAllExistingKeys()` functionality.  Adam mentioned that his `write()` changes will likely be ready to go as the next PR after that.
