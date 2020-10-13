@@ -1,6 +1,6 @@
 Notes for our Daily meeting on Tuesday:
 * Some notes on goals, working backward in time, given that Sprint 2 would ideally finish this week (these clearly won't be able to all happen this week, so we should talk about how we can most efficiently get to the final integration of our different pieces [the Tuesday goal]):
-  * at our Friday meeting, we go over the code cleanup: e.g. formatting according to the Style Guide, creating *.cpp files (as appropriate, anything else?
+  * at our Friday meeting, we go over the code cleanup: e.g. formatting according to the Style Guide, creating *.cpp files (as appropriate), anything else?
   * at our Thursday meeting, go over the changes to the interface to use `void *`, and to go over our choice of how we specify the HDF5DataStore type
   * at our Wednesday meeting, do the final review of the running of the `HDF5Write_test.cpp` and `HDF5WriteAndRead_test.cpp` unit tests and the running of the `data_generator_demo.json` and `data_combiner_demo.json` test configurations
   * at our Tuesday meeting, work through the final integration of our `write()`, `getAllExistingKeys()`, and `read()` functionality
