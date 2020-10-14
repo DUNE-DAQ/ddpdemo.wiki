@@ -1,3 +1,8 @@
+14-Oct-2020, Daily meeting, Kurt's notes
+* Both Carlos and I have tested Adam's latest `write()` method changes, they look good, and Carlos has merged the `filenamePattern` branch into `develop` and closed PR #36.
+* Carlos is working on the 'getFilename' utility method and has moved his `read()` method changes into HDF5DataStore (from HDF5DataReader).  And, he will continue with `read()` method changes.
+* Adam will work on a unit test that tests writes and reads (without `getAllExistingKeys()`), and Kurt will work on `getAllExistingKeys()` after having merged Adam's latest changes into the `feature/Issue24_getAllKeys` branch.
+
 13-Oct-2020, Daily meeting, Kurt's notes
 * We talked about the implementation details of the file handling inside HDF5DataStore.  Adam will make changes in the `write()` method, and Carlos will work on a utility method for determining filenames&paths.
 
