@@ -1,3 +1,6 @@
+13-Oct-2020, Daily meeting, Kurt's notes
+* We talked about the implementation details of the file handling inside HDF5DataStore.  Adam will make changes in the `write()` method, and Carlos will work on a utility method for determining filenames&paths.
+
 Notes for our Daily meeting on Tuesday:
 * Some notes on goals, working backward in time, given that Sprint 2 would ideally finish this week (these clearly won't be able to all happen this week, so we should talk about how we can most efficiently get to the final integration of our different pieces [the Tuesday goal]):
   * at our Friday meeting, we go over the code cleanup: e.g. formatting according to the Style Guide, creating *.cpp files (as appropriate), anything else?
