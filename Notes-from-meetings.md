@@ -1,3 +1,15 @@
+16-Oct-2020, Notes for Friday meeting
+Ideas for some cleanup steps, in somewhat of priority order
+* create a way to specify the storage type of HDF5DataSets (typedef, for now?), update the DataStore interface (KeyedDataBlock pointers, actually) to use `void*`, and add the `casts` between them
+* update code formatting, etc based on style guide
+* switch to enum for operationMode?
+* 'normalize' unit tests
+* move method definitions to *.cpp files?
+* group StorageKey translation routines together?
+* fix names ('disk' -> 'data')
+* remove `unittest/tmp.tmp` (if not already done)
+* convert some ERS debug messages to TRACE messages?
+
 14-Oct-2020, Daily meeting, Kurt's notes
 * Both Carlos and I have tested Adam's latest `write()` method changes, they look good, and Carlos has merged the `filenamePattern` branch into `develop` and closed PR #36.
 * Carlos is working on the 'getFilename' utility method and has moved his `read()` method changes into HDF5DataStore (from HDF5DataReader).  And, he will continue with `read()` method changes.
