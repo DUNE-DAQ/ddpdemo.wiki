@@ -1,6 +1,7 @@
 16-Oct-2020, Notes for Friday meeting
 
 Ideas for some cleanup steps, in somewhat of priority order
+* Doxygen documentation; update README file
 * create a way to specify the storage type of HDF5DataSets (`typedef`, for now?), update the DataStore interface (KeyedDataBlock pointers, actually) to use `void*`, and add the `casts` between them
 * update code formatting, etc based on style guide
 * switch to enum for operationMode?
