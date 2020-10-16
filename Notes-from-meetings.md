@@ -8,7 +8,7 @@ Ideas for some cleanup steps, in somewhat of priority order
 * move method definitions to *.cpp files?
 * group StorageKey translation routines together?
 * fix names ('disk' -> 'data')
-* remove `unittest/tmp.tmp` (if not already done)
+* remove `unittest/tmp.tmp` (if not already done) and `include/ddpdemo/HDF5DataReader.hpp`
 * convert some ERS debug messages to TRACE messages?
 
 14-Oct-2020, Daily meeting, Kurt's notes
