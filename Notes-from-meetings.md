@@ -1,3 +1,9 @@
+16-Oct-2020, Daily meeting, Kurt's notes
+* Adam will add an `isValid()` check to the `write()` method in `HDF5DataStore` on the `feature/Issue24_getAllKeys` branch.  Then, Carlos will check it and do the merge to `develop`.
+* We talked about Carlos' findings with the `linter` script.
+* We add some items to the list below (of things to work on), including Doxygen documentation, which Adam will work on
+* Adam will look into whether a nice 'how much memory is the current process using' routine is available in C++
+
 16-Oct-2020, Notes for Friday meeting
 
 Ideas for some cleanup steps, in somewhat of priority order
