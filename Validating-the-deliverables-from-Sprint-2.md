@@ -6,7 +6,7 @@ The deliverables for Sprint 2 were the following:
 * applications that demonstrate
   * the creation of fragment-based HDF5 data files (the `DataGeneratorDemo`)
   * the combining of the fragments into event-based HDF5 files [have all of the data for each event in one file] (the `DataCombinerDemo`)
-* unit tests that validat the reading and writing of data in HDF5 files with various types of data grouping (different _operationModes_)
+* unit tests that validate the reading and writing of data in HDF5 files with various types of data grouping (different _operationModes_)
 
 <details><summary>Background information on the deliverables (expand to view)</summary>
 
