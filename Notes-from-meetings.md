@@ -1,3 +1,8 @@
+19-Oct-2020, Daily meeting, Kurt's notes
+* We talked about Carlos' experience with the Style Guide 'lint' script.  He changed the places where we used `uint32_t` to `int`.  He will look into incorporating the Style Guide recommendations on indentation and open/close braces.
+* Adam will look into using `void*` in `KeyedDataBlock` and casting that to a non-void data type when we interact with HighFive routines.
+* Kurt will work on the _combiner_ and _generator_ apps.
+
 16-Oct-2020, Daily meeting, Kurt's notes
 * Adam will add an `isValid()` check to the `write()` method in `HDF5DataStore` on the `feature/Issue24_getAllKeys` branch.  Then, Carlos will check it and do the merge to `develop`.
 * We talked about Carlos' findings with the `linter` script.
