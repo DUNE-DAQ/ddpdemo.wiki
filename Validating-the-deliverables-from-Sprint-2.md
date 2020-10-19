@@ -8,8 +8,11 @@ The deliverables were the following:
   * the combining of the fragments into HDF5 files that have all of the data for each event (the `DataCombinerDemo`)
 * unit tests that valid the reading and writing of data in HDF5 files with various types of data grouping (different _operationModes_)
 
-Background:  
+<details><summary>More information on the deliverables</summary>
+As we have described in some of our presentations, in our _ddpdemo_ work, we are initially focusing on the _Packager_ aspects of the 'Data Dispatcher and Packager Demo'.  That will include writing data in one or more well-defined formats for transfer to offline.
 
+As part of this work, we realized that a useful way to demonstrate the ability to handle different packaging styles is to transform data in one format+packaging_scheme to another.
+</details>
 
 The instructions for setting up a software area to run the `DiskWriterDemo` are very similar to the [Installing and Running](https://github.com/DUNE-DAQ/ddpdemo/wiki/Installing-and-Running) instructions for this project and borrow heavily from the instructions for [Compiling and Running the appfwk](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running), but they have a couple of extra steps and are explicitly listed below for easy reference.
 
