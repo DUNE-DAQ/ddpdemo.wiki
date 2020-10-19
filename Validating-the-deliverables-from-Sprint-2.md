@@ -3,8 +3,13 @@ _**Draft!  Work in progress...**_
 20-Oct-2020, Kurt, Adam, and Carlos - This page is intended to provide the instructions that will allow anyone to validate the deliverables that we produced in our second Sprint working on the _ddpdemo_.  
 
 The deliverables were the following:
-* a simple application (based on the DUNE DAQ _appfwk_) that periodically generates fake data and writes it to an HDF5 file (the `DiskWriterDemo`)
-* an example unit test that verifies the behavior of one of the classes that are used in the `DiskWriterDemo`
+* applications that demonstrate
+  * the creation of fragment-based HDF5 data files (the `DataGeneratorDemo`)
+  * the combining of the fragments into HDF5 files that have all of the data for each event (the `DataCombinerDemo`)
+* unit tests that valid the reading and writing of data in HDF5 files with various types of data grouping (different _operationModes_)
+
+Background:  
+
 
 The instructions for setting up a software area to run the `DiskWriterDemo` are very similar to the [Installing and Running](https://github.com/DUNE-DAQ/ddpdemo/wiki/Installing-and-Running) instructions for this project and borrow heavily from the instructions for [Compiling and Running the appfwk](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running), but they have a couple of extra steps and are explicitly listed below for easy reference.
 
