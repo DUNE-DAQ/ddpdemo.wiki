@@ -1,4 +1,4 @@
-[[Installing and Running|Installing and Running]] (step-by-step instructions)
+[[Installing and Running|Installing and Running]] (step-by-step instructions) [19-Oct-2020, KAB: do these need to be updated?]
 
 [[Validating the deliverables from Sprint 2|Validating the deliverables from Sprint 2]] _**Draft, work in progress**_
 
