@@ -8,11 +8,12 @@ The deliverables for Sprint 2 were the following:
   * the combining of the fragments into HDF5 files that have all of the data for each event (the `DataCombinerDemo`)
 * unit tests that valid the reading and writing of data in HDF5 files with various types of data grouping (different _operationModes_)
 
-<details><summary>More information on the deliverables</summary>
+<details><summary>Background information on the deliverables</summary>
 
 As we have described in some of our presentations, in our _ddpdemo_ work, we are initially focusing on the _Packager_ aspects of the 'Data Dispatcher and Packager Demo'.  The idea is to understand how to write data in one or more well-defined formats and packaging schemes for transfer to offline.
 
-As part of this work, we realized that a useful way to demonstrate the ability to handle different packaging scheme is to transform data in one scheme to another.  So, the deliverables that we decided on take data from files that are fragment-based and convert them into files that are event-based.  In these demos, an HDF5 file format is used for both the fragment- and event-based files.
+As part of this work, we realized that a useful way to demonstrate the ability to handle different packaging scheme is to transform data in one scheme to another.  So, the deliverables that we chose for Sprint 2 take data from files that are fragment-based and convert them into files that are event-based.  In these demos, an HDF5 file format is used for both the fragment- and event-based files.
+These choices allowed us to develop some of the concepts and initial implementations that we will use for the packing of the data to be sent to offline and provided a simple demonstration of a distributed file-based event building model.
 </details>
 
 The instructions for setting up a software area to run the `DiskWriterDemo` are very similar to the [Installing and Running](https://github.com/DUNE-DAQ/ddpdemo/wiki/Installing-and-Running) instructions for this project and borrow heavily from the instructions for [Compiling and Running the appfwk](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running), but they have a couple of extra steps and are explicitly listed below for easy reference.
