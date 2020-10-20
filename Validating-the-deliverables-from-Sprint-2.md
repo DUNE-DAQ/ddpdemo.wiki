@@ -10,6 +10,10 @@ The deliverables for Sprint 2 were the following:
 
 <details><summary>Background information on the deliverables (expand to view)</summary>
 
+
+***
+
+
 As we have described in some of our presentations, in our _ddpdemo_ work, we are initially focusing on the _Packager_ aspects of the 'Data Dispatcher and Packager Demo'.  The idea is to understand how to write data in one or more well-defined formats and packaging schemes for transfer to offline.
 
 As part of this work, we realized that a useful way to demonstrate the ability to handle different packaging schemes is to transform data from one scheme to another.  So, the deliverables that we chose for Sprint 2 take data from files that are fragment-based and convert them into files that are event-based.  In these demos, an HDF5 file format is used for both the fragment- and event-based files.
