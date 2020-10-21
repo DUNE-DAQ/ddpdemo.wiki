@@ -66,8 +66,7 @@ Here are the steps for running the `DataGeneratorDemo` and the `DataCombinerDemo
   * enter `stop`
   * enter `quit`
 
-To validate the data that was written to the HDF5 file, you can run `h5dump demo.hdf5` from `<MyTopDir>` and check that there are N top-level DataSets with names 1..N (where N is the number of fake events that were created between the times that you commanded the application to `start` and `stop`).  Each of these DataSets should have `4 times M` bytes (default of 20), where M is the configured number of `nIntsPerFakeEvent` in `ddpdemo/test/disk_writer_demo.json`.  Looking at the data within the DataSets, the first byte in the first fake event should have value `1`, and every fourth byte after that should have the next integer in an incrementing set (2, 3, etc.)
+To validate the output of the demos, you can use the following steps:
+* list the files in your current working directory.  You should see N * 5 files with names like `demo_run20201020_event_X_geoID_Y.hdf5` and N files with names like `demo_run20201020_event_X.hdf5` (where N is the number of events that you generated with the data generator.
 
 To run the unit tests, you can use `./build_daq_software.sh --pkgname ddpdemo --unittest` from `<MyTopDir>` and verify that all tests pass.
-
-For reference, if you run the DiskWriterDemo and happen to give it a `start` command without first executing a `configure` command, the program will abort with a message that suggests that you should run `configure` first.  Related to this, we've found that a sequence of commands like `configure`, `start`, `stop`, `start` will cause a crash, and this problem will be investigated and fixed in the next Sprint.
