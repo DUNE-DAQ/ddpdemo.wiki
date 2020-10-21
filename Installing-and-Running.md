@@ -1,4 +1,4 @@
-Here are instructions for creating a software work area, including this repo, and building and running what we have so far.  They are current as of 21-Oct-2020.
+Here are instructions for creating a software work area, including this repo, and building and running what we have so far.  They are current as of 21-Oct-2020 and are directed toward _ddpdemo_ Sprint 2 and DUNE DAQ Suite v1.1.
 
 * follow the instructions on the [Compiling and running under v1.1.0 page](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v1.1.0).  Specifically, the commands that you want are the following:
   * log into a computer that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, such as one of the lxplus nodes
