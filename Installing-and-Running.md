@@ -13,6 +13,7 @@ Here are instructions for creating a software work area, including this repo, an
 * `git clone https://github.com/DUNE-DAQ/ddpdemo.git`
 * `. ./setup_build_environment`  # Only needs to be done once in a given shell
 * `./build_daq_software.sh --pkgname ddpdemo`
+* `cp daq-buildtools/scripts/setup_runtime_environment .`
 * `. ./setup_runtime_environment`
 * `daq_application -c QueryResponseCommandFacility -j build/ddpdemo/test/disk_writer_demo.json`
   * enter commands `configure`, `start`, `stop`, and `quit`
