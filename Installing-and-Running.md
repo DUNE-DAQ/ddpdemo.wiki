@@ -8,6 +8,15 @@ Here are instructions for creating a software work area, including this repo, an
   * `sed -i -r 's/edits_check=true/edits_check=false/g' quick-start.sh # Since we're not using quick-start.sh from the head of develop`
   * `chmod +x quick-start.sh`
   * `./quick-start.sh`
+  * add the following lines to the `setup_build_environment` script that has been generated in <MyTopDir>:
+```
+7a8
+. /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
+30a32,34
+setup highfive v2_2_2 -q e19:prof
+setup_returns=$setup_returns"$? "
+```
+* &lt;continuing with the initial commands&gt;
   * `. ./setup_build_environment`  # Only needs to be done once in a given shell
   * `./build_daq_software.sh --install`
 * `git clone https://github.com/DUNE-DAQ/ddpdemo.git`
