@@ -1,5 +1,3 @@
-_**Draft!  Work in progress...**_
-
 21-Oct-2020, Kurt, Adam, and Carlos - This page is intended to provide the instructions that will allow anyone to validate the deliverables that we produced in our second Sprint working on the _ddpdemo_.  
 
 The deliverables for Sprint 2 were the following:
