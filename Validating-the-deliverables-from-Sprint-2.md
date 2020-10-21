@@ -1,11 +1,11 @@
 _**Draft!  Work in progress...**_
 
-20-Oct-2020, Kurt, Adam, and Carlos - This page is intended to provide the instructions that will allow anyone to validate the deliverables that we produced in our second Sprint working on the _ddpdemo_.  
+21-Oct-2020, Kurt, Adam, and Carlos - This page is intended to provide the instructions that will allow anyone to validate the deliverables that we produced in our second Sprint working on the _ddpdemo_.  
 
 The deliverables for Sprint 2 were the following:
 * applications that demonstrate
   * the creation of fragment-based HDF5 data files (the `DataGeneratorDemo`)
-  * the combining of the fragments into event-based HDF5 files [have all of the data for each event in one file] (the `DataCombinerDemo`)
+  * the combining of the fragments into event-based HDF5 files (the `DataCombinerDemo`)
 * unit tests that validate the reading and writing of data in HDF5 files with various types of data packaging (different _operationModes_)
 
 <details><summary>Background information on the deliverables (expand to view)</summary>
@@ -26,6 +26,40 @@ These choices allowed us to develop some of the concepts and initial implementat
 All of the information below here needs updated.
 
 ***
+
+
+The instructions for setting up a software area to run the `DiskWriterDemo` are very similar to the [Installing and Running](https://github.com/DUNE-DAQ/ddpdemo/wiki/Installing-and-Running) instructions for this project and borrow heavily from the instructions for [Compiling and Running appfwk v1.1.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v1.1.0), but they have a couple of extra steps and are explicitly listed below for easy reference.
+
+Here are the steps for creating the software area and building the code:
+
+* log into a computer that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, such as one of the lxplus nodes
+* create a fresh directory to serve as your software work area
+* `cd <MyTopDir>`
+* `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/v1.1.0/bin/quick-start.sh`
+* `sed -i -r 's/edits_check=true/edits_check=false/g' quick-start.sh # Since we're not using quick-start.sh from the head of develop`
+* `chmod +x quick-start.sh`
+* `./quick-start.sh`
+* **Important note**: add the following lines to the `setup_build_environment` script that has been generated in `<MyTopDir>`:
+
+<pre>
+7a8
+> . /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
+29a31,32
+> setup highfive v2_2_2 -q e19:prof
+> setup_returns=$setup_returns"$? "
+>
+</pre>
+
+* `. ./setup_build_environment`  # Only needs to be done once in a given shell
+* `./build_daq_software.sh --install`
+* `git clone https://github.com/DUNE-DAQ/ddpdemo.git`
+* `. ./setup_build_environment`  # Only needs to be done once in a given shell
+* `./build_daq_software.sh --pkgname ddpdemo`
+
+
+
+
+
 
 The instructions for setting up a software area to run the `DataCombinerDemo` are very similar to the [Installing and Running](https://github.com/DUNE-DAQ/ddpdemo/wiki/Installing-and-Running) instructions for this project and borrow heavily from the instructions for [Compiling and Running the appfwk](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running), but they have a couple of extra steps and are explicitly listed below for easy reference.
 
