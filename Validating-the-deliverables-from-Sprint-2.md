@@ -56,40 +56,9 @@ Here are the steps for creating the software area and building the code:
 * `. ./setup_build_environment`  # Only needs to be done once in a given shell
 * `./build_daq_software.sh --pkgname ddpdemo`
 
-
-
-
-
-
-The instructions for setting up a software area to run the `DataCombinerDemo` are very similar to the [Installing and Running](https://github.com/DUNE-DAQ/ddpdemo/wiki/Installing-and-Running) instructions for this project and borrow heavily from the instructions for [Compiling and Running the appfwk](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running), but they have a couple of extra steps and are explicitly listed below for easy reference.
-
-Here are the steps for creating the software area and building the code:
-
-* log into a computer that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, such as one of the lxplus nodes
-* create a fresh directory to serve as your software work area
-* `cd <MyTopDir>`
-* `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
-* `chmod +x quick-start.sh`
-* `./quick-start.sh`
-* **Important note**: add the following lines to the `setup_build_environment` script that has been generated in `<MyTopDir>`:
-
-<pre>
-7a8
-> . /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
-30a32,34
-> setup highfive v2_2_2 -q e19:prof
-> setup_returns=$setup_returns"$? "
->
-</pre>
-
-* `. ./setup_build_environment`  # Only needs to be done once in a given shell
-* `./build_daq_software.sh --install`
-* `git clone https://github.com/DUNE-DAQ/ddpdemo.git`
-* `. ./setup_build_environment`  # Only needs to be done once in a given shell
-* `./build_daq_software.sh --pkgname ddpdemo`
-
 Here are the steps for running the `DiskWriterDemo`:
 
+* `cp daq-buildtools/scripts/setup_runtime_environment .`
 * `. ./setup_runtime_environment`
 * `daq_application -c QueryResponseCommandFacility -j ddpdemo/test/disk_writer_demo.json`
   * enter commands `configure`, `start`, `stop`, and `quit`
