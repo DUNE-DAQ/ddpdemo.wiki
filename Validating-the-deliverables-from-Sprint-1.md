@@ -11,7 +11,8 @@ Here are the steps for creating the software area and building the code:
 * log into a computer that has access to `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products`, such as one of the lxplus nodes
 * create a fresh directory to serve as your software work area
 * `cd <MyTopDir>`
-* `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh`
+* `curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/v1.1.0/bin/quick-start.sh`
+* `sed -i -r 's/edits_check=true/edits_check=false/g' quick-start.sh # Since we're not using quick-start.sh from the head of develop`
 * `chmod +x quick-start.sh`
 * `./quick-start.sh`
 * **Important note**: add the following lines to the `setup_build_environment` script that has been generated in `<MyTopDir>`:
@@ -19,7 +20,7 @@ Here are the steps for creating the software area and building the code:
 <pre>
 7a8
 > . /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
-30a32,34
+29a31,32
 > setup highfive v2_2_2 -q e19:prof
 > setup_returns=$setup_returns"$? "
 >
@@ -33,6 +34,7 @@ Here are the steps for creating the software area and building the code:
 
 Here are the steps for running the `DiskWriterDemo`:
 
+* `cp daq-buildtools/scripts/setup_runtime_environment .`
 * `. ./setup_runtime_environment`
 * `daq_application -c QueryResponseCommandFacility -j ddpdemo/test/disk_writer_demo.json`
   * enter commands `configure`, `start`, `stop`, and `quit`
