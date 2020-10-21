@@ -21,13 +21,6 @@ These choices allowed us to develop some of the concepts and initial implementat
 
 </details>
 
-***
-
-All of the information below here needs updated.
-
-***
-
-
 The instructions for setting up a software area to run the `DiskWriterDemo` are very similar to the [Installing and Running](https://github.com/DUNE-DAQ/ddpdemo/wiki/Installing-and-Running) instructions for this project and borrow heavily from the instructions for [Compiling and Running appfwk v1.1.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v1.1.0), but they have a couple of extra steps and are explicitly listed below for easy reference.
 
 Here are the steps for creating the software area and building the code:
@@ -56,11 +49,17 @@ Here are the steps for creating the software area and building the code:
 * `. ./setup_build_environment`  # Only needs to be done once in a given shell
 * `./build_daq_software.sh --pkgname ddpdemo`
 
-Here are the steps for running the `DiskWriterDemo`:
+Here are the steps for running the `DataGeneratorDemo` and the `DataCombinerDemo`:
 
 * `cp daq-buildtools/scripts/setup_runtime_environment .`
 * `. ./setup_runtime_environment`
-* `daq_application -c QueryResponseCommandFacility -j ddpdemo/test/disk_writer_demo.json`
+* `daq_application -c QueryResponseCommandFacility -j ddpdemo/test/data_generator_demo.json`
+  * enter `configure`
+  * enter `start`
+  * wait several seconds
+  * enter `stop` (not the number 
+  * enter `quit`
+* `daq_application -c QueryResponseCommandFacility -j ddpdemo/test/data_generator_demo.json`
   * enter commands `configure`, `start`, `stop`, and `quit`
 
 To validate the data that was written to the HDF5 file, you can run `h5dump demo.hdf5` from `<MyTopDir>` and check that there are N top-level DataSets with names 1..N (where N is the number of fake events that were created between the times that you commanded the application to `start` and `stop`).  Each of these DataSets should have `4 times M` bytes (default of 20), where M is the configured number of `nIntsPerFakeEvent` in `ddpdemo/test/disk_writer_demo.json`.  Looking at the data within the DataSets, the first byte in the first fake event should have value `1`, and every fourth byte after that should have the next integer in an incrementing set (2, 3, etc.)
