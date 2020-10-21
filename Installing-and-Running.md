@@ -12,7 +12,7 @@ Here are instructions for creating a software work area, including this repo, an
 ```
 7a8
 . /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
-30a32,34
+29a31,32
 setup highfive v2_2_2 -q e19:prof
 setup_returns=$setup_returns"$? "
 ```
@@ -24,7 +24,7 @@ setup_returns=$setup_returns"$? "
 * `./build_daq_software.sh --pkgname ddpdemo`
 * `cp daq-buildtools/scripts/setup_runtime_environment .`
 * `. ./setup_runtime_environment`
-* `daq_application -c QueryResponseCommandFacility -j build/ddpdemo/test/disk_writer_demo.json`
+* `daq_application -c QueryResponseCommandFacility -j ddpdemo/test/disk_writer_demo.json`
   * enter commands `configure`, `start`, `stop`, and `quit`
 
 To enable and view TRACE messages:
