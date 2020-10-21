@@ -1,4 +1,5 @@
 22-Sep-2020, Kurt, Adam, and Carlos - This page is intended to provide the instructions that will allow anyone to validate the deliverables that we produced in our first Sprint working on the _ddpdemo_.  
+[21-Oct-2020, updated to specifically use _daq-buildtools_, etc. v1.1.0.]
 
 The deliverables were the following:
 * a simple application (based on the DUNE DAQ _appfwk_) that periodically generates fake data and writes it to an HDF5 file (the `DiskWriterDemo`)
