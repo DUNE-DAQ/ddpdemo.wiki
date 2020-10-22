@@ -1,3 +1,10 @@
+22-Oct-2020, Daily meeting, Kurt's notes
+* We talked about the issues associated with converting the KeyedDataBlock interface to use `void*`.  Pairing `malloc` and `delete` is probably not recommended, so I will look into calling `new char[size]` in `HDF5DataStore::read()`.    We should plan on talking more about what is needed from this interface between Sprints.
+* Adam asked about multi-threading.  We should discuss that, at some point, with a focus on a specific need or use case.
+* Adam will look more into what Doxygen tags are available and appropriate, and check with John Freeman or others on where the results of the Doxygen documentation can be viewed.
+* We talked about our desire for a memory leak unit test.  Carlos will look into how that might work.
+* Both Adam and Carlos will look at the updates to the Wiki pages that I made, in particular the instructions for validating the deliverables from Sprint 2.
+
 19-Oct-2020, Daily meeting, Kurt's notes
 * We talked about Carlos' experience with the Style Guide 'lint' script.  He changed the places where we used `uint32_t` to `int`.  He will look into incorporating the Style Guide recommendations on indentation and open/close braces.
 * Adam will look into using `void*` in `KeyedDataBlock` and casting that to a non-void data type when we interact with HighFive routines.
