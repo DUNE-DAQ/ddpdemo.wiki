@@ -2,7 +2,7 @@
 
 [[Validating the deliverables from Sprint 2|Validating the deliverables from Sprint 2]]
 
-[[Validating the deliverables from Sprint 1|Validating the deliverables from Sprint 1]] [Updated for environment changes associated with Sprint 2]
+[[Validating the deliverables from Sprint 1|Validating the deliverables from Sprint 1]] [Updated for changes associated with Sprint 2]
 
 [[Notes from meetings|Notes from meetings]]
 
