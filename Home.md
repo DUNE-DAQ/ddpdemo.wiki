@@ -7,3 +7,7 @@
 [[Notes from meetings|Notes from meetings]]
 
 [[Observations from our modified-Scrum process|Observations from our modified-Scrum process]]
+
+References:
+* [Doxygen Coding Style suggestions](https://hackmd.io/wmdUREYyQQe8Ul_oo6MUpA)
+* [HighFive Class Reference](https://bluebrain.github.io/HighFive/annotated.html)
