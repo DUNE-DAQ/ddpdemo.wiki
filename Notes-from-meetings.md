@@ -1,3 +1,8 @@
+26-Oct-2020, Daily meeting, Kurt's notes
+* We talked about the pending Pull Requests (UnitTestCleanup and MoreUnitTestCleanup).  We'll close the first, and Adam and Carlos will look at the second.  Once the second one is approved, we will call Sprint 2 done.
+* Part of MoreUnitTestCleanup is to normalize all JSON config file parameter names to use underscores.  We don't yet have/use a consistent pattern for class data members names.  We should address that in a future Sprint.
+* Carlos has found that the Clang compiler has some interesting tools to help with memory leak detection.  He will investigate this more.  Regarding memory monitoring, `getrusage` isn't very helpful, and looking at /proc/self/statm may be the best that we can do in code.
+
 22-Oct-2020, Daily meeting, Kurt's notes
 * We talked about the issues associated with converting the KeyedDataBlock interface to use `void*`.  Pairing `malloc` and `delete` is probably not recommended, so I will look into calling `new char[size]` in `HDF5DataStore::read()`.    We should plan on talking more about what is needed from this interface between Sprints.
 * Adam asked about multi-threading.  We should discuss that, at some point, with a focus on a specific need or use case.
