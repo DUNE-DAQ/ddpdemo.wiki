@@ -1,3 +1,9 @@
+27-Oct-2020, End-of-Sprint 2 meeting, Kurt's notes
+* Adam, Carlos, Marco, and Kurt
+* Notes from what I presented and what we discussed are [here](https://github.com/DUNE-DAQ/ddpdemo/files/5446507/DDPDemo_EndOfSprint2.pdf)
+* A copy of the schedule that Phil and I sent to Dave Newbold is [here](https://github.com/DUNE-DAQ/ddpdemo/files/5446551/pbs-to-wbs.Phil.Kurt.Oct2020.w.Highlighting.pdf)
+* We will take a couple of days off and meet again on Friday to start talking about Sprint 3
+
 26-Oct-2020, Daily meeting, Kurt's notes
 * We talked about the pending Pull Requests (UnitTestCleanup and MoreUnitTestCleanup).  We'll close the first, and Adam and Carlos will look at the second.  Once the second one is approved, we will call Sprint 2 done.
 * Part of MoreUnitTestCleanup is to normalize all JSON config file parameter names to use underscores.  We don't yet have/use a consistent pattern for class data members names.  We should address that in a future Sprint.
