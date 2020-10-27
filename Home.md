@@ -8,6 +8,8 @@
 
 [[Observations from our modified-Scrum process|Observations from our modified-Scrum process]]
 
+[[Developer notes]][[Developer notes]]
+
 References:
 * [Doxygen Coding Style suggestions](https://hackmd.io/wmdUREYyQQe8Ul_oo6MUpA)
 * [HighFive Class Reference](https://bluebrain.github.io/HighFive/annotated.html)
