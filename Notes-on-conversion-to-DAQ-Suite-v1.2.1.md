@@ -11,7 +11,7 @@ It seems like there are several parts to converting the _ddpdemo_ software to v1
       1. src --> plugins
 1. updating the package to use the new configuration and command model
 
-Here are some guesses for what needs to be done (none of this has been confirmed; I'll working on testing these steps next)
+Here are some guesses for what needs to be done (none of this has been confirmed; I'll work on testing these steps next)
 * move the classes that derive from `DAQModule` from the `src` subdir to a new `plugins` subdir (5 *.hpp files plus 5 *.cpp files)
 * move `ddpdemoConfig.cmake.in` into a `cmake` subdirectory
 * create a subdirectory called &lt;to be determined&gt; underneath `include/ddpdemo` and create `Nljs.hpp` and `Structs.hpp` files in it
