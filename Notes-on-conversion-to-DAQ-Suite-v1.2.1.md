@@ -7,4 +7,6 @@ Some references:
 It seems like there are several parts to converting the _ddpdemo_ software to v1.2.1 of the DAQ SW Suite:
 1. updating the package to use new _daq-buildtools_
    1. Is this just converting the top-level CMakeLists.txt file?
+   1. I suspect that it also include moving files to different directories.  For example, 
+      1. src --> plugins
 1. updating the package to use the new configuration and command model
