@@ -57,14 +57,20 @@ Here are the steps for running the `DataGeneratorDemo` and the `DataCombinerDemo
   * wait several seconds
   * enter `stop` (Note the number number of fake events that were generated.  This is printed out in a message after the "stop")
   * enter `quit`
+* note that you now have several HDF5 data files in your current directory with names like `demo_run20201019_event_X_geoID_Y.hdf5`
 * `daq_application -c QueryResponseCommandFacility -j ddpdemo/test/data_combiner_demo.json`
   * enter `configure`
   * enter `start`
-  * wait until the flow of messages on the console stops
+  * wait for 5-10 seconds
   * enter `stop`
   * enter `quit`
+* note that you now have _additional_ HDF5 data files in your current directory with names like `demo_run20201019_event_X.hdf5`
 
 To validate the output of the demos, you can use the following steps:
 * list the files in your current working directory.  You should see N * 5 files with names like `demo_run20201020_event_X_geoID_Y.hdf5` and N files with names like `demo_run20201020_event_X.hdf5` (where N is the number of events that you generated with the data generator.
+* list the contents of the files with the `h5dump` command.  For example,
+  * `h5dump -H demo_run20201019_event_1_geoID_0.hdf5` should show a single DataSet with name "0" within a single Group named "1"
+  * `h5dump -H demo_run20201019_event_1.hdf5` should show ten DataSets with names "0" -- "9" within a single Group named "1"
+  * `h5dump demo_run20201019_event_1_geoID_0.hdf5` should show a value of `88` for each data elements in the DataSet (`88` corresponds to the ASCII character 'X')
 
 To run the unit tests, you can use `./build_daq_software.sh --pkgname ddpdemo --unittest` from `<MyTopDir>` and verify that all tests pass.
