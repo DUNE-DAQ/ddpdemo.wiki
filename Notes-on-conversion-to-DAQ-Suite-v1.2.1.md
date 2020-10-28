@@ -17,5 +17,6 @@ Here are some guesses for what needs to be done (none of this has been confirmed
 * create a subdirectory called &lt;to be determined&gt; underneath `include/ddpdemo` and create `Nljs.hpp` and `Structs.hpp` files in it
   * [need to understand more about what goes in those files.  we can look at the similar files for `appfwk` and `listrev`]
 * create a `schema` subdirectory under &lt;MyTopDir&gt; and create a `generate.sh` script within it
+  * also, create the analogues of `listrev-job.jsonnet`, `listrev-rdlg-make.jsonnet`, and `listrev-rdlg-schema.jsonnet` (from `listrev/schema`).  I suspect that we'll need to create a set of those for each one of our demo apps.
 * update the CMakeLists.txt file
 
