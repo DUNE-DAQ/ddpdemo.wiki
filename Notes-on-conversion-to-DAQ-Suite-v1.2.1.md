@@ -18,7 +18,7 @@ Here are some guesses for what needs to be done (none of this has been confirmed
   * [need to understand more about what goes in those files.  we can look at the similar files for `appfwk` and `listrev`]
 * create a `schema` subdirectory under &lt;MyTopDir&gt; and create a `generate.sh` script within it
   * also, create the analogues of `listrev-job.jsonnet`, `listrev-rdlg-make.jsonnet`, and `listrev-rdlg-schema.jsonnet` (from `listrev/schema`).  I suspect that we'll need to create a set of those for each one of our demo apps.
-  * run the `generate.sh` script to create the `include/ddpdemo/<TBD>/` files that define/declare the C++ structs and JSON objects that we'll used in our code.
+  * run the `generate.sh` script to create the `include/ddpdemo/<TBD>/` files that define/declare the C++ structs and JSON objects that we'll used in our code.  It may also create the *.json file(s) in the `schema` subdir, but I need to check that.
   * modify our DAQModules to make use of those generated Struct and Nljs C++ entities.
 * update the CMakeLists.txt file
 
