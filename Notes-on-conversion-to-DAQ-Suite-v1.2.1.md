@@ -23,3 +23,12 @@ Here are some guesses for what needs to be done (none of this has been confirmed
   * looking at the _appfwk_ config files, I see that the ones associated with plugins are being stored in _appfwk/test/include/appfwk/fd[c|p]_
 * update the CMakeLists.txt file to use v1.2.1-style build commands
 
+I've learned that the FileCommand processor runs through all of the commands in a JSON file quickly.  So, if we want delay between them, then we need to create separate JSON files.  Maybe we can group `init`, `config`, and `start`, but we'll definitely want a separate JSON file for `stop`.
+
+With the five different demo apps in _ddpdemo_, I suspect that we will end up with at least 10 *-job.jsonnet files.  One question is whether to put the resulting JSON files in separate subdirectories, and if so, where those should go and what they should be named.
+
+Something to remember to add to the introduction to the cookbook steps:  commands and the data that goes with them is tied together in the v1.2.1 command/config model.  For the _conf_ command (configure), the data is the configuration of the DAQProcess and (later) whatever hardware it is responsible for.  For the _start_ command, the data is currently the run number.
+My sense is that this close link between command and configuration is important to understand.  And, I suspect that I should stop thinking about it as 'configuration'.  It's the data that is needed by the DAQProcess and/or DAQModule when the specific command is executed.
+
+[to-do: make a simple flow chart of jsonnet file(s) to generated file(s)]
+
