@@ -1,4 +1,4 @@
-27-Oct-2020, KAB:
+27-Oct-2020, KAB:  here are some notes/thoughts on converting the _ddpdemo_ package to be compatible with v1.2.1 of the DAQ Software Suite.
 
 Some references:
 * Brett's [DAQ Object Schema](https://brettviren.github.io/moo/dunedaq-appfwk-schema.html) page
