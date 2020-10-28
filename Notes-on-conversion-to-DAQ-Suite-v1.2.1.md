@@ -20,5 +20,6 @@ Here are some guesses for what needs to be done (none of this has been confirmed
   * also, create the analogues of `listrev-job.jsonnet`, `listrev-rdlg-make.jsonnet`, and `listrev-rdlg-schema.jsonnet` (from `listrev/schema`).  I suspect that we'll need to create a set of those for each one of our demo apps.
   * run the `generate.sh` script to create the `include/ddpdemo/<TBD>/` files that define/declare the C++ structs and JSON objects that we'll used in our code.  It may also create the *.json file(s) in the `schema` subdir, but I need to check that.
   * modify our DAQModules to make use of those generated Struct and Nljs C++ entities.
+  * looking at the _appfwk_ config files, I see that the ones associated with plugins are being stored in _appfwk/test/include/appfwk/fd[c|p]_
 * update the CMakeLists.txt file to use v1.2.1-style build commands
 
