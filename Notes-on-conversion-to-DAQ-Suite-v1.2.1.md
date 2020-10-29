@@ -74,3 +74,5 @@ Files in the _listrev_ repo, and my guesses as to their origin:
 ./test:
 -rwxr-xr-x. 1 biery zh  871 Oct 27 19:53 list_reversal_app.json*  <-- Obsolete
 ```
+
+Question: from where do I get a recent version of _moo_?
