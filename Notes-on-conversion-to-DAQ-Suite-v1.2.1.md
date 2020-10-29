@@ -1,7 +1,7 @@
 27-Oct-2020, KAB:  here are some notes/thoughts on converting the _ddpdemo_ package to be compatible with v1.2.1 of the DAQ Software Suite.
 
 Some references:
-* Brett's [DAQ Object Schema](https://brettviren.github.io/moo/dunedaq-appfwk-schema.html) and [Command 'repl'](https://brettviren.github.io/dune-daq-repl/ddrepl.html) pages
+* Brett's [DAQ Object Schema](https://brettviren.github.io/moo/dunedaq-appfwk-schema.html) and [Command 'repl'](https://brettviren.github.io/dune-daq-repl/ddrepl.html) pages.  And, the [moo top-level page](https://brettviren.github.io/moo/).
 * John's instructions for [creating a new package under v1.2.1](https://github.com/DUNE-DAQ/appfwk/wiki/Creating-a-new-package-under-v1.2.1), especially the section on switching an existing package from DBT v1.1.0 to v1.2.1.
 
 It seems like there are several parts to converting the _ddpdemo_ software to v1.2.1 of the DAQ SW Suite:
