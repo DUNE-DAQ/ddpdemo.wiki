@@ -44,3 +44,33 @@ listrev/schema/listrev-job.jsonnet    /
 listrev/schema/listrev-rdlg-schema.jsonnet ?-> generate.sh ?->  | listrev/include/listrev/rdlg/Nljs.hpp
                                                                 \
 ```
+
+Files in the _listrev_ repo, and my guesses as to their origin:
+
+```
+./cmake:
+-rw-r--r--. 1 biery zh  679 Oct 27 19:53 listrevConfig.cmake.in
+
+./include/listrev/rdlg:
+-rw-r--r--. 1 biery zh 1067 Oct 27 19:53 Nljs.hpp  <-- Derived
+-rw-r--r--. 1 biery zh  778 Oct 27 19:53 Structs.hpp  <-- Derived
+
+./plugins:
+-rw-r--r--. 1 biery zh 1129 Oct 27 19:53 CommonIssues.hpp  <-- all of these are "source"
+-rw-r--r--. 1 biery zh 5126 Oct 27 19:53 ListReverser.cpp
+-rw-r--r--. 1 biery zh 2142 Oct 27 19:53 ListReverser.hpp
+-rw-r--r--. 1 biery zh 6187 Oct 27 19:53 RandomDataListGenerator.cpp
+-rw-r--r--. 1 biery zh 2678 Oct 27 19:53 RandomDataListGenerator.hpp
+-rw-r--r--. 1 biery zh 6291 Oct 27 19:53 ReversedListValidator.cpp
+-rw-r--r--. 1 biery zh 2752 Oct 27 19:53 ReversedListValidator.hpp
+
+./schema:
+-rwxr-xr-x. 1 biery zh  660 Oct 27 19:53 generate.sh*  <-- source
+-rw-r--r--. 1 biery zh 3448 Oct 27 19:53 listrev-job.json  <-- Derived
+-rw-r--r--. 1 biery zh 1331 Oct 27 19:53 listrev-job.jsonnet  <-- source
+-rw-r--r--. 1 biery zh  167 Oct 27 19:53 listrev-rdlg-make.jsonnet  <-- source
+-rw-r--r--. 1 biery zh  632 Oct 27 19:53 listrev-rdlg-schema.jsonnet  <-- source
+
+./test:
+-rwxr-xr-x. 1 biery zh  871 Oct 27 19:53 list_reversal_app.json*  <-- Obsolete
+```
