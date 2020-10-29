@@ -77,4 +77,4 @@ Files in the _listrev_ repo, and my guesses as to their origin:
 
 Question: from where do I get a recent version of _moo_?
 * Brett's releases: [https://github.com/brettviren/moo/releases](https://github.com/brettviren/moo/releases)
-* I don't yet see any UPS products...
+* I'm not sure how one gets access to a _moo_ installation on (for example) _lxplus_
