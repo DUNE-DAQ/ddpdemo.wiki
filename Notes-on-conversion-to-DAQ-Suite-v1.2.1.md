@@ -32,3 +32,15 @@ My sense is that this close link between command and configuration is important 
 
 [to-do: make a simple flow chart of jsonnet file(s) to generated file(s)]
 
+```
+appfwk/schema/*.hpp.j2                \
+appfwk/scheme/appfwk-cmd-make.jsonnet | ?-> generate.sh ?-> listrev/schema/listrev-jobjson
+listrev/schema/listrev-job.jsonnet    /
+  (listrev-rdlg-make.jsonnet)        /
+```
+
+```
+                                                                / listrev/include/listrev/rdlg/Struct.hpp
+listrev/schema/listrev-rdlg-schema.jsonnet ?-> generate.sh ?->  | listrev/include/listrev/rdlg/Nljs.hpp
+                                                                \
+```
