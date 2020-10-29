@@ -34,7 +34,7 @@ My sense is that this close link between command and configuration is important 
 
 ```
 appfwk/schema/*.hpp.j2                \
-appfwk/scheme/appfwk-cmd-make.jsonnet | ?-> generate.sh ?-> listrev/schema/listrev-jobjson
+appfwk/scheme/appfwk-cmd-make.jsonnet | ?-> generate.sh ?-> listrev/schema/listrev-job.json
 listrev/schema/listrev-job.jsonnet    /
   (listrev-rdlg-make.jsonnet)        /
 ```
