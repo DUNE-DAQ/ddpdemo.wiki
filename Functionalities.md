@@ -5,7 +5,7 @@ This page describes the functionalities provided by the package. In other words,
 
 * **DataTransferModule** 
 
-* **GetAllKeysTest** 
+* **GetAllKeysTest**  Upon receiving a *start* command, it reads from a *dataStore_* the vector of *StorageKey*s contained in the store (file). After that it sleeps until the *stop* command is given.
 
 * **SimpleDiskWriter** Once the command *start* is given, it starts writing in the configured *dataWriter_* vectors of `int`.
 
