@@ -19,7 +19,13 @@ Conversion to DAQ SW Suite 1.2.1
 * Marco and I are working on understanding what will be needed for these
 * Marco mentioned that he is talking with Brett about the extent to which we use code generation.  Currently, it is used to generate header files and sample JSON command+data files, but it leaves the changes to user code to users.  Marco wonders whether code generation could be used to generate 'everything that needs to change when a schema changes'.  [Our sense was that if user code might automatically be changed when a schema changed, then there would need to be some sort of well-defined boundary between auto-generated user code and manually edited user code.]
   * This discussion will certainly continue, but Marco and Adam suggested that we separate our thinking about Sprint 3 from that.  For our upcoming work, we would just make use of the current model that has header files being generated.
+    * Even with this good choice, we still need to understand whether we have enough information to make the minimal changes to _ddpdemo_ to work with the new command+data model.
   * I wondered whether people can edit the generated JSON to change a parameter value at runtime.  Marco felt that we could.
+
+Adam will talk with Roland to ask about several things:
+* What is the DAQModule/Queue structure of the Readout App so far?  (Maybe Roland already has a FakeDataProducer and a BinaryDataWriter that talk via a Queue.)
+* What level of conversion to v1.2.1 DAQ Suite tools is Roland comfortable committing to?
+* What is the expected handling of TriggerPrimitives vs. raw data in the Readout App?  
 
 Deferred tasks, cleanup, minor improvements
 
