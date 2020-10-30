@@ -7,7 +7,7 @@ This page describes the functionalities provided by the package. In other words,
 
 * **GetAllKeysTest** 
 
-* **SimpleDiskWriter** Once the command *start* is given, it starts writing in the configured *dataWriter* vectors of *int*. 
+* **SimpleDiskWriter** Once the command *start* is given, it starts writing in the configured *dataWriter* vectors of `int`.
 
 * **SimpleDiskReader** 
 
