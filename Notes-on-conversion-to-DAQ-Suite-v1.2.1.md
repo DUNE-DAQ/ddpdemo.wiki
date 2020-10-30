@@ -80,6 +80,7 @@ Question: from where do I get a recent version of _moo_?
 * Brett's releases: [https://github.com/brettviren/moo/releases](https://github.com/brettviren/moo/releases)
 * Here is what I learned from Pengfei and Alessandro:
 ```
+### Initially ###
 cd <MyTopDir>
 source ./setup_build_environment
 setup python  # 'current' is v3.8.3b
@@ -92,6 +93,13 @@ pip install jsonnet jsonpointer Jinja2 anyconfig numpy jsonschema
 # install the moo module
 pip install git+git://github.com/brettviren/moo.git
 # Now you will have “moo” command available
+which moo
+
+### On subsequent logins ###
+cd <MyTopDir>
+source ./setup_build_environment
+setup python  # 'current' is v3.8.3b
+source moo_venv/bin/activate
 which moo
 ```
 * A remaining question is how to pick a particular version of code on the _moo_ repo, rather than just getting the HEAD of the _master_ branch
