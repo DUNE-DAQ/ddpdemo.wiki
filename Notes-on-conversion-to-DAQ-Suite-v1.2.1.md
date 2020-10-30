@@ -102,4 +102,4 @@ setup python  # 'current' is v3.8.3b
 source moo_venv/bin/activate
 which moo
 ```
-* A remaining question is how to pick a particular version of code on the _moo_ repo, rather than just getting the HEAD of the _master_ branch
+* A remaining question is how to pick a particular version of code from the _moo_ repo, rather than just getting the HEAD of the _master_ branch (this is just a question about how to use GitHub, I'm sure)
