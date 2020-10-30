@@ -6,7 +6,7 @@ Packaging
 * code library; new repo?
 * DAQModule to read from Queue and write to DataStore?  
   * need to understand what is needed. do we need serialization, or will we just get array of bytes?
-  * volunteer to talk with Roland to learn what the interface should be?
+  * volunteer to talk with Roland to learn what the interface should be?  That is, what will be the C++ type of the objects that we read from the Queue?
 
 Conversion to DAQ SW Suite 1.2.1
 * update to new daq-buildtools
@@ -19,6 +19,7 @@ Deferred tasks, cleanup, minor improvements
 
 1. Software library
 1. Demo app that creates fake data in the format that is expected from the Readout App UpstreamDAQ DAQModule(s), puts the data on a Queue, and then reads the data off the Queue and writes it to an HDF5 file.
+   * DAQProcess:  FakeReadoutModule (DAQModule1) --> Queue(TypeX) --> DataWriterModule (DAQModule2)
 
 ### Laundry list of Deferred tasks, cleanup, minor improvements
 
