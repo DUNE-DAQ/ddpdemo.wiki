@@ -12,6 +12,7 @@ Conversion to DAQ SW Suite 1.2.1
 * update to new daq-buildtools
 * update to new command+data model
 * I’m not sure whether (or when) we want to commit to this, since there is still development on v1.2.1
+* Marco and I are working on this
 
 Deferred tasks, cleanup, minor improvements
 
@@ -20,12 +21,15 @@ Deferred tasks, cleanup, minor improvements
 1. Data storage software library with DataStore interface, HDF5 DataStore implementation, and possibly a re-usable DAQModule for writing data (but maybe not the latter)
 1. Demo app that creates fake data in the format that is expected from the Readout App UpstreamDAQ DAQModule(s), puts the data on a Queue, and then reads the data off the Queue and writes it to an HDF5 file.
    * DAQProcess:  FakeReadoutModule [DAQModule1] --> Queue(TypeX) --> DataWriterModule [DAQModule2]
+
 1. [unlikely at this time: ROOT file DataStore]
 1. [unlikely at this time: HDF5 file data-packaging features like file size limit]
 
 ### Laundry list of Deferred tasks, cleanup, minor improvements
 
 Dynamic instantiation of DataStore instances
+
+Support for different DataSet data types within HDF5 files
 
 Unit test ideas
 * a test that checks for memory leaks
