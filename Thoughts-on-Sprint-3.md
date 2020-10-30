@@ -1,0 +1,27 @@
+30-Oct-2020, KAB
+
+### Several categories of possible work
+
+Packaging
+* code library; new repo?
+* DAQModule to read from Queue and write to DataStore?  
+  * need to understand what is needed. do we need serialization, or will we just get array of bytes?
+  * volunteer to talk with Roland to learn what the interface should be?
+
+Conversion to DAQ SW Suite 1.2.1
+* update to new daq-buildtools
+* update to new command+data model
+* I’m not sure whether (or when) we want to commit to this, since there is still development on v1.2.1
+
+Deferred tasks, cleanup, minor improvements
+
+### Possible deliverables
+
+1. Software library
+1. Demo app that creates fake data in the format that is expected from the Readout App UpstreamDAQ DAQModule(s), puts the data on a Queue, and then reads the data off the Queue and writes it to an HDF5 file.
+
+### Laundry list of Deferred tasks, cleanup, minor improvements
+
+Unit test ideas
+* a test that checks for memory leaks
+* a test that confirms that reading & writing isn’t affected by whether one uses the same DataStore object or not
