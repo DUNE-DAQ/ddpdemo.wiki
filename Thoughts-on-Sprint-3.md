@@ -5,11 +5,11 @@
 Packaging
 * code library; new repo?
   * do we have a volunteer to talk with SW Coordination folks and look at existing patterns to make a recommendation in this area?
-  * [there are some additional details on this in the _Possible Deliverables_ section below]
+  * [there are some additional details on what is needed for this in the _Possible Deliverables_ section below]
 * DAQModule to read from Queue and write to DataStore?  
   * need to understand what is needed. Do we need serialization, or will we just get array of bytes?
   * do we have a volunteer to talk with Roland to learn what the interface should be?  That is, what will be the C++ type of the objects that we read from the Queue?
-  * [there are some additional details on this in the _Possible Deliverables_ section below]
+  * [there are some additional details on what is needed for this in the _Possible Deliverables_ section below]
 
 Conversion to DAQ SW Suite 1.2.1
 * update to new daq-buildtools
