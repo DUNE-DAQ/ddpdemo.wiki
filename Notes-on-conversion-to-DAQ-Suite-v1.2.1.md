@@ -29,6 +29,7 @@ With the five different demo apps in _ddpdemo_, I suspect that we will end up wi
 
 Something to remember to add to the introduction to the cookbook steps:  commands and the data that goes with them is tied together in the v1.2.1 command/config model.  For the _conf_ command (configure), the data is the configuration of the DAQProcess and (later) whatever hardware it is responsible for.  For the _start_ command, the data is currently the run number.
 My sense is that this close link between command and configuration is important to understand.  And, I suspect that I should stop thinking about it as 'configuration'.  It's the data that is needed by the DAQProcess and/or DAQModule when the specific command is executed.
+* It would also be good to include a section in the instructions that talk about how one makes changes to a configuration _value_ at runtime, for example.  Can that be done locally in a generated JSON file?  Or does one have to regenerate the JSON from JSONNET?
 
 [to-do: make a simple flow chart of jsonnet file(s) to generated file(s)]
 
