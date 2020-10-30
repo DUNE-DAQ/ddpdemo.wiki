@@ -28,11 +28,11 @@ Deferred tasks, cleanup, minor improvements
 
 1. Data storage software library with DataStore interface, HDF5 DataStore implementation, and possibly(??) a re-usable DAQModule for writing data
 1. Demo app that creates fake data in the format that is expected from the Readout App UpstreamDAQ DAQModule(s), puts the data on a Queue, and then reads the data off the Queue and writes it to an HDF5 file.
-  * DAQProcess:  FakeReadoutModule [DAQModule1] --> Queue(TypeX) --> DataWriterModule [DAQModule2]
-  * &#x1F536; Adam will talk with Roland to ask about several things: &#x1F536;
-    * What is the DAQModule/Queue structure of the Readout App so far?  (Maybe Roland already has a FakeDataProducer and a BinaryDataWriter that talk via a Queue.)
-    * What level of conversion to v1.2.1 DAQ Suite tools is Roland comfortable committing to?
-    * What is the expected handling of TriggerPrimitives vs. raw data in the Readout App?  Since we expect TriggerPrimitives to be relatively small, we expect that they should be aggregated before being written to disk.  What should we plan for in this area?
+   * DAQProcess:  FakeReadoutModule [DAQModule1] --> Queue(TypeX) --> DataWriterModule [DAQModule2]
+   * &#x1F536; Adam will talk with Roland to ask about several things: &#x1F536;
+      * What is the DAQModule/Queue structure of the Readout App so far?  (Maybe Roland already has a FakeDataProducer and a BinaryDataWriter that talk via a Queue.)
+      * What level of conversion to v1.2.1 DAQ Suite tools is Roland comfortable committing to?
+      * What is the expected handling of TriggerPrimitives vs. raw data in the Readout App?  Since we expect TriggerPrimitives to be relatively small, we expect that they should be aggregated before being written to disk.  What should we plan for in this area?
 1. [unlikely at this time: ROOT file DataStore]
 1. [unlikely at this time: HDF5 file data-packaging features like file size limit]
 
