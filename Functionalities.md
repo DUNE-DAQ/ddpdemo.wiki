@@ -7,9 +7,9 @@ This page describes the functionalities provided by the package. In other words,
 
 * **GetAllKeysTest** 
 
-* **SimpleDiskWriter** Once the command *start* is given, it starts writing in the configured *dataWriter* vectors of `int`.
+* **SimpleDiskWriter** Once the command *start* is given, it starts writing in the configured *dataWriter_* vectors of `int`.
 
-* **SimpleDiskReader** 
+* **SimpleDiskReader** Upon receiving a *start* command, it reads from a *dataReader_* a single data block identified by `key_eventID_, key_detectorID_, key_geoLocationID_`. After that it sleeps until the *stop* command is given.
 
 
 # Utilities / Plugin
