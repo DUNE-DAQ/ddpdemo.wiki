@@ -13,7 +13,7 @@ Conversion to DAQ SW Suite 1.2.1
 * update to new daq-buildtools
 * update to new command+data model
 * I’m not sure whether (or when) we want to commit to this, since there is still development on v1.2.1
-* Marco and I are working on this
+* Marco and I are working on understanding what will be needed for this
 
 Deferred tasks, cleanup, minor improvements
 
