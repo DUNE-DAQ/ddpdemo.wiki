@@ -21,7 +21,7 @@ Deferred tasks, cleanup, minor improvements
 
 ### Possible deliverables
 
-1. Data storage software library with DataStore interface, HDF5 DataStore implementation, and possibly a re-usable DAQModule for writing data (but maybe not the latter)
+1. Data storage software library with DataStore interface, HDF5 DataStore implementation, and possibly(??) a re-usable DAQModule for writing data
 1. Demo app that creates fake data in the format that is expected from the Readout App UpstreamDAQ DAQModule(s), puts the data on a Queue, and then reads the data off the Queue and writes it to an HDF5 file.
    * DAQProcess:  FakeReadoutModule [DAQModule1] --> Queue(TypeX) --> DataWriterModule [DAQModule2]
 1. [unlikely at this time: ROOT file DataStore]
