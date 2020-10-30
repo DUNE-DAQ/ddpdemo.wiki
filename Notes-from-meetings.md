@@ -1,3 +1,9 @@
+30-Oct-2020, First discussion of Sprint 3 possibilities, Kurt's notes
+* Adam, Carlos, Marco, and Kurt
+* We talked through the note notes that I prepared [here](https://github.com/DUNE-DAQ/ddpdemo/wiki/Thoughts-on-Sprint-3), and I added information to those notes based on what we discussed.
+* Marco suggested that we mention some of the possibilities for Sprint 3, and the issues that affect them, in our talk at the DAQ General Meeting on Monday, and I will include that.
+* We will meet next on Tuesday, 03-Nov, at 07:30/13:30/14:30.
+
 27-Oct-2020, End-of-Sprint 2 meeting, Kurt's notes
 * Adam, Carlos, Marco, and Kurt
 * Notes from what I presented and what we discussed are [here](https://github.com/DUNE-DAQ/ddpdemo/files/5446507/DDPDemo_EndOfSprint2.pdf)
