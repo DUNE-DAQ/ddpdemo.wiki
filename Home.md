@@ -1,3 +1,5 @@
+[[Functionalities|Functionalities]]
+
 [[Installing and Running|Installing and Running]] (step-by-step instructions) [Updated for Sprint 2]
 
 [[Validating the deliverables from Sprint 2|Validating the deliverables from Sprint 2]]
