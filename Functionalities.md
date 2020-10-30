@@ -3,7 +3,7 @@ This page describes the functionalities provided by the package. In other words,
 # Modules
 * **DataGenerator** 
 
-* **DataTransferModule** 
+* **DataTransferModule** Upon receiving a *start* command, it reads every entry from a *inputDataStore_* and copies the entry into an *outputDataStore_*. After that it sleeps until the *stop* command is given.
 
 * **GetAllKeysTest**  Upon receiving a *start* command, it reads from a *dataStore_* the vector of *StorageKey*s contained in the store (file). After that it sleeps until the *stop* command is given.
 
