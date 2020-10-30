@@ -22,18 +22,17 @@ Conversion to DAQ SW Suite 1.2.1
     * Even with this good choice, we still need to understand whether we have enough information to make the minimal changes to _ddpdemo_ to work with the new command+data model.
   * I wondered whether people can edit the generated JSON to change a parameter value at runtime.  Marco felt that we could.
 
-Adam will talk with Roland to ask about several things:
-* What is the DAQModule/Queue structure of the Readout App so far?  (Maybe Roland already has a FakeDataProducer and a BinaryDataWriter that talk via a Queue.)
-* What level of conversion to v1.2.1 DAQ Suite tools is Roland comfortable committing to?
-* What is the expected handling of TriggerPrimitives vs. raw data in the Readout App?  
-
 Deferred tasks, cleanup, minor improvements
 
 ### Possible deliverables
 
 1. Data storage software library with DataStore interface, HDF5 DataStore implementation, and possibly(??) a re-usable DAQModule for writing data
 1. Demo app that creates fake data in the format that is expected from the Readout App UpstreamDAQ DAQModule(s), puts the data on a Queue, and then reads the data off the Queue and writes it to an HDF5 file.
-   * DAQProcess:  FakeReadoutModule [DAQModule1] --> Queue(TypeX) --> DataWriterModule [DAQModule2]
+  * DAQProcess:  FakeReadoutModule [DAQModule1] --> Queue(TypeX) --> DataWriterModule [DAQModule2]
+  * Adam will talk with Roland to ask about several things:
+    * What is the DAQModule/Queue structure of the Readout App so far?  (Maybe Roland already has a FakeDataProducer and a BinaryDataWriter that talk via a Queue.)
+    * What level of conversion to v1.2.1 DAQ Suite tools is Roland comfortable committing to?
+    * What is the expected handling of TriggerPrimitives vs. raw data in the Readout App?  Since we expect TriggerPrimitives to be relatively small, we expect that they should be aggregated before being written to disk.  What should we plan for in this area?
 1. [unlikely at this time: ROOT file DataStore]
 1. [unlikely at this time: HDF5 file data-packaging features like file size limit]
 
