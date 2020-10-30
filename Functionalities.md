@@ -1,0 +1,1 @@
+This page describes the functionalities provided by the package. In other words, this is a description of the DAQ Module implemented in this package. 
