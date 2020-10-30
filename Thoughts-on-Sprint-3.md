@@ -4,6 +4,7 @@
 
 Packaging
 * code library; new repo?
+  * volunteer to talk with SW Coordination folks and look at existing patterns to make a recommendation in this area?
 * DAQModule to read from Queue and write to DataStore?  
   * need to understand what is needed. do we need serialization, or will we just get array of bytes?
   * volunteer to talk with Roland to learn what the interface should be?  That is, what will be the C++ type of the objects that we read from the Queue?
@@ -29,6 +30,11 @@ Deferred tasks, cleanup, minor improvements
 Dynamic instantiation of DataStore instances
 
 Support for different DataSet data types within HDF5 files
+
+Little things:
+* move method definitions to *.cpp files
+* zero-pad top-level group names in HDF5 files
+* group StorageKey-related utility functions in one class/file
 
 Unit test ideas
 * a test that checks for memory leaks
