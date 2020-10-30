@@ -1,7 +1,7 @@
 This page describes the functionalities provided by the package. In other words, this is a description of the DAQ Modules implemented in this package and of the utilities developed for their purpose. 
 
 # Modules
-* **DataGenerator** 
+* **DataGenerator** Upon receiving a *start* command, it generates chunks of memory of configurable size and puts them into a file. I repeats this operation until *stop* command is given.
 
 * **DataTransferModule** Upon receiving a *start* command, it reads every entry from a *inputDataStore_* and copies the entry into an *outputDataStore_*. After that it sleeps until the *stop* command is given.
 
