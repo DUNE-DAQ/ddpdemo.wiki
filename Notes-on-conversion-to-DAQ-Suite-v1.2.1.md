@@ -164,7 +164,7 @@ cd sourcecode/listrev/schema/
             > $outhpp
 ### end of generate.sh changes
 ./generate.sh 
-moo compile -M "`pwd`/../../appfwk/schema" listrev-job.jsonnet
+moo -M "`pwd`/../../appfwk/schema" compile listrev-job.jsonnet
 # check that only generate.sh has substantive changes
 git status
 # see that new files were created underneath the include directory
