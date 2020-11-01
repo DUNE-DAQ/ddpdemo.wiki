@@ -106,7 +106,7 @@ which moo
 
 ***
 
-31-Oct-2020, Here are the steps that I used to re-create the derived files in the _listrev_ repo (on the _jcfreeman2/build_against_daq-buildtools_develop_ branch)
+01-Nov-2020, Here are the steps that I used to re-create the derived files in the _listrev_ repo (on the _jcfreeman2/build_against_daq-buildtools_develop_ branch)
 
 ```
 mkdir <MyTopDir>
@@ -164,7 +164,7 @@ cd sourcecode/listrev/schema/
             > $outhpp
 ### end of generate.sh changes
 ./generate.sh 
-moo -M "`pwd`/../../appfwk/schema" compile listrev-job.jsonnet
+moo -M "`pwd`/../../appfwk/schema" compile listrev-job.jsonnet > listrev-job.json
 # check that only generate.sh has substantive changes
 git status
 # see that new files were created underneath the include directory
