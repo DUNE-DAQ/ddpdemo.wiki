@@ -109,5 +109,66 @@ which moo
 31-Oct-2020, Here are the steps that I used to re-create the derived files in the _listrev_ repo (on the _jcfreeman2/build_against_daq-buildtools_develop_ branch)
 
 ```
-
+mkdir <MyTopDir>
+cd <MyTopDir>
+curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/v1.2.1/bin/quick-start.sh
+chmod +x quick-start.sh
+./quick-start.sh
+cd sourcecode
+git clone https://github.com/DUNE-DAQ/appfwk.git
+git clone https://github.com/DUNE-DAQ/cmdlib.git
+cd ..
+. ./setup_build_environment  # Only needs to be done once in a given shell
+./build_daq_software.sh --install
+cd sourcecode/
+git clone https://github.com/DUNE-DAQ/listrev.git
+cd listrev/
+git checkout jcfreeman2/build_against_daq-buildtools_develop 
+cd ../../
+./build_daq_software.sh --install
+setup python  # 'current' is v3.8.3b
+# Create a python virtual env, e.g named as “moo_venv”
+python -m venv moo_venv
+# Activate the venv
+source moo_venv/bin/activate
+# Install all dependencies
+pip install jsonnet jsonpointer Jinja2 anyconfig numpy jsonschema
+# install the moo module
+pip install git+git://github.com/brettviren/moo.git
+git clone https://github.com/brettviren/moo.git
+cd moo
+git checkout 0.2.0
+cd ..
+cd sourcecode/listrev/schema/
+### edit generate.sh to make the following changes:
+--- a/schema/generate.sh
++++ b/schema/generate.sh
+@@ -8,14 +8,16 @@ set -x
+ render () {
+     local name="$1" ; shift
+     local What="$1" ; shift
+-    local outdir="${1:-$srcdir/src/${name}}"
++    local outdir="${1:-$srcdir/include/listrev/${name}}"
+     local what="$(echo $What | tr '[:upper:]' '[:lower:]')"
+     local tmpl="o${what}.hpp.j2"
+     local outhpp="$outdir/${What}.hpp"
+     mkdir -p $outdir
+     moo -g '/lang:ocpp.jsonnet' -M $mydir  \
++        -M "<MyTopDir>/moo/moo/jsonnet-code" \
++        -T "<MyTopDir>/moo/moo/templates" \
+         -A path="dunedaq.listrev.${name}" \
+-        -A ctxpath="dunedaq.listrev" \
++        -A ctxpath="dunedaq" \
+         -A os="listrev-${name}-schema.jsonnet" \
+            render omodel.jsonnet $tmpl \
+            > $outhpp
+### end if generate.sh changes
+./generate.sh 
+moo compile -M "`pwd`/../../appfwk/schema" listrev-job.jsonnet
+# check that only generate.sh has substantive changes
+git status
+# see that new files were created underneath the include directory
+ls -alF ../include/listrev/rdlg/
+# see that a new instance of listrev-job.json was created, too
+ls -alF
 ```
