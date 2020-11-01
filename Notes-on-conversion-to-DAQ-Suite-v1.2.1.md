@@ -162,7 +162,7 @@ cd sourcecode/listrev/schema/
          -A os="listrev-${name}-schema.jsonnet" \
             render omodel.jsonnet $tmpl \
             > $outhpp
-### end if generate.sh changes
+### end of generate.sh changes
 ./generate.sh 
 moo compile -M "`pwd`/../../appfwk/schema" listrev-job.jsonnet
 # check that only generate.sh has substantive changes
