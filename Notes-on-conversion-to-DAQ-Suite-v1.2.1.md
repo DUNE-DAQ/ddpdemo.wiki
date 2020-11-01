@@ -103,4 +103,11 @@ source moo_venv/bin/activate
 which moo
 ```
 * A remaining question is how to pick a particular version of code from the _moo_ repo, rather than just getting the HEAD of the _master_ branch (this is just a question about how to use GitHub, I'm sure)
-* It's good to now have the *.hpp.j2 files in the _develop_ branch of _appfwk_ now (< 30-Oct)
+
+***
+
+31-Oct-2020, Here are the steps that I used to re-create the derived files in the _listrev_ repo (on the _jcfreeman2/build_against_daq-buildtools_develop_ branch)
+
+```
+
+```
