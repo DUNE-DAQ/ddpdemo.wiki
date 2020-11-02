@@ -9,7 +9,7 @@ Two concrete implementations are available: HDF5 and a "black hole".
 ![Interfaces](https://user-images.githubusercontent.com/31312964/97871248-1c819700-1d0c-11eb-8efc-9b24d81ce054.png)
 
 The external dependency of HighFive::File is encapsulated in a specific implementation of `DataStore`. 
-The mapping between our `StorageKey` and HDF5 paths is done with a dedicated utility to that keeps track of the version in order to apply the correct mapping. 
+The mapping between our `StorageKey` and HDF5 paths is done with a dedicated utility that keeps track of the version in order to apply the correct mapping. 
 
 
 # Modules
