@@ -1,4 +1,5 @@
-This page describes the functionalities provided by the package. In other words, this is a description of the DAQ Modules implemented in this package and of the utilities developed for their purpose. 
+This page describes the functionalities provided by the package. 
+In other words, this is a description of the DAQ Modules implemented in this package and of the utilities developed for their purpose. 
 
 # Utilities / Plugin
 The package defines the interfaces for `DataStore`s whose data retrieving process is driven by keys.
@@ -6,6 +7,10 @@ The system provides support for the keys as well.
 Two concrete implementations are available: HDF5 and a "black hole".
 
 ![Interfaces](https://user-images.githubusercontent.com/31312964/97871248-1c819700-1d0c-11eb-8efc-9b24d81ce054.png)
+
+The external dependency of HighFive::File is encapsulated in a specific implementation of `DataStore`. 
+The mapping between our `StorageKey` and HDF5 paths is done with a dedicated utility to that keeps track of the version in order to apply the correct mapping. 
+
 
 # Modules
 * **DataGenerator** Upon receiving a *start* command, it generates chunks of memory of configurable size and puts them into a file. I repeats this operation until *stop* command is given.
