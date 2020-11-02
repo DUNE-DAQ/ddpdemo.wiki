@@ -5,7 +5,7 @@ The package defines the interfaces for `DataStore`s whose data retrieving proces
 The system provides support for the keys as well. 
 Two concrete implementations are available: HDF5 and a "black hole".
 
-![Interfaces](https://user-images.githubusercontent.com/31312964/97737088-74ce5400-1ad4-11eb-9c1c-aaf081ad16b6.png)
+![Interfaces](https://user-images.githubusercontent.com/31312964/97871248-1c819700-1d0c-11eb-8efc-9b24d81ce054.png)
 
 # Modules
 * **DataGenerator** Upon receiving a *start* command, it generates chunks of memory of configurable size and puts them into a file. I repeats this operation until *stop* command is given.
