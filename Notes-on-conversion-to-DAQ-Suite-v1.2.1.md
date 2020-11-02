@@ -173,4 +173,9 @@ git status
 ls -alF ../include/listrev/rdlg/
 # see that a new instance of listrev-job.json was created, too
 ls -alF
+
+# Question:  if I want to change the number of integers generated in a run of the listrev job, 
+# may I simply edit the value of the "nIntsPerList" parameter in listrev-job.json, or would I
+# need to edit the parameter value in listrev-job.jsonnet and re-generate listrev-job.json?
+# (I hope that I can directly edit values in the *.json file.)
 ```
