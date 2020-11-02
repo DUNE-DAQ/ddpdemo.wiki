@@ -106,9 +106,9 @@ which moo
 
 ***
 
-### One set of steps to reproduce _listrev_ derived files
+### One set of steps to reproduce _listrev_ generated files
 
-01-Nov-2020, Here are the steps that I used to re-create the derived files in the _listrev_ repo (on the _jcfreeman2/build_against_daq-buildtools_develop_ branch)
+01-Nov-2020, Here are the steps that I used to re-create the generated files in the _listrev_ repo (on the _jcfreeman2/build_against_daq-buildtools_develop_ branch)
 
 ```
 mkdir <MyTopDir>
