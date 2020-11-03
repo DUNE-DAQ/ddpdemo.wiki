@@ -3,6 +3,7 @@
 * Adam is thinking about good ways to measure the performance of the HDF5 data-writing code.  He would like to have a realistic model for the data (e.g. the HDF5 Groups and DataSets within the files).  If anyone has good ideas on this, please send them around.
 * I talked a little about our discussions with offline folks about the data format.  As part of this, Marco mentioned that ROOT 7 will support HDF5.  Adam mentioned that he doesn't like the model of a DAQ application, like the Readout App, writing ROOT files.
 * Marco asked about the state of the `quick_start.sh` script.  Does it have all of the pieces necessary to set up a v1.2.1 environment.  We were not sure.  I will check and send a message on Slack.  
+* We decided to **not** ask for the HighFive libraries to be moved from `products` to `products_dev` or for the setup of the `products_dev` area to be automatically added to the `setup_build_environment` script.
 * Marco will create a _ddpdemo_ branch and try to convert the CMakeLists.txt to v1.2.1 and get _ddpdemo_ to build.  (Effectively upgrading to _daq-buildtools_ v1.2.1)
 * Adam and Marco reminded us that we should change "event" to "TriggerRecord" in StorageKey, etc.  (After the meeting, Marco created a GitHub Issue for this.)
 
