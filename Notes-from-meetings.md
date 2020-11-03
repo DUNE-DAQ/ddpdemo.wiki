@@ -1,3 +1,11 @@
+03-Nov-2020, Discussion of Sprint 3 possibilities, Kurt's notes
+* Adam has talked with Roland.  The Readout App has some work to be done, and might be available in ~10 days.  Roland found an issue with adding an external library to the build, and he expects that we may see a similar problem with our addition of HighFive to our builds.  Roland has primarily focused on the FELIX readout, not on Trigger Primitive readout.  We believe that Roland is planning to fully convert to DAQ Suite 1.2.1 for the Readout App.  I may send a follow-up email to Roland asking about the type of data that is passed around inside the Readout App DAQProcess (maybe it's just a block of bytes).
+* Adam is thinking about good ways to measure the performance of the HDF5 data-writing code.  He would like to have a realistic model for the data (e.g. the HDF5 Groups and DataSets within the files).  If anyone has good ideas on this, please send them around.
+* I talked a little about our discussions with offline folks about the data format.  As part of this, Marco mentioned that ROOT 7 will support HDF5.  Adam mentioned that he doesn't like the model of a DAQ application, like the Readout App, writing ROOT files.
+* Marco asked about the state of the `quick_start.sh` script.  Does it have all of the pieces necessary to set up a v1.2.1 environment.  We were not sure.  I will check and send a message on Slack.  
+* Marco will create a _ddpdemo_ branch and try to convert the CMakeLists.txt to v1.2.1 and get _ddpdemo_ to build.  (Effectively upgrading to _daq-buildtools_ v1.2.1)
+* Adam and Marco reminded us that we should change "event" to "TriggerRecord" in StorageKey, etc.  (After the meeting, Marco created a GitHub Issue for this.)
+
 30-Oct-2020, First discussion of Sprint 3 possibilities, Kurt's notes
 * Adam, Carlos, Marco, and Kurt
 * We talked through the note notes that I prepared [here](https://github.com/DUNE-DAQ/ddpdemo/wiki/Thoughts-on-Sprint-3), and I added information to those notes based on what we discussed.
