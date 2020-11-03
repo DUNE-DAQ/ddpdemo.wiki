@@ -179,3 +179,57 @@ ls -alF
 # need to edit the parameter value in listrev-job.jsonnet and re-generate listrev-job.json?
 # (I hope that I can directly edit values in the *.json file.)
 ```
+
+03-Nov-2020, Alternative steps that take advantage of Pengfei'e 'venv' setup script:
+
+```
+mkdir <MyTopDir>
+cd <MyTopDir>
+curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/dingpf/python-venv/bin/quick-start.sh
+chmod +x quick-start.sh
+./quick-start.sh
+source ./setup_build_environment
+source  setup_python_venv
+cd sourcecode
+git clone https://github.com/DUNE-DAQ/appfwk.git
+git clone https://github.com/DUNE-DAQ/cmdlib.git
+cd ..
+. ./setup_build_environment  # Only needs to be done once in a given shell
+./build_daq_software.sh --install
+cd sourcecode/
+git clone https://github.com/DUNE-DAQ/listrev.git
+cd listrev/
+git checkout jcfreeman2/build_against_daq-buildtools_develop 
+cd ../../
+./build_daq_software.sh --install
+cd sourcecode/listrev/schema/
+### edit generate.sh to make the following changes:
+--- a/schema/generate.sh
++++ b/schema/generate.sh
+@@ -8,14 +8,16 @@ set -x
+ render () {
+     local name="$1" ; shift
+     local What="$1" ; shift
+-    local outdir="${1:-$srcdir/src/${name}}"
++    local outdir="${1:-$srcdir/include/listrev/${name}}"
+     local what="$(echo $What | tr '[:upper:]' '[:lower:]')"
+     local tmpl="o${what}.hpp.j2"
+     local outhpp="$outdir/${What}.hpp"
+     mkdir -p $outdir
+     moo -g '/lang:ocpp.jsonnet' -M $mydir  \
+         -A path="dunedaq.listrev.${name}" \
+-        -A ctxpath="dunedaq.listrev" \
++        -A ctxpath="dunedaq" \
+         -A os="listrev-${name}-schema.jsonnet" \
+            render omodel.jsonnet $tmpl \
+            > $outhpp
+### end of generate.sh changes
+./generate.sh 
+moo -M "`pwd`/../../appfwk/schema" compile listrev-job.jsonnet > listrev-job.json
+# check that only generate.sh has substantive changes
+git status
+# see that new files were created underneath the include directory
+ls -alF ../include/listrev/rdlg/
+# see that a new instance of listrev-job.json was created, too
+ls -alF
+```
