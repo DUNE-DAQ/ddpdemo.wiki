@@ -33,6 +33,8 @@ Deferred tasks, cleanup, minor improvements
       * What is the DAQModule/Queue structure of the Readout App so far?  (Maybe Roland already has a FakeDataProducer and a BinaryDataWriter that talk via a Queue.)
       * What level of conversion to v1.2.1 DAQ Suite tools is Roland comfortable committing to?
       * What is the expected handling of TriggerPrimitives vs. raw data in the Readout App?  Since we expect TriggerPrimitives to be relatively small, we expect that they should be aggregated before being written to disk.  What should we plan for in this area?
+      * Adding a question or two on 03-Nov:
+         * What will the stored data look like inside each HDF5 DataSet?  (We don't need to know this for our _ddpdemo_ work, but it will be useful to know in our discussions with offline colleagues.)
 1. [unlikely at this time: ROOT file DataStore]
 1. [unlikely at this time: HDF5 file data-packaging features like file size limit]
 
