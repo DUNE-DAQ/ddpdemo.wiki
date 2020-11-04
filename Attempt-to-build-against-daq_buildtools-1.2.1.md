@@ -7,4 +7,4 @@ I tired first using Kurt's instructions from [here](https://github.com/DUNE-DAQ/
 ## second attempt
 I will use the instruction marked as 01 November 2020, from the same page as attempt one. 
 The building of the appfwk and cmdlib is ok, but it has to be noted that no code was generated: the generated code came with the github repository. 
-
+Instead of cloning listrev, I'm cloning `ddpdemo`.
