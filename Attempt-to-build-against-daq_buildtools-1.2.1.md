@@ -41,4 +41,4 @@ I'm trying to build again and I finally have the first error that is related to 
 CMake Error at ddpdemo/CMakeLists.txt:15 (daq_point_build_to):
   Unknown CMake command "daq_point_build_to".
 ```
-
+I changed the library definition in our `CMakeLists.txt` according to the new definitions and I got proper compile errors on our code. 
