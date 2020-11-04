@@ -185,7 +185,7 @@ ls -alF
 ```
 mkdir <MyTopDir>
 cd <MyTopDir>
-curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/dingpf/python-venv/bin/quick-start.sh
+curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
 chmod +x quick-start.sh
 ./quick-start.sh
 source ./setup_build_environment
