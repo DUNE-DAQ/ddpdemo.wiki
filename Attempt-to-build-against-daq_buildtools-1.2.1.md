@@ -33,5 +33,12 @@ Because of that I tried a
 ```
 At this point the system did the clean but it also noticed that I don't have dependencies for `HighFive`.
 So before installing against I change `setup_build_environment` according to [the installation instructions of ddpdemo](https://github.com/DUNE-DAQ/ddpdemo/wiki/Installing-and-Running)
-
+Now again I'm doing the environment setup. 
+Because I have to rebuild my environment but the script was called before, I log off and in again.
+It seems it is successful. 
+I'm trying to build again and I finally have the first error that is related to ddpdemo/CMakeLists.txt 
+```
+CMake Error at ddpdemo/CMakeLists.txt:15 (daq_point_build_to):
+  Unknown CMake command "daq_point_build_to".
+```
 
