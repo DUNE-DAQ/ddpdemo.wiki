@@ -234,6 +234,6 @@ ls -alF ../include/listrev/rdlg/
 ls -alF
 
 # In subsequent login shells, one needs to 
-source moo_venv/bin/activate
-# in order to get access to moo
+source setup_python_venv
+# in order to get access to moo...
 ```
