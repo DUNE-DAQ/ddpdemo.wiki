@@ -237,3 +237,7 @@ ls -alF
 source setup_python_venv
 # in order to get access to moo...
 ```
+
+04-Nov-2020, KAB: Question related to command+data code & config generation:
+1. How would we specify that a parameter can be defaulted (i.e. left out) in the JSON file?
+1. How should nested parameters be represented in the *-make.jsonnet file?
