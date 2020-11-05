@@ -35,7 +35,7 @@ My sense is that this close link between command and configuration is important 
 
 ```
 appfwk/schema/*.hpp.j2                \
-appfwk/scheme/appfwk-cmd-make.jsonnet | ?-> generate.sh ?-> listrev/schema/listrev-job.json
+appfwk/scheme/appfwk-cmd-make.jsonnet | ?-> 'moo compile' ?-> listrev/schema/listrev-job.json
 listrev/schema/listrev-job.jsonnet    /
   (listrev-rdlg-make.jsonnet)        /
 ```
@@ -242,6 +242,7 @@ source setup_python_venv
 1. How would we specify that a parameter can be defaulted (i.e. left out) in the JSON file?
 1. How should nested parameters be represented in the *-make.jsonnet file?
 1. Why can't we use `s.string` as a type when defining fields inside a record?
+1. Is it true that there isn't really anything that ties the Struct/Nljs creation to the JSON creation?  (I don't see any reference to the *-schema.jsonnet file in the *-job.jsonnet and *-make.jsonnet files.)
 
 Reference documentation
 * moo oschema functions: [https://github.com/brettviren/moo/blob/master/moo/jsonnet-code/oschema.jsonnet](https://github.com/brettviren/moo/blob/master/moo/jsonnet-code/oschema.jsonnet)
