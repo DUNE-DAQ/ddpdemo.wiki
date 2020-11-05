@@ -241,6 +241,7 @@ source setup_python_venv
 04-Nov-2020, KAB: Question related to command+data code & config generation:
 1. How would we specify that a parameter can be defaulted (i.e. left out) in the JSON file?
 1. How should nested parameters be represented in the *-make.jsonnet file?
+1. Why can't we use `s.string` as a type when defining fields inside a record?
 
 Reference documentation
 * moo oschema functions: [https://github.com/brettviren/moo/blob/master/moo/jsonnet-code/oschema.jsonnet](https://github.com/brettviren/moo/blob/master/moo/jsonnet-code/oschema.jsonnet)
