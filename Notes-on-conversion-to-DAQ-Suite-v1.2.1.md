@@ -256,6 +256,12 @@ cd <MyTopDir>
 curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
 chmod +x quick-start.sh
 ./quick-start.sh
+### add the following lines to the setup_build_environment script to setup the HighFive package
+# 12a13
+# > . /cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev/setup
+# 36a38,39
+# > setup_returns=$setup_returns"$? "
+# > setup highfive v2_2_2 -q e19:prof
 source ./setup_build_environment
 source  setup_python_venv
 cd sourcecode
