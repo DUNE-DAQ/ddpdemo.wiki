@@ -285,4 +285,4 @@ cd ../../
 #
 . ./setup_runtime_environment
 daq_application -c stdin://sourcecode/ddpdemo/schema/data-generator-job.json
-# once inside the program, type "init", etc
+# once inside the program, type "init", "conf", "start", "stop", and ^D to exit
