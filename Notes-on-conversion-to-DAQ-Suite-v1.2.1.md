@@ -282,6 +282,7 @@ cd ddpdemo/
 git checkout DBTandCodeGenUpdates
 cd ../../
 ./build_daq_software.sh --install
+#
+. ./setup_runtime_environment
 daq_application -c stdin://sourcecode/ddpdemo/schema/data-generator-job.json
-# once inside the program, type "init"
-# this currently gives an error about not finding the DataGenerator plugin
+# once inside the program, type "init", etc
