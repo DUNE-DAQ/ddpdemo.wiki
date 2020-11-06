@@ -247,3 +247,35 @@ source setup_python_venv
 Reference documentation
 * moo oschema functions: [https://github.com/brettviren/moo/blob/master/moo/jsonnet-code/oschema.jsonnet](https://github.com/brettviren/moo/blob/master/moo/jsonnet-code/oschema.jsonnet)
 * appfwk cmd functions: [https://github.com/DUNE-DAQ/appfwk/blob/develop/schema/appfwk-cmd-make.jsonnet](https://github.com/DUNE-DAQ/appfwk/blob/develop/schema/appfwk-cmd-make.jsonnet)
+
+06-Nov-2020, Steps to run tests of _ddpdemo_ changes so far
+
+```
+mkdir <MyTopDir>
+cd <MyTopDir>
+curl -O https://raw.githubusercontent.com/DUNE-DAQ/daq-buildtools/develop/bin/quick-start.sh
+chmod +x quick-start.sh
+./quick-start.sh
+source ./setup_build_environment
+source  setup_python_venv
+cd sourcecode
+git clone https://github.com/DUNE-DAQ/appfwk.git
+git clone https://github.com/DUNE-DAQ/cmdlib.git
+cd ..
+. ./setup_build_environment  # Only needs to be done once in a given shell
+./build_daq_software.sh --install
+cd sourcecode/
+git clone https://github.com/DUNE-DAQ/listrev.git
+cd listrev/
+git checkout jcfreeman2/build_against_daq-buildtools_develop 
+cd ../../
+./build_daq_software.sh --install
+cd sourcecode/
+git clone https://github.com/DUNE-DAQ/ddpdemo.git
+cd ddpdemo/
+git checkout DBTandCodeGenUpdates
+cd ../../
+./build_daq_software.sh --install
+daq_application -c stdin://sourcecode/ddpdemo/schema/data-generator-job.json
+# once inside the program, type "init"
+# this currently gives an error about not finding the DataGenerator plugin
