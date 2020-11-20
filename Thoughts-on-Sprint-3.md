@@ -1,3 +1,9 @@
+20-Nov-2020, new notes, KAB
+
+
+***
+
+
 30-Oct-2020, KAB
 
 ### Several categories of possible work
