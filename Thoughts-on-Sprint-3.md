@@ -25,14 +25,18 @@ Possible stages:
    * This could be the focus of 'Sprint 4'...
    * A dependency: in collaboration with Roland, we should understand what type of data will be delivered to the "data-writing" part of a simple ReadoutApp and how sophisticated we want to make the interface between the "readout" and "data-writing" parts of this simple App.
       * One possibility is that the "readout" code simply calls data-storage library routines, providing the data to be written as simple blocks of bytes.  This may be the simplest option for the "data-writing" code; we would repackage the library and do some cleanup, but the basics are already there.
-      * Another possibility is that the "readout" code transfers data to a "data-writing" module via a Queue in the ReadoutApp.  This option splits into two options:
+      * Another possibility is that the "readout" code transfers data to a "data-writing" module via a Queue in the ReadoutApp.  This option splits into two alternatives:
          * The data is passed between the modules as an array of bytes.
          * The data is passed between the modules inside a container class, such as the dunedaq::Fragment that we have started discussing.
       * If the data is passed between modules as an array of bytes, we could either
          * provide very little (almost none) ability to identify the data with the HDF5 filenames and the names of the Groups and DataSets within the files
-         * asdf
-   * We should be clear about the deliverables of this stage.  I would propose the following:
+         * come up with a temporary way to identify the data
+      * If the data is passed between modules inside a container class, then the basics of that container class will need to be worked out
+      * And, if the data is passed between DAQModules via a Queue, then part of the "data-storage" work will be the creation of the "data-writing" module.
+   * In any case, we should be clear about the deliverables of this stage.  I would propose the following:
       * a dedicated (new) repository for all of the data-store-related non-plugin code that we have developed so far.  That is, DataStore, StorageKey, KeyedDataBlock, HDF5KeyTranslator, HDF5FileUtils, HDF5DataStore, and TrashCanDataStore.
+      * if we create a "data-writing" module, we put it in that new repo
+      * we keep 'demo' apps in the _ddpdemo_ repo
 
 ***
 
