@@ -37,6 +37,7 @@ Possible stages:
       * a dedicated (new) repository for all of the data-store-related non-plugin code that we have developed so far.  That is, DataStore, StorageKey, KeyedDataBlock, HDF5KeyTranslator, HDF5FileUtils, HDF5DataStore, and TrashCanDataStore.
       * if we create a "data-writing" module, we put it in that new repo
       * we keep 'demo' apps in the _ddpdemo_ repo
+      * we should clearly document what the data will look like when it is written to disk (expected filenames, expected groupings within the HDF5 file)
 
 ***
 
