@@ -16,6 +16,16 @@ Scratch pad:
    * library & DAQModule in a new repo/package?
    * describe what HDF5 filenames and contents will look like
 
+Possible stages:
+1. Update to DAQ SW Suite v2.0
+   * update to daq-buildtools v1.3.0 [this may be complete, but we should confirm]
+   * update to code generation (daq-cmake v?, moo v0.4.1?) [I suspect that we will need to modify what we have done so far to take advantage of code-generation features in daq-cmake.  In any case, we need to create 'schema' files for the data-combiner-dem, data-writer-demo, and data-reader-demo.)
+   * switch to a model in which DataStore instances are dynamically created.  [This is the work that Marco has been doing (on the _DataStoreFactory_ branch, I believe).  I expect that these changes will impact the 'schema' files that we create.]
+1. Prepare for data-writing within a simple ReadoutApp
+   * This could be the focus of 'Sprint 4'...
+   * We should be clear about the deliverables of this stage.  I would propose the following:
+      * a dedicated (new) repository for all of the data-store-related non-plugin code that we have developed so far.  That is, DataStore, StorageKey, KeyedDataBlock, HDF5KeyTranslator, HDF5FileUtils, HDF5DataStore, and TrashCanDataStore.
+
 ***
 
 
