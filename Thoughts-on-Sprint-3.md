@@ -1,20 +1,10 @@
 20-Nov-2020, new notes, KAB
 
 Scratch pad:
-* prep for library
-* prep for readout app
-* update to DAQ Suite v2.0
-* do we take on dunedaq::Fragment?
 * DF apps?
 * use of IPM?
 * data samples for offline?
    * ICEBERG plans/opportunities to test new software and data format?
-* beef up StorageKey infrastructure
-   * version number in HDF5 file?
-   * common routines for files and paths
-* boundary conditions for "library" release" - what will things look like to a user of the data-writing code?
-   * library & DAQModule in a new repo/package?
-   * describe what HDF5 filenames and contents will look like
 
 Possible stages:
 1. Update to DAQ SW Suite v2.0
@@ -38,6 +28,11 @@ Possible stages:
       * if we create a "data-writing" module, we put it in that new repo
       * we keep 'demo' apps in the _ddpdemo_ repo
       * we should clearly document what the data will look like when it is written to disk (expected filenames, expected groupings within the HDF5 file)
+   * As part of moving the core classes to a new repository, I propose that we make several 'cleanup' changes:
+      * change the "event" name in StorageKey
+      * provide better organization for StorageKey infrastructure (e.g. common routines for files and paths)
+      * think about providing a StorageKey version in the HDF5 file Attributes
+1. 
 
 ***
 
