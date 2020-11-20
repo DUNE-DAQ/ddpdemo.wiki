@@ -1,5 +1,20 @@
 20-Nov-2020, new notes, KAB
 
+Scratch pad:
+* prep for library
+* prep for readout app
+* update to DAQ Suite v2.0
+* do we take on dunedaq::Fragment?
+* DF apps?
+* use of IPM?
+* data samples for offline?
+   * ICEBERG plans/opportunities to test new software and data format?
+* beef up StorageKey infrastructure
+   * version number in HDF5 file?
+   * common routines for files and paths
+* boundary conditions for "library" release" - what will things look like to a user of the data-writing code?
+   * library & DAQModule in a new repo/package?
+   * describe what HDF5 filenames and contents will look like
 
 ***
 
