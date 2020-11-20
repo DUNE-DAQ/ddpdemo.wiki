@@ -1,11 +1,5 @@
 20-Nov-2020, new notes, KAB
 
-Scratch pad:
-* DF apps?
-* use of IPM?
-* data samples for offline?
-   * ICEBERG plans/opportunities to test new software and data format?
-
 Possible stages:
 1. Update to DAQ SW Suite v2.0
    * update to daq-buildtools v1.3.0 [this may be complete, but we should confirm]
@@ -32,7 +26,14 @@ Possible stages:
       * change the "event" name in StorageKey
       * provide better organization for StorageKey infrastructure (e.g. common routines for files and paths)
       * think about providing a StorageKey version in the HDF5 file Attributes
-1. 
+1. Work on a demo of the DFO (dataflow orchestrator)
+   * working on 'dataflow apps' is part of the overall DFWG plan, so this would be in line with that
+   * it would allow us to start working with the inter-process messaging library
+   * the deliverable could be a set of three demo Apps, one which periodically generates fake Trigger Decision messages, one which demonstrates the DFO functions, and one which pretends to be data collection task.  (These three tasks can be seen on the DF-UD interface diagram.)
+
+Other ideas:
+* data samples for offline?
+   * ICEBERG plans/opportunities to test new software and data format?
 
 ***
 
