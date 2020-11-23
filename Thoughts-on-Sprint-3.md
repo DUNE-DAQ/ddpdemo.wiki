@@ -26,7 +26,7 @@ Possible stages:
       * change the "event" name in StorageKey
       * continue the process of grouping StorageKey infrastructure in one or two files (e.g. common routines for files and paths).  Start using zero-padded numbers in HDF5 files so that they are display in the expected sort order in various HDF5 tools.
       * think about providing a StorageKey version in the HDF5 file Attributes
-      * move method definitions in *.cpp files
+      * move method definitions to *.cpp files
       * add some ERS messages to the DataGenerator and DataCombiner demos to show the user that things are happening in the Running state
 1. Work on a demo of the DFO (dataflow orchestrator)
    * working on 'dataflow apps' is part of the overall DFWG plan, so this would be in line with that
