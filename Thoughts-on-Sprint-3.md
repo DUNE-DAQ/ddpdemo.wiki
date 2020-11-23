@@ -1,7 +1,7 @@
 20-Nov-2020, new notes, KAB
 
 Possible stages:
-1. Update to DAQ SW Suite v2.0
+1. Update to DAQ SW Suite v2.0 (what we're doing now)
    * update to daq-buildtools v1.3.0 [this may be complete, but we should confirm]
    * update to code generation (daq-cmake v?, moo v0.4.1?) [I suspect that we will need to modify what we have done so far to take advantage of code-generation features in daq-cmake.  In any case, we need to create 'schema' files for the data-combiner-dem, data-writer-demo, and data-reader-demo.)
    * switch to a model in which DataStore instances are dynamically created.  [This is the work that Marco has been doing (on the _DataStoreFactory_ branch, I believe).  I expect that these changes will impact the 'schema' files that we create.]
@@ -24,8 +24,10 @@ Possible stages:
       * we should clearly document what the data will look like when it is written to disk (expected filenames, expected groupings within the HDF5 file)
    * As part of moving the core classes to a new repository, I propose that we make several 'cleanup' changes:
       * change the "event" name in StorageKey
-      * provide better organization for StorageKey infrastructure (e.g. common routines for files and paths)
+      * continue the process of grouping StorageKey infrastructure in one or two files (e.g. common routines for files and paths).  Start using zero-padded numbers in HDF5 files so that they are display in the expected sort order in various HDF5 tools.
       * think about providing a StorageKey version in the HDF5 file Attributes
+      * move method definitions in *.cpp files
+      * add some ERS messages to the DataGenerator and DataCombiner demos to show the user that things are happening in the Running state
 1. Work on a demo of the DFO (dataflow orchestrator)
    * working on 'dataflow apps' is part of the overall DFWG plan, so this would be in line with that
    * it would allow us to start working with the inter-process messaging library
