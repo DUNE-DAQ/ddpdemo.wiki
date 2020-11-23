@@ -15,13 +15,13 @@ Possible stages:
       * If the data is passed between modules as an array of bytes, we could either
          * provide very little (almost none) ability to identify the data with the HDF5 filenames and the names of the Groups and DataSets within the files
          * come up with a temporary way to identify the data
-      * If the data is passed between modules inside a container class, then the basics of that container class will need to be worked out and the people to do that work will need to be identified.  (If we take it on, it might become the focus of a Sprint 3.5...)
+      * If the data is passed between modules inside a container class (e.g. dunedaq::Fragment), then the basics of that container class will need to be worked out and the people to do that work will need to be identified.  (If we take it on, it might become the focus of a Sprint 3.5...)
       * And, if the data is passed between DAQModules via a Queue, then part of the "data-storage" work will be the creation of the "data-writing" module.
    * In any case, we should be clear about the deliverables of this stage.  I would propose the following:
       * a dedicated (new) repository for all of the data-store-related non-plugin code that we have developed so far.  That is, DataStore, StorageKey, KeyedDataBlock, HDF5KeyTranslator, HDF5FileUtils, HDF5DataStore, and TrashCanDataStore.
       * if we create a "data-writing" module, we put it in that new repo
       * we keep 'demo' apps in the _ddpdemo_ repo
-      * we should clearly document what the data will look like when it is written to disk (expected filenames, expected groupings within the HDF5 file)
+      * we should clearly document what the data will look like when it is written to disk from the ReadoutApp (expected filenames, expected groupings within the HDF5 file)
    * As part of moving the core classes to a new repository, I propose that we make several 'cleanup' changes:
       * change the "event" name in StorageKey
       * continue the process of grouping StorageKey infrastructure in one or two files (e.g. common routines for files and paths).  Start using zero-padded numbers in HDF5 files so that they are display in the expected sort order in various HDF5 tools.
