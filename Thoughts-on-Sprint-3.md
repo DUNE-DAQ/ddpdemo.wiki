@@ -28,6 +28,7 @@ Possible stages:
       * think about providing a StorageKey version in the HDF5 file Attributes
       * move method definitions to *.cpp files
       * add some ERS messages to the DataGenerator and DataCombiner demos to show the user that things are happening in the Running state
+      * [this is actually a cleanup of our demo app code] start making use of generated Conf structs to access configuration parameters
 1. Work on a demo of the DFO (dataflow orchestrator)
    * working on 'dataflow apps' is part of the overall DFWG plan, so this would be in line with that
    * it would allow us to start working with the inter-process messaging library
