@@ -42,10 +42,13 @@ where
 </details>
 
 <details><summary>Ramifications on dunedaq::Fragment</summary>
-TBD
+None?
 </details>
 
-
 <details><summary>Ramifications on the data-writing module</summary>
-TBD
+In our `write()` methods, we will need to take into account the maximum file size so that we close one file and open another, when that is needed.  We will need to keep track of the file index as part of this.
+
+I suspect that we will need to add the run number to the StorageKey.
+
+In our `read()` methods, we will need to do some amount of searching for a requested TriggerRecord, if there is more than one raw data file for the requested run number.
 </details>
