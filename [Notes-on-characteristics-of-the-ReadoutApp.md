@@ -8,3 +8,8 @@ Let's say that filenames will have the form of `<configurable-prefix>_run<zero-p
 * example: coldbox_run00023_index0013.hdf5
 
 compre to PDSP filenames in a collapsible section
+<details><summary>Some additional information</summary>
+
+asdasfd
+
+</details>
