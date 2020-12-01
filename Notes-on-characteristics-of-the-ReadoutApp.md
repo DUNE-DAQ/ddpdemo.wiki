@@ -14,13 +14,13 @@ Let's say that filenames will have the form of `<configurable-prefix>_run<zero-p
 ***
 Raw data filenames at protoDUNE Single Phase had the following form:
 
-* np04_raw_run011226_0001_dl1.root
+* `np04_raw_run007516_0023_dl4.root`
 
 where 
 * the "np04_raw" prefix was agreed-upon by offline and online folks
 * the "run" prefix to the run number was agreed-upon with the offline, and the zero-padding of the run number to 6 digits was also agreed-upon
-* the "0001" was the 4-digit file index number
-* the "dl1" indicated which Data Logger wrote the file.  The "dl" prefix was fixed, and the associated number varied from 1 to 16.
+* the "0023" was the 4-digit file index number.  (File indices were needed since a given Data Logger would close one file and open another in a single run when the original file reached a specified maximum file size.)
+* the "dl4" substring indicated which Data Logger wrote the file.  The "dl" prefix was a constant string, and the associated number varied from 1 to 16.
 *** 
 </details>
 
