@@ -1,4 +1,4 @@
-[[Notes on characteristics of the ReadoutApp|[Notes on characteristics of the ReadoutApp]]
+[[Notes on characteristics of the ReadoutApp|Notes on characteristics of the ReadoutApp]]
 
 [[Thoughts on Sprint 3|Thoughts on Sprint 3]]
 
