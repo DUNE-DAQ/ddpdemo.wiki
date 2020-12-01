@@ -1,3 +1,49 @@
+01-Dec-2020, Meeting to catch up on recent work, developments; Kurt's notes
+* Adam, Marco, Kurt
+* here are notes from the meeting
+
+```
+Topics:
+* ddpdemo v0.3.0 (updates for dunedaq-v2.0.0 and dynamic DataStore creation)
+  * not much work in last week (Kurt and Marco)
+  * Marco: documentation (creating your own DAQModule), test against tagged dunedaq-v2.0.0
+  * it would be nice to sometime meet daily and finish up v0.3; when to start?
+* ReadoutApp
+  * I’m working on a proposal for the HDF5 file contents  (it will be good to present a concrete proposal to stakeholders when we’re ready [possibly iterate internally])
+* dunedaq::Fragment
+  * team of N people, some are consultants, some are part of the team, :  Us, Eric, Roland (consultant at least), GLM?, Phil?
+    * of course, everyone will have a chance to comment at some point in time
+  * data blob
+  * header fields
+  * artdaq ‘metadata’
+  * artdaq (partial) reuse - additional classes
+  * usage cases / interface (i’ve talked a bit with Roland)
+  * start with dunedaq::Fragment class look and feel
+
+*** DRAFT/WorkInProgress: proposal for ReadoutApp raw data HDF5 file contents ***
+
+File Attributes:
+* storage key pattern version number
+* number of trigger records in the file
+* list of the trigger record numbers contained in this file
+
+[Group] TriggerRecord00001 (group name prefix and zero-padding configurable)
+* [Attribute] TriggerRecord number
+* [Attribute] TriggerRecord timestamp (number)
+* [Attribute] TriggerRecord timestamp (datetime string)?
+* [Attribute] TriggerRecord time window start
+* [Attribute] TriggerRecord time window end
+* [Attribute] expected fragments (listed by identifier?)
+* [Attribute] actual fragments present (listed by identifier?)
+* [Group] FELIX (group name initially configurable, later will be determined from data)
+  * [DataSet] Link01 (dataset name prefix and zero-padding configurable)
+    * [Attribute] TriggerRecord number
+    * [Attribute] TriggerRecord  timestamp (number)
+    * [Attribute] Fragment time window start
+    * [Attribute] Fragment time window end
+    * [Attribute] Link number
+```
+
 03-Nov-2020, Discussion of Sprint 3 possibilities, Kurt's notes
 * Adam has talked with Roland.  The Readout App has some work to be done, and might be available in ~10 days.  Roland found an issue with adding an external library to the build, and he expects that we may see a similar problem with our addition of HighFive to our builds.  Roland has primarily focused on the FELIX readout, not on Trigger Primitive readout.  We believe that Roland is planning to fully convert to DAQ Suite 1.2.1 for the Readout App.  I may send a follow-up email to Roland asking about the type of data that is passed around inside the Readout App DAQProcess (maybe it's just a block of bytes).
 * Adam is thinking about good ways to measure the performance of the HDF5 data-writing code.  He would like to have a realistic model for the data (e.g. the HDF5 Groups and DataSets within the files).  If anyone has good ideas on this, please send them around.
