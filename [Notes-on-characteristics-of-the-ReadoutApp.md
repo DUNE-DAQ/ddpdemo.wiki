@@ -13,3 +13,5 @@ compre to PDSP filenames in a collapsible section
 asdasfd
 
 </details>
+
+How will the data-writing DAQModule get the run number?  Via the Start command, presumably.
