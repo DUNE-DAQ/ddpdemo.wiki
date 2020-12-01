@@ -7,10 +7,27 @@ Let's say that files will be written to a configurable directory with some amoun
 Let's say that filenames will have the form of `<configurable-prefix>_run<zero-padded-run-number>_<configurable-file-index-prefix><zero-padded-file-index-number>.hdf5`.
 * example: coldbox_run00023_index0013.hdf5
 
-compre to PDSP filenames in a collapsible section
-<details><summary>Some additional information</summary>
+<details><summary>Reminder about PDSP raw data filenames</summary>
+Raw data filenames at protoDUNE Single Phase had the following form:
 
-asdasfd
+* np04_raw_run011226_0001_dl1.root
+
+where 
+* the "np04_raw" prefix was agreed-upon by offline and online folks
+* the "run" prefix to the run number was agreed-upon with the offline, and the zero-padding of the run number to 6 digits was also agreed-upon
+* the "0001" was the 4-digit file index number
+* the "dl1" indicated which Data Logger wrote the file.  The "dl" prefix was fixed, and the associated number varied from 1 to 16.
+</details>
+
+<details><summary>Configuration parameters that I've mentioned so far</summary>
+
+* maximum file size
+
+</details>
+
+<details><summary>Questions about this part</summary>
+
+1. How will the data-writing DAQModule get the run number that it will use in the filename?  Presumably from the `Start` command that is receives.
 
 </details>
 
