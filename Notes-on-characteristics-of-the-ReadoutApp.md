@@ -28,8 +28,8 @@ where
 
 * directory where raw data files will be written
 * filename overall prefix
-* number of run number digits in the filename
-* prefix for the file index substring in the filename
+* number of _run number_ digits in the filename
+* prefix for the _file index_ substring in the filename
 * number of file index digits in the filename
 * maximum file size
 
@@ -52,3 +52,28 @@ I suspect that we will need to add the run number to the StorageKey.
 
 In our `read()` methods, we will need to do some amount of searching for a requested TriggerRecord, if there is more than one raw data file for the requested run number.
 </details>
+
+### Raw data file contents
+
+We plan to write the data in HDF5 format, and this section will describe the details of the HDF5 Groups, DataSets, and Attributes that will be written to each file.
+
+File Attributes:
+* storage key pattern version number
+* number of trigger records in the file
+* list of the trigger record numbers contained in this file
+
+[Group] TriggerRecord00001 (group name prefix and zero-padding configurable)
+* [Attribute] TriggerRecord number
+* [Attribute] TriggerRecord timestamp (number)
+* [Attribute] TriggerRecord timestamp (datetime string)?
+* [Attribute] TriggerRecord time window start
+* [Attribute] TriggerRecord time window end
+* [Attribute] expected fragments (listed by identifier?)
+* [Attribute] actual fragments present (listed by identifier?)
+* [Group] FELIX (group name initially configurable, later will be determined from data)
+  * [DataSet] Link01 (dataset name prefix and zero-padding configurable)
+    * [Attribute] TriggerRecord number
+    * [Attribute] TriggerRecord  timestamp (number)
+    * [Attribute] Fragment time window start
+    * [Attribute] Fragment time window end
+    * [Attribute] Link number
