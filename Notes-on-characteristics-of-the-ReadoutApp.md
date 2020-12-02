@@ -71,6 +71,8 @@ We propose to have the following File Attributes in each HDF5 file.  Many of the
 Another field that we typically stored in the "metadata" file that we provided to the offline for each raw data file was the name of the configuration that was used in the run. It is not yet clear how we can provide this field from a teststand/ReadoutApp setup, but we should think about that.
 </details>
 
+We propose the following initial layout of the data in the HDF5 file in terms of HDF Groups and DataSets.  In addition, the HDF Attributes that we propose for the different levels are listed.
+
 [Group] TriggerRecord00001 (group name prefix and zero-padding configurable)
 * [Attribute] TriggerRecord number
 * [Attribute] TriggerRecord timestamp (number)
