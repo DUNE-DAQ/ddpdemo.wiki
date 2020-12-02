@@ -133,6 +133,7 @@ We propose the following Group and DataSet HDF5 Attributes:
    * TriggerRecord timestamp (this is the single timestamp that best identifies the TR)
    * TriggerRecord time window start
    * TriggerRecord time window end
+      * do we want or need these two times (start and end)?  If so, what would they mean?  The envelope of times that are represented by the data in the Fragments?  Or, do they correspond to the window that was sent to the Dataflow and Upstream DAQ subsystems to specify the data that is read out and stored in the TriggerRecord.  If this latter option is what we want, how do we obtain this information? (Maybe from the "requested" time window values from the Fragments. However, when/if we add in region-of-interest readout, it's not clear what a whole-TR time window would be.)
    * expected fragments (how do we efficiently include this?)
    * actual fragments present (how do we efficiently include this?)
    * [would it be helpful to have?] a datatime string that provides a human-readable copy of the TriggerRecord timestamp
