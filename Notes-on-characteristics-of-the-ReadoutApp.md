@@ -57,19 +57,37 @@ In our `read()` methods, we will need to do some amount of searching for a reque
 
 We plan to write the data in HDF5 format, and we will describe here the details of the HDF5 Groups, DataSets, and Attributes that will be written to each file.
 
-We propose to have the following File Attributes in each HDF5 file.  Many of these are motivated by the need to produce a "JSON metadata" file that is used by the File Transfer System to initially catalogue each raw data file.
+We propose to have the following File Attributes in each HDF5 file.  Some of these are motivated by the need to produce a "JSON metadata" file that is used by the File Transfer System to initially catalogue each raw data file as part of transferring it to offline storage.
 * _dunedaq HDF attributes_ version number (this allows us to track the addition of attributes at any level in these files)
 * _group and dataset_ version number (this allows us to evolve and/or support different layouts of Groups and DataSets in these files)
-* run number
-* number of Trigger Records in the file
-* list of the Trigger Record numbers contained in this file
-* the first Trigger Record number in the file
-* the last Trigger Record number in the file
-* the list of detector components included in the run (we'll need to work out how to represent this)
+* run number (for offline metadata)
+* number of Trigger Records in the file (for offline metadata)
+* list of the Trigger Record numbers contained in this file (for offline metadata)
+* the first Trigger Record number in the file (for offline metadata)
+* the last Trigger Record number in the file (for offline metadata)
+* the list of detector components included in the run (for offline metadata; we'll need to work out how to represent this)
 
-<details><summary>Comments on the File Attributes</summary>
-Another field that we typically stored in the "metadata" file that we provided to the offline for each raw data file was the name of the configuration that was used in the run. It is not yet clear how we can provide this field from a teststand/ReadoutApp setup, but we should think about that.
+<details><summary>Comments on additional File Attributes</summary>
+There were several other fields that we typically stored in the "metadata" files that we provided to the offline.  These included the name of the DAQ configuration that was used in the run, the run type (e.g. "test"), and a "data tier" (e.g. "raw").  Some of these might be able to be populated when each offline metadata file is created, but some of them may need to come from the DAQ.  For the latter, we will need to think about how such information might be provided.
 </details>
+
+For the layout of the data within the file, we propose the following model:
+* top-level Groups for each Trigger Record, with the Group name including the Trigger Record Number
+* within each TR Group, Groups that identify the detector type, e.g. "FELIX" or "TPC"
+* within each detector type Group, DataSets that contain the individual data fragments.  These DataSets will have names that somehow include the subset of the detector that the data was acquired from (e.g. link number)
+
+An example of this layout would be the following:
+```
+/TriggerRecord00001
+  /FELIX
+    /Link00
+    /Link01
+/TriggerRecord00002
+  /FELIX
+    /Link00
+    /Link01
+...
+```
 
 We propose the following initial layout of the data in the HDF5 file in terms of HDF Groups and DataSets.  In addition, the HDF Attributes that we propose for the different levels are listed.
 
