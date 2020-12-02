@@ -1,4 +1,12 @@
-01-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide to test environments like the ColdBox at CERN NP04, and ICEBERG at Fermilab.
+02-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide to test environments like the ColdBox at CERN NP04, and ICEBERG at Fermilab.
+
+# Expectations
+
+We expect that the initial ReadoutApp that we provide will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.
+
+Inside the ReadoutApp, one or more Readout DAQModules will take care of reading out the electronics, internally triggering, and packaging the data into appropriate structures.  The last-stage Readout module will pass units of data which we will call Fragments to a data-writing DAQModule within the same process, and the data-writing module will store the Fragments on disk.  
+
+The contents of an individual Fragment can, and likely will, vary depending on the type of detector and/or electronics that is being read out, and the configuration of the firmware and software that does that readout.  However, independent of what is inside a Fragment, the ReadoutApp will treat each one as an atomic unit that should be kept intact, and it will provide easy access to each of those Fragments downstream.  In practical terms, someone looking at the data that has been written by the ReadoutApp will be able to access the data at the granularity of Fragments.  The ReadoutApp will not enforce any higher-level grouping (which might make granular access harder), nor will it split up Fragments into smaller pieces.
 
 Todo:  add my simple picture.
 
