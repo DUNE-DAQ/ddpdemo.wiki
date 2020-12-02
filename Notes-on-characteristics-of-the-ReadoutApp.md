@@ -10,6 +10,8 @@ The contents of an individual Fragment can, and likely will, vary depending on t
 
 Todo:  add my simple picture.
 
+# Output files
+
 Let's start by describing what we want to see at the end of the chain, the data that is written to disk...
 
 ## Raw data file names and locations
