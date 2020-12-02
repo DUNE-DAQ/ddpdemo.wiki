@@ -1,5 +1,7 @@
 01-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide to test environments like the ColdBox at CERN NP04, and ICEBERG at Fermilab.
 
+Todo:  add my simple picture.
+
 Let's start by describing what we want to see at the end of the chain, the data that is written to disk...
 
 ## Raw data file names and locations
@@ -76,8 +78,6 @@ Some of these are not strictly needed to interpret the data in the file.
 * The number of TriggerRecords could be determined with an HDF5 library function call.  We will need to understand whether it is easier or faster to have an Attribute that contains the number of TRs.
 
 There were several other fields that we typically stored in the "metadata" files that we provided to the offline.  These included the name of the DAQ configuration that was used in the run, the run type (e.g. "test"), and a "data tier" (e.g. "raw").  Some of these might be able to be populated when each offline metadata file is created, but some of them may need to come from the DAQ.  For the latter, we will need to think about how such information might be provided.
-
-Talk about Time Slices...
 </details>
 
 ### Groups and DataSets
@@ -126,16 +126,24 @@ An example of this layout would be the following:
 None?
 </details>
 
+We propose the following Group and DataSet HDF5 Attributes:
+
+1. for the top-level, TriggerRecord Groups:
+   * TriggerRecord Number
+   * TriggerRecord timestamp (this is the single timestamp that best identifies the TR)
+   * TriggerRecord time window start
+   * TriggerRecord time window end
+   * expected fragments (how do we efficiently include this?)
+   * actual fragments present (how do we efficiently include this?)
+   * [would it be helpful to have?] a datatime string that provides a human-readable copy of the TriggerRecord timestamp
+1. for the Detector Type Groups
+   * none?
+1. for the Fragment DataSets:
+   * 
+
 We propose the following initial layout of the data in the HDF5 file in terms of HDF Groups and DataSets.  In addition, the HDF Attributes that we propose for the different levels are listed.
 
 [Group] TriggerRecord00001 (group name prefix and zero-padding configurable)
-* [Attribute] TriggerRecord number
-* [Attribute] TriggerRecord timestamp (number)
-* [Attribute] TriggerRecord timestamp (datetime string)?
-* [Attribute] TriggerRecord time window start
-* [Attribute] TriggerRecord time window end
-* [Attribute] expected fragments (listed by identifier?)
-* [Attribute] actual fragments present (listed by identifier?)
 * [Group] FELIX (group name initially configurable, later will be determined from data)
   * [DataSet] Link01 (dataset name prefix and zero-padding configurable)
     * [Attribute] TriggerRecord number
@@ -143,3 +151,8 @@ We propose the following initial layout of the data in the HDF5 file in terms of
     * [Attribute] Fragment time window start
     * [Attribute] Fragment time window end
     * [Attribute] Link number
+
+<details><summary>Incorporating Time Slices into these proposals</summary>
+None?
+</details>
+
