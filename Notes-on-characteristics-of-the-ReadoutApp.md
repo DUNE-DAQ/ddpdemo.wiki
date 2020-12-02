@@ -196,3 +196,15 @@ None?
 <details><summary>Ramifications on the data-writing module</summary>
 TBD
 </details>
+
+# Inter-module communication
+
+As mentioned above, data Fragments will be passed from a Readout DAQModule to the data-writing DAQModule in a structure that we are currently calling `dunedaq::Fragment`.  Our proposal is that the dunedaq::Fragment be represented as a C++ class that is contained in a repository (and library) that is dedicated to data structures that are managed by the DAQ.  This repo/library should contain whatever helper classes are needed for the dunedaq::Fragment, but it should not include Overlay classes (aka unpacker routines) that are used to interpret the data that is produced by detector electronics.
+
+## dunedaq::Fragment header fields
+
+## dunedaq::Fragment optional, user-defined header fields
+
+## dunedaq::Fragment class interface
+
+## Possible re-use of pieces of artdaq::Fragment
