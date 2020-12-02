@@ -137,8 +137,16 @@ An example of this layout would be the following:
 
 </details>
 
+<details><summary>Configuration parameters that may be needed</summary>
+TBD
+</details>
+
 <details><summary>Ramifications on dunedaq::Fragment</summary>
 None?
+</details>
+
+<details><summary>Ramifications on the data-writing module</summary>
+TBD
 </details>
 
 Here are some possibilities for the Group and DataSet Attributes:
@@ -167,7 +175,24 @@ Here are some possibilities for the Group and DataSet Attributes:
    * Link number or other geographic identifier
    * checksum?
 
-<details><summary>Incorporating Time Slices into these proposals</summary>
+<details><summary>Configuration parameters that may be needed</summary>
+TBD
+</details>
+
+<details><summary>Ramifications on dunedaq::Fragment</summary>
 None?
 </details>
 
+<details><summary>Ramifications on the data-writing module</summary>
+TBD
+</details>
+
+### Incorporating Time Slices into these proposals
+
+<details><summary>Ramifications on dunedaq::Fragment</summary>
+None?
+</details>
+
+<details><summary>Ramifications on the data-writing module</summary>
+TBD
+</details>
