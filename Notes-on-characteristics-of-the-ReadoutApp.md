@@ -2,7 +2,7 @@
 
 # Expectations
 
-We expect that the initial ReadoutApp will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.
+We expect that the initial ReadoutApp will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.  The data from a single TriggerRecord will all be contained within a single raw data file, but over the course of a run, TriggerRecords will possibly be written to multiple files in order to keep the size of each individual file within a reasonable limit.
 
 Inside the ReadoutApp, one or more Readout DAQModules will take care of reading out the electronics, internally triggering, and packaging the data into appropriate structures.  The last-stage Readout module will pass units of data which we will call Fragments to a data-writing DAQModule within the same process, and the data-writing module will store the Fragments on disk.  
 
@@ -71,8 +71,8 @@ We plan to write the data in HDF5 format, and we will describe here the details 
 
 ### File Attributes
 
-We propose to have the following File Attributes in each HDF5 file.  Some of these are motivated by the need to produce a "JSON metadata" file that is used by the File Transfer System to initially catalogue each raw data file as part of transferring it to offline storage.
-* _dunedaq HDF attributes_ version number (this allows us to track the addition of attributes at any level in these files)
+We propose to have the following File Attributes in each HDF5 file.  Some of these are motivated by the need to produce a "BareBonesFileCatalogueMetadata" file that is used by the File Transfer System to initially catalogue each raw data file as part of transferring it to offline storage.
+* _dunedaq HDF attributes_ version number (this allows us to track changes made to Attributes at any level in these files)
 * _group and dataset_ version number (this allows us to evolve and/or support different layouts of Groups and DataSets in these files)
 * run number (for offline metadata)
 * number of Trigger Records in the file (for offline metadata)
@@ -82,7 +82,9 @@ We propose to have the following File Attributes in each HDF5 file.  Some of the
 * the list of detector components included in the run (for offline metadata; we'll need to work out how to represent this)
 
 <details><summary>Comments on these, and other, File Attributes</summary>
+
 Some of these are not strictly needed to interpret the data in the file.  
+
 * In principle, the run number could be determined from the name of the file, but it might be risky to count on the filename for that.  
 * If/when there could be TriggerRecords from more than one run in a single file, we will need a way to represent that.
 * The number of TriggerRecords could be determined with an HDF5 library function call.  We will need to understand whether it is easier or faster to have an Attribute that contains the number of TRs.
@@ -97,6 +99,7 @@ For the layout of the data within the file, we propose the following model:
 * within each TR Group, Groups that identify the detector type, e.g. "FELIX" or "TPC"
 * within each detector type Group, DataSets that contain the individual data fragments.  These DataSets will have names that somehow include the subset of the detector that the data was acquired from (e.g. link number). 
 * the contents of the DataSets will be the full contents of whatever Fragments are produced by the DAQ system.  If we choose to package the raw data that is read out of the electronics as a dunedaq::Fragment that has useful information in its header, then we will store the full dunedaq::Fragment contents in the HDF5 DataSets.
+* the HDF5 data type that is used for storing data in DataSets will be "byte"  ??
 
 An example of this layout would be the following:
 ```
@@ -126,6 +129,7 @@ An example of this layout would be the following:
    * "Link0001" (a descriptive prefix plus an numeric identifier [zero-padded or not])
    * "APA1/Link01"
    * "APA1.1"
+   * "Fragment01"
 1. In the medium-term, we will want the Detector Type string (e.g. "FELIX") to be driven by the data.  If however, we expect to initially be only reading out one type of detector at a time, we could make that string a configuration parameter in the data-writing DAQModule.  
    * in order to support the data-driven Detector Type string in the medium-term, we will likely need a translation between a numeric identifier in the data and the string which should be used in the HDF5 file.
 
@@ -140,6 +144,7 @@ None?
 Here are some possibilities for the Group and DataSet Attributes:
 
 1. for the top-level, TriggerRecord Groups:
+   * Run Number (this may be redundant, but it also might be forward-looking to a time when TRs from multiple runs can be stored in a single file)
    * TriggerRecord Number (this will be in the Group name, but it might be convenient to have it as an Attribute also)
    * TriggerRecord timestamp (this is the single timestamp that best identifies the TR; this value will presumably be in the raw data Fragment headers, but it might be useful to have it accessible from the top-level group)
    * TriggerRecord time window start
@@ -152,6 +157,7 @@ Here are some possibilities for the Group and DataSet Attributes:
    * none?
 1. for the Fragment DataSets:
    * NB: we expect that all of these will be available within the DataSet contents (dunedaq::Fragment header).  However, it may be useful to have them accessible as Attributes.
+   * data size (in bytes?)
    * TriggerRecord Number
    * TriggerRecord timestamp
    * requested time window start
@@ -159,6 +165,7 @@ Here are some possibilities for the Group and DataSet Attributes:
    * actual time window start
    * actual time window end
    * Link number or other geographic identifier
+   * checksum?
 
 <details><summary>Incorporating Time Slices into these proposals</summary>
 None?
