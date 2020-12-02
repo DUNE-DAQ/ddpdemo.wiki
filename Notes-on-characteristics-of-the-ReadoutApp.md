@@ -55,12 +55,17 @@ In our `read()` methods, we will need to do some amount of searching for a reque
 
 ### Raw data file contents
 
-We plan to write the data in HDF5 format, and this section will describe the details of the HDF5 Groups, DataSets, and Attributes that will be written to each file.
+We plan to write the data in HDF5 format, and we will describe here the details of the HDF5 Groups, DataSets, and Attributes that will be written to each file.
 
-File Attributes:
-* storage key pattern version number
-* number of trigger records in the file
-* list of the trigger record numbers contained in this file
+We propose to have the following File Attributes in each HDF5 file.  Many of these are motivated by the need to produce a "JSON metadata" file that is used by the File Transfer System to initially catalogue each file.
+* _dunedaq HDF attributes_ version number (this allows us to track the addition of attributes at any level in these files)
+* _group and dataset_ version number (this allows us to evolve and/or support different layouts of Groups and DataSets in these files)
+* run number
+* number of Trigger Records in the file
+* list of the Trigger Record numbers contained in this file
+* the first Trigger Record number in the file
+* the last Trigger Record number in the file
+* the list of detector components included in the run (we'll need to work out how to represent this)
 
 [Group] TriggerRecord00001 (group name prefix and zero-padding configurable)
 * [Attribute] TriggerRecord number
