@@ -2,7 +2,7 @@
 
 Let's start by describing what we want to see at the end of the chain, the data that is written to disk...
 
-### Raw data file names and locations
+## Raw data file names and locations
 
 Let's say that files will be written to a configurable directory with some amount of configure-ability to the filenames.  We expect that there will be well-defined data-taking runs at these teststands, each with a unique run number, and we don't expect that there will be subruns assigned to the data.  We'll say that the data from each TriggerRecord ("event") should be written to a single file.  Files should have a configurable maximum size, and when that size is reached, the data-writing module will switch to a new file.  Subsequent files for the same run will be identified by an incrementing integer that we will refer to as the "file index".  We will initially only support one data-writing module per run, so that we don't have to separately identify files from different Data Loggers.  In the unlikely(?) event that one TriggerRecord is larger than the configured max file size, we will still write that single TR to a single file (we will not commit to splitting individual TRs across files at this point in time).  We plan to write the data in HDF5 format, so we will use a filename extension of ".hdf5".
 
@@ -53,9 +53,11 @@ I suspect that we will need to add the run number to the StorageKey.
 In our `read()` methods, we will need to do some amount of searching for a requested TriggerRecord, if there is more than one raw data file for the requested run number.
 </details>
 
-### Raw data file contents
+## Raw data file contents
 
 We plan to write the data in HDF5 format, and we will describe here the details of the HDF5 Groups, DataSets, and Attributes that will be written to each file.
+
+### File Attributes
 
 We propose to have the following File Attributes in each HDF5 file.  Some of these are motivated by the need to produce a "JSON metadata" file that is used by the File Transfer System to initially catalogue each raw data file as part of transferring it to offline storage.
 * _dunedaq HDF attributes_ version number (this allows us to track the addition of attributes at any level in these files)
@@ -70,6 +72,8 @@ We propose to have the following File Attributes in each HDF5 file.  Some of the
 <details><summary>Comments on additional File Attributes</summary>
 There were several other fields that we typically stored in the "metadata" files that we provided to the offline.  These included the name of the DAQ configuration that was used in the run, the run type (e.g. "test"), and a "data tier" (e.g. "raw").  Some of these might be able to be populated when each offline metadata file is created, but some of them may need to come from the DAQ.  For the latter, we will need to think about how such information might be provided.
 </details>
+
+### Groups and DataSets
 
 For the layout of the data within the file, we propose the following model:
 * top-level Groups for each Trigger Record, with the Group name including the Trigger Record Number
@@ -88,6 +92,26 @@ An example of this layout would be the following:
     /Link01
 ...
 ```
+
+<details><summary>Questions and comments on the Group and DataSet names</summary>
+
+***
+
+# We need to work out whether the names of the top-level Groups include a prefix string (e.g. "TriggerRecord") and whether the Trigger Record Number is zero-padded.  It would be simplest to start with neither of those.  If we do that, we should keep in mind that a request for them may come at a later time.  Possible options include:
+   * "1" (bare Trigger Record Number)
+   * "00001" (zero-padded Trigger Record Number)
+   * "TriggerRecord1" (Trigger Record Number with prefix)
+   * "TriggerRecord0001" (zero-padded Trigger Record Number with prefix)
+# There is a similar question for the DataSet names (e.g. "Link00"), but there is also a larger question of how to best identify the data fragments.  Should these simply be identified by link number, or should it use a more forward-looking approach such as including an APA number or some other geographic identifier.  Some possibilities:
+   * "1" (a bare indentifier, which could possibly be interpreted differently for different Detector Types)
+   * "0001" (zero-padded bare identifier)
+   * "Link0001" (a descriptive prefix plus an numeric identifier [zero-padded or not])
+   * "APA1/Link01"
+   * "APA1.1"
+
+***
+
+</details>
 
 We propose the following initial layout of the data in the HDF5 file in terms of HDF Groups and DataSets.  In addition, the HDF Attributes that we propose for the different levels are listed.
 
