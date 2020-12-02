@@ -57,7 +57,7 @@ In our `read()` methods, we will need to do some amount of searching for a reque
 
 We plan to write the data in HDF5 format, and we will describe here the details of the HDF5 Groups, DataSets, and Attributes that will be written to each file.
 
-We propose to have the following File Attributes in each HDF5 file.  Many of these are motivated by the need to produce a "JSON metadata" file that is used by the File Transfer System to initially catalogue each file.
+We propose to have the following File Attributes in each HDF5 file.  Many of these are motivated by the need to produce a "JSON metadata" file that is used by the File Transfer System to initially catalogue each raw data file.
 * _dunedaq HDF attributes_ version number (this allows us to track the addition of attributes at any level in these files)
 * _group and dataset_ version number (this allows us to evolve and/or support different layouts of Groups and DataSets in these files)
 * run number
@@ -66,6 +66,10 @@ We propose to have the following File Attributes in each HDF5 file.  Many of the
 * the first Trigger Record number in the file
 * the last Trigger Record number in the file
 * the list of detector components included in the run (we'll need to work out how to represent this)
+
+<details><summary>Comments on the File Attributes</summary>
+Another field that we typically stored in the "metadata" file that we provided to the offline for each raw data file was the name of the configuration that was used in the run. It is not yet clear how we can provide this field from a teststand/ReadoutApp setup, but we should think about that.
+</details>
 
 [Group] TriggerRecord00001 (group name prefix and zero-padding configurable)
 * [Attribute] TriggerRecord number
