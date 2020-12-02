@@ -108,6 +108,8 @@ An example of this layout would be the following:
    * "Link0001" (a descriptive prefix plus an numeric identifier [zero-padded or not])
    * "APA1/Link01"
    * "APA1.1"
+1. In the medium-term, we will want the Detector Type string (e.g. "FELIX") to be driven by the data.  If however, we expect to initially be only reading out one type of detector at a time, we could make that string a configuration parameter in the data-writing DAQModule.  
+   * in order to support the data-driven Detector Type string in the medium-term, we will likely need a translation between a numeric identifier in the data and the string which should be used in the HDF5 file.
 
 ***
 
