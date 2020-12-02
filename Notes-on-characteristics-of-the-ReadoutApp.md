@@ -2,7 +2,7 @@
 
 # Expectations
 
-We expect that the initial ReadoutApp that we provide will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.
+We expect that the initial ReadoutApp will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.
 
 Inside the ReadoutApp, one or more Readout DAQModules will take care of reading out the electronics, internally triggering, and packaging the data into appropriate structures.  The last-stage Readout module will pass units of data which we will call Fragments to a data-writing DAQModule within the same process, and the data-writing module will store the Fragments on disk.  
 
