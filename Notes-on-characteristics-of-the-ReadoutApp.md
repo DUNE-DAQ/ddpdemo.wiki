@@ -85,7 +85,8 @@ There were several other fields that we typically stored in the "metadata" files
 For the layout of the data within the file, we propose the following model:
 * top-level Groups for each Trigger Record, with the Group name including the Trigger Record Number
 * within each TR Group, Groups that identify the detector type, e.g. "FELIX" or "TPC"
-* within each detector type Group, DataSets that contain the individual data fragments.  These DataSets will have names that somehow include the subset of the detector that the data was acquired from (e.g. link number)
+* within each detector type Group, DataSets that contain the individual data fragments.  These DataSets will have names that somehow include the subset of the detector that the data was acquired from (e.g. link number). 
+* the contents of the DataSets will be the full contents of whatever Fragments are produced by the DAQ system.  If we choose to package the raw data that is read out of the electronics as a dunedaq::Fragment that has useful information in its header, then we will store the full dunedaq::Fragment contents in the HDF5 DataSets.
 
 An example of this layout would be the following:
 ```
@@ -126,34 +127,28 @@ An example of this layout would be the following:
 None?
 </details>
 
-We propose the following Group and DataSet HDF5 Attributes:
+Here are some possibilities for the Group and DataSet Attributes:
 
 1. for the top-level, TriggerRecord Groups:
-   * TriggerRecord Number
-   * TriggerRecord timestamp (this is the single timestamp that best identifies the TR)
+   * TriggerRecord Number (this will be in the Group name, but it might be convenient to have it as an Attribute also)
+   * TriggerRecord timestamp (this is the single timestamp that best identifies the TR; this value will presumably be in the raw data Fragment headers, but it might be useful to have it accessible from the top-level group)
    * TriggerRecord time window start
    * TriggerRecord time window end
       * do we want or need these two times (start and end)?  If so, what would they mean?  The envelope of times that are represented by the data in the Fragments?  Or, do they correspond to the window that was sent to the Dataflow and Upstream DAQ subsystems to specify the data that is read out and stored in the TriggerRecord.  If this latter option is what we want, how do we obtain this information? (Maybe from the "requested" time window values from the Fragments. However, when/if we add in region-of-interest readout, it's not clear what a whole-TR time window would be.)
-   * expected fragments (how do we efficiently include this?)
-   * actual fragments present (how do we efficiently include this?)
-   * [would it be helpful to have?] a datatime string that provides a human-readable copy of the TriggerRecord timestamp
+   * the list of expected fragments (how do we efficiently include this?)
+   * the list of actual fragments present (how do we efficiently include this?)
+   * [would it be helpful to have?] a datetime string that provides a human-readable copy of the TriggerRecord timestamp
 1. for the Detector Type Groups
    * none?
 1. for the Fragment DataSets:
+   * NB: we expect that all of these will be available within the DataSet contents (dunedaq::Fragment header).  However, it may be useful to have them accessible as Attributes.
    * TriggerRecord Number
    * TriggerRecord timestamp
    * requested time window start
    * requested time window end
    * actual time window start
    * actual time window end
-   * Link number
-
-
-We propose the following initial layout of the data in the HDF5 file in terms of HDF Groups and DataSets.  In addition, the HDF Attributes that we propose for the different levels are listed.
-
-[Group] TriggerRecord00001 (group name prefix and zero-padding configurable)
-* [Group] FELIX (group name initially configurable, later will be determined from data)
-  * [DataSet] Link01 (dataset name prefix and zero-padding configurable)
+   * Link number or other geographic identifier
 
 <details><summary>Incorporating Time Slices into these proposals</summary>
 None?
