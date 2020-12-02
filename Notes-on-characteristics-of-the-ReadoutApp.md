@@ -97,12 +97,12 @@ An example of this layout would be the following:
 
 ***
 
-# We need to work out whether the names of the top-level Groups include a prefix string (e.g. "TriggerRecord") and whether the Trigger Record Number is zero-padded.  It would be simplest to start with neither of those.  If we do that, we should keep in mind that a request for them may come at a later time.  Possible options include:
+1. We need to work out whether the names of the top-level Groups include a prefix string (e.g. "TriggerRecord") and whether the Trigger Record Number is zero-padded.  It would be simplest to start with neither of those.  If we do that, we should keep in mind that a request for them may come at a later time.  Possible options include:
    * "1" (bare Trigger Record Number)
    * "00001" (zero-padded Trigger Record Number)
    * "TriggerRecord1" (Trigger Record Number with prefix)
    * "TriggerRecord0001" (zero-padded Trigger Record Number with prefix)
-# There is a similar question for the DataSet names (e.g. "Link00"), but there is also a larger question of how to best identify the data fragments.  Should these simply be identified by link number, or should it use a more forward-looking approach such as including an APA number or some other geographic identifier.  Some possibilities:
+1. There is a similar question for the DataSet names (e.g. "Link00"), but there is also a larger question of how to best identify the data fragments.  Should these simply be identified by link number, or should it use a more forward-looking approach such as including an APA number or some other geographic identifier.  Some possibilities:
    * "1" (a bare indentifier, which could possibly be interpreted differently for different Detector Types)
    * "0001" (zero-padded bare identifier)
    * "Link0001" (a descriptive prefix plus an numeric identifier [zero-padded or not])
