@@ -69,8 +69,15 @@ We propose to have the following File Attributes in each HDF5 file.  Some of the
 * the last Trigger Record number in the file (for offline metadata)
 * the list of detector components included in the run (for offline metadata; we'll need to work out how to represent this)
 
-<details><summary>Comments on additional File Attributes</summary>
+<details><summary>Comments on these, and other, File Attributes</summary>
+Some of these are not strictly needed to interpret the data in the file.  
+* In principle, the run number could be determined from the name of the file, but it might be risky to count on the filename for that.  
+* If/when there could be TriggerRecords from more than one run in a single file, we will need a way to represent that.
+* The number of TriggerRecords could be determined with an HDF5 library function call.  We will need to understand whether it is easier or faster to have an Attribute that contains the number of TRs.
+
 There were several other fields that we typically stored in the "metadata" files that we provided to the offline.  These included the name of the DAQ configuration that was used in the run, the run type (e.g. "test"), and a "data tier" (e.g. "raw").  Some of these might be able to be populated when each offline metadata file is created, but some of them may need to come from the DAQ.  For the latter, we will need to think about how such information might be provided.
+
+Talk about Time Slices...
 </details>
 
 ### Groups and DataSets
@@ -113,6 +120,10 @@ An example of this layout would be the following:
 
 ***
 
+</details>
+
+<details><summary>Ramifications on dunedaq::Fragment</summary>
+None?
 </details>
 
 We propose the following initial layout of the data in the HDF5 file in terms of HDF Groups and DataSets.  In addition, the HDF Attributes that we propose for the different levels are listed.
