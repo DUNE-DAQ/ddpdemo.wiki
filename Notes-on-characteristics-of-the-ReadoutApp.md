@@ -140,18 +140,20 @@ We propose the following Group and DataSet HDF5 Attributes:
 1. for the Detector Type Groups
    * none?
 1. for the Fragment DataSets:
-   * 
+   * TriggerRecord Number
+   * TriggerRecord timestamp
+   * requested time window start
+   * requested time window end
+   * actual time window start
+   * actual time window end
+   * Link number
+
 
 We propose the following initial layout of the data in the HDF5 file in terms of HDF Groups and DataSets.  In addition, the HDF Attributes that we propose for the different levels are listed.
 
 [Group] TriggerRecord00001 (group name prefix and zero-padding configurable)
 * [Group] FELIX (group name initially configurable, later will be determined from data)
   * [DataSet] Link01 (dataset name prefix and zero-padding configurable)
-    * [Attribute] TriggerRecord number
-    * [Attribute] TriggerRecord  timestamp (number)
-    * [Attribute] Fragment time window start
-    * [Attribute] Fragment time window end
-    * [Attribute] Link number
 
 <details><summary>Incorporating Time Slices into these proposals</summary>
 None?
