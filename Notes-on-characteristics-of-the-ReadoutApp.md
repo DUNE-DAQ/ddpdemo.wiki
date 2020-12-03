@@ -1,23 +1,22 @@
-02-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide to test environments like the ColdBox at CERN NP04, and ICEBERG at Fermilab.
+03-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide to test environments like the ColdBox at CERN and ICEBERG at Fermilab.
 
 # Expectations
 
-We expect that the initial ReadoutApp will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.  The data from a single TriggerRecord will all be contained within a single raw data file, but over the course of a run, TriggerRecords will possibly be written to multiple files in order to keep the size of each individual file within a reasonable limit.
+We expect that the initial ReadoutApp will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.  The data from a single TriggerRecord will be contained within a single raw data file, but over the course of a run, TriggerRecords will possibly be written to multiple files in order to keep the size of each individual file within a reasonable limit.
 
-Inside the ReadoutApp, one or more Readout DAQModules will take care of reading out the electronics, internally triggering, and packaging the data into appropriate structures.  The last-stage Readout module will pass units of data which we will call Fragments to a data-writing DAQModule within the same process, and the data-writing module will store the Fragments on disk.  
+Inside the ReadoutApp, one or more Readout DAQModules will take care of reading out the electronics, internally triggering, and packaging the data into appropriate structures.  The last-stage Readout module will pass units of data which we will call Fragments to a data-writing DAQModule within the same process, and the data-writing module will store the Fragments on disk.  This is illustrated in this simple diagram:
+
+![SimpleReadoutAppDiagram](https://user-images.githubusercontent.com/36311946/101045948-47971a80-3546-11eb-86b9-af90b9056d9b.png)
 
 The contents of an individual Fragment can, and likely will, vary depending on the type of detector and/or electronics that is being read out, and the configuration of the firmware and software that does that readout.  However, independent of what is inside a Fragment, the ReadoutApp will treat each one as an atomic unit that should be kept intact, and it will provide easy access to each of those Fragments downstream.  In practical terms, someone looking at the data that has been written by the ReadoutApp will be able to access the data at the granularity of Fragments.  The ReadoutApp will not enforce any higher-level grouping (which might make granular access harder), nor will it split up Fragments into smaller pieces.
 
-Todo:  add my simple picture.
-![SimpleReadoutAppDiagram](https://user-images.githubusercontent.com/36311946/101045948-47971a80-3546-11eb-86b9-af90b9056d9b.png)
-
 # Output files
 
-Let's start by describing what we want to see at the end of the chain, the data that is written to disk...
+Let's start by describing what we want to see at the output of the ReadoutApp, the data that is written to disk...
 
 ## Raw data file names and locations
 
-Let's say that files will be written to a configurable directory with some amount of configure-ability to the filenames.  We expect that there will be well-defined data-taking runs at these teststands, each with a unique run number, and we don't expect that there will be subruns assigned to the data.  We'll say that the data from each TriggerRecord ("event") should be written to a single file.  Files should have a configurable maximum size, and when that size is reached, the data-writing module will switch to a new file.  Subsequent files for the same run will be identified by an incrementing integer that we will refer to as the "file index".  We will initially only support one data-writing module per run, so that we don't have to separately identify files from different Data Loggers.  In the unlikely(?) event that one TriggerRecord is larger than the configured max file size, we will still write that single TR to a single file (we will not commit to splitting individual TRs across files at this point in time).  We plan to write the data in HDF5 format, so we will use a filename extension of ".hdf5".
+Let's say that files will be written to a configurable directory with some amount of configure-ability to the filenames.  We expect that there will be well-defined data-taking runs at these teststands, each with a unique run number, and we don't expect that there will be subruns assigned to the data.  We'll say that the data from each TriggerRecord ("event") should be written to a single file.  Files should have a configurable maximum size, and when that size is reached, the data-writing module will switch to a new file.  Subsequent files for the same run will be identified by an incrementing integer that we will refer to as the "file index".  We will initially only support one data-writing module per run, so we won't have to separately identify files from different Data Loggers.  In the unlikely(?) event that one TriggerRecord is larger than the configured max file size, we will still write that single TR to a single file (we will not commit to splitting individual TRs across files at this point in time).  We plan to write the data in HDF5 format, so we will use a filename extension of ".hdf5".
 
 Let's say that filenames will have the form of `<configurable-prefix>_run<zero-padded-run-number>_<configurable-file-index-prefix><zero-padded-file-index-number>.hdf5`.
 * example: coldbox_run00023_index0013.hdf5
@@ -72,25 +71,25 @@ We plan to write the data in HDF5 format, and we will describe here the details 
 
 ### File Attributes
 
-We propose to have the following File Attributes in each HDF5 file.  Some of these are motivated by the need to produce a "BareBonesFileCatalogueMetadata" file that is used by the File Transfer System to initially catalogue each raw data file as part of transferring it to offline storage.
+We propose to have the following File Attributes in each HDF5 file.  Some of these are motivated by the need to produce a "BareBonesFileCatalogueMetadataFile" that is used by the File Transfer System to initially catalogue each raw data file as part of transferring it to offline storage.
 * _dunedaq HDF attributes_ version number (this allows us to track changes made to Attributes at any level in these files)
 * _group and dataset_ version number (this allows us to evolve and/or support different layouts of Groups and DataSets in these files)
-* run number (for offline metadata)
-* number of Trigger Records in the file (for offline metadata)
-* list of the Trigger Record numbers contained in this file (for offline metadata)
-* the first Trigger Record number in the file (for offline metadata)
-* the last Trigger Record number in the file (for offline metadata)
-* the list of detector components included in the run (for offline metadata; we'll need to work out how to represent this)
+* run number (for FileCatalogMetadata)
+* number of Trigger Records in the file (for FileCatalogMetadata)
+* list of the Trigger Record numbers contained in this file (for FileCatalogMetadata)
+* the first Trigger Record number in the file (for FileCatalogMetadata)
+* the last Trigger Record number in the file (for FileCatalogMetadata)
+* the list of detector components included in the run (for FileCatalogMetadata; we'll need to work out how to represent this)
 
 <details><summary>Comments on these, and other, File Attributes</summary>
 
 Some of these are not strictly needed to interpret the data in the file.  
 
-* In principle, the run number could be determined from the name of the file, but it might be risky to count on the filename for that.  
-* If/when there could be TriggerRecords from more than one run in a single file, we will need a way to represent that.
+* In principle, the Run Number could be determined from the name of the file, but it might be risky to count on the filename for that.  
+   * If/when there could be TriggerRecords from more than one run in a single file, we will need a way to represent that.
 * The number of TriggerRecords could be determined with an HDF5 library function call.  We will need to understand whether it is easier or faster to have an Attribute that contains the number of TRs.
 
-There were several other fields that we typically stored in the "metadata" files that we provided to the offline.  These included the name of the DAQ configuration that was used in the run, the run type (e.g. "test"), and a "data tier" (e.g. "raw").  Some of these might be able to be populated when each offline metadata file is created, but some of them may need to come from the DAQ.  For the latter, we will need to think about how such information might be provided.
+There were several other fields that we typically stored in the BareBonesFileCatalogueMetadataFiles that we provided to the File Transfer System at protoDUNE Single Phase.  These included the name of the DAQ configuration that was used in the run, the run type (e.g. "test"), and a "data tier" (e.g. "raw").  Some of these might be able to be populated when each BareBonesFileCatalogueMetadataFile is created, but some of them may need to come from the DAQ.  For the latter, we will need to think about how such information might be provided.
 </details>
 
 ### Groups and DataSets
