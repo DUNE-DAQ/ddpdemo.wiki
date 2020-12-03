@@ -192,10 +192,10 @@ TBD
 
 ### Incorporating Time Slices into these proposals
 
-I suspect that we will not need to support time-slice-based readout of the data in the initial version of the ReadoutApp.  However, it would be ideal if the data structures and HDF5 structure that we create for handling TriggerRecords could also handle TimeSlices.
+I suspect that we will not need to support time-slice-based readout of the data in the initial version of the ReadoutApp.  However, it would be ideal if the data structures and HDF5 structure that we create for handling TriggerRecords could also handle TimeSlices.  To get a start on that, I would propose that any TriggerRecord Number field that we have mentioned here be populated with the timestamp of the start of the TimeSlice window, when the data fragment contains a time slice instead of a trigger record.
 
 <details><summary>Ramifications on dunedaq::Fragment</summary>
-None?
+Ideally, we will be able to define header fields that support both types of readout.  However, the "record type" field that is listed as a candidate for the dunedaq::Fragment header might be one way to indicate TriggerRecord vs. TimeSlice.
 </details>
 
 <details><summary>Ramifications on the data-writing module</summary>
@@ -261,5 +261,5 @@ To get input from a readout module developer, I talked with Roland.  Based on th
 
 ## Possible re-use of pieces of artdaq::Fragment
 
-As we've recognized previously, there are elements of the existing artdaq::Fragment class (and its helper classes) that match well with what we need for dunedaq::Fragment.  As such, we should investigate what pieces we can/should reuse.
+As we've discussed previously, there are elements of the existing artdaq::Fragment class (and its helper classes) that match well with what we need for dunedaq::Fragment.  As such, we should investigate what pieces we can/should reuse.
 I propose that this be one of our first topics of investigation.
