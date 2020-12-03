@@ -9,7 +9,7 @@ Inside the ReadoutApp, one or more Readout DAQModules will take care of reading 
 The contents of an individual Fragment can, and likely will, vary depending on the type of detector and/or electronics that is being read out, and the configuration of the firmware and software that does that readout.  However, independent of what is inside a Fragment, the ReadoutApp will treat each one as an atomic unit that should be kept intact, and it will provide easy access to each of those Fragments downstream.  In practical terms, someone looking at the data that has been written by the ReadoutApp will be able to access the data at the granularity of Fragments.  The ReadoutApp will not enforce any higher-level grouping (which might make granular access harder), nor will it split up Fragments into smaller pieces.
 
 Todo:  add my simple picture.
-![SimpleReadoutAppDiagram](https://user-images.githubusercontent.com/36311946/101044281-c8edad80-3544-11eb-9877-3d0b6a08d605.png)
+![SimpleReadoutAppDiagram](https://user-images.githubusercontent.com/36311946/101045948-47971a80-3546-11eb-86b9-af90b9056d9b.png)
 
 # Output files
 
