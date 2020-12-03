@@ -101,7 +101,7 @@ For the layout of the data within the file, we propose the following model:
 * the contents of the DataSets will be the full contents of whatever Fragments are produced by the DAQ system.  If we choose to package the raw data that is read out of the electronics as a dunedaq::Fragment that has useful information in its header, then we will store the full dunedaq::Fragment contents in the HDF5 DataSets.
 * the HDF5 data type that is used for storing data in DataSets will be "byte"  ??
 
-Two examples of the layout of Group and DataSet names are the following:
+Two examples of this layout of Groups and DataSets, using different patterns for the names, are the following:
 ```
 /TriggerRecord00001                     /00001
   /FELIX                                  /TPC
@@ -165,7 +165,7 @@ Here are some possibilities for the Group and DataSet Attributes:
    * none?
 1. for the Fragment DataSets:
    * NB: we expect that all of these will be available within the DataSet contents (dunedaq::Fragment header).  However, it may be useful to have them accessible as Attributes.
-   * data size (in bytes?)
+   * data size in bytes
    * TriggerRecord Number
    * TriggerRecord timestamp
    * requested time window start
