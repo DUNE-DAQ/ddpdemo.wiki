@@ -75,16 +75,16 @@ We plan to write the data in HDF5 format, and we will describe here the details 
 We propose to have the following File Attributes in each HDF5 file.  Some of these are motivated by the need to produce a "BareBonesFileCatalogueMetadataFile" that is used by the File Transfer System to initially catalogue each raw data file as part of transferring it to offline storage.
 * _dunedaq HDF attributes_ version number (this allows us to track changes made to Attributes at any level in these files)
 * _group and dataset_ version number (this allows us to evolve and/or support different layouts of Groups and DataSets in these files)
-* Run Number (for FileCatalogMetadata)
-* number of Trigger Records in the file (for FileCatalogMetadata)
-* list of the Trigger Record numbers contained in this file (for FileCatalogMetadata)
-* the first Trigger Record number in the file (for FileCatalogMetadata)
-* the last Trigger Record number in the file (for FileCatalogMetadata)
-* the list of detector components included in the run (for FileCatalogMetadata; we'll need to work out how to represent this)
+* Run Number (for BareBonesFileCatalogueMetadataFile)
+* number of TriggerRecords in the file (for BareBonesFileCatalogueMetadataFile)
+* list of the TriggerRecord numbers contained in this file (for BareBonesFileCatalogueMetadataFile)
+* the first TriggerRecord number in the file (for BareBonesFileCatalogueMetadataFile)
+* the last TriggerRecord number in the file (for BareBonesFileCatalogueMetadataFile)
+* the list of detector components included in the run (for BareBonesFileCatalogueMetadataFile; we'll need to work out how to represent this)
 
-<details><summary>Comments on these, and other, File Attributes</summary>
+<details><summary>Comments on these and other possible File Attributes</summary>
 
-Some of these are not strictly needed to interpret the data in the file.  
+Some of the Attributes listed above are not strictly needed to interpret the data in the file.  In particular:
 
 * In principle, the Run Number could be determined from the name of the file, but it might be risky to count on the filename for that.  
    * If/when there could be TriggerRecords from more than one run in a single file, we will need a way to represent that.
@@ -96,11 +96,11 @@ There were several other fields that we typically stored in the BareBonesFileCat
 ### Groups and DataSets
 
 For the layout of the data within the file, we propose the following model:
-* top-level Groups for each Trigger Record, with the Group name including the Trigger Record Number
+* top-level Groups for each TriggerRecord, with the Group name including the TriggerRecord Number
 * within each TR Group, Groups that identify the detector type, e.g. "FELIX" or "TPC"
-* within each detector type Group, DataSets that contain the individual data fragments.  These DataSets will have names that somehow include the subset of the detector that the data was acquired from (e.g. link number). 
+* within each detector type Group, DataSets that contain the individual data fragments.  These DataSets will have names that somehow include the subset of the detector that the data was acquired from (e.g. Link Number). 
 * the contents of the DataSets will be the full contents of whatever Fragments are produced by the DAQ system.  If we choose to package the raw data that is read out of the electronics as a dunedaq::Fragment that has useful information in its header, then we will store the full dunedaq::Fragment contents in the HDF5 DataSets.
-* the HDF5 data type that is used for storing data in DataSets will be "byte"  ??
+* I propose that the HDF5 data type that will be used for storing data in DataSets will be byte-based.  We can certainly consider alternatives, but I don't know that anyone has done investigations that show that one data type is better than another.  
 
 Two examples of this layout of Groups and DataSets, using different patterns for the names, are the following:
 ```
@@ -119,12 +119,12 @@ Two examples of this layout of Groups and DataSets, using different patterns for
 
 ***
 
-1. We need to work out whether the names of the top-level Groups include a prefix string (e.g. "TriggerRecord") and whether the Trigger Record Number is zero-padded.  It would be simplest to start with neither of those.  If we do that, we should keep in mind that a request for them may come at a later time.  Possible options include:
-   * "1" (bare Trigger Record Number)
-   * "00001" (zero-padded Trigger Record Number)
-   * "TriggerRecord1" (Trigger Record Number with prefix)
-   * "TriggerRecord0001" (zero-padded Trigger Record Number with prefix)
-1. There is a similar question for the DataSet names (e.g. "Link00"), but there is also a larger question of how to best identify the data fragments.  Should these simply be identified by link number, or should it use a more forward-looking approach such as including an APA number or some other geographic identifier.  Some possibilities:
+1. We need to work out whether the names of the top-level Groups include a prefix string (e.g. "TriggerRecord") and whether the TriggerRecord Number is zero-padded.  It would be simplest to start with neither of those.  If we do that, we should keep in mind that a request for them may come at a later time.  Possible options include:
+   * "1" (bare TriggerRecord Number)
+   * "00001" (zero-padded TriggerRecord Number)
+   * "TriggerRecord1" (TriggerRecord Number with prefix)
+   * "TriggerRecord0001" (zero-padded TriggerRecord Number with prefix)
+1. There is a similar question for the DataSet names (e.g. "Link00"), but there is also a larger question of how to best identify the data fragments.  Should these simply be identified by Link Number, or should it use a more forward-looking approach such as including an APA number or some other geographic identifier.  Some possibilities:
    * "1" (a bare indentifier, which could possibly be interpreted differently for different Detector Types)
    * "0001" (zero-padded bare identifier)
    * "Link0001" (a descriptive prefix plus an numeric identifier [zero-padded or not])
@@ -150,7 +150,7 @@ None?
 TBD
 </details>
 
-Here are some possibilities for the Group and DataSet Attributes:
+Here are some possibilities for Group and DataSet Attributes:
 
 1. for the top-level, TriggerRecord Groups:
    * Run Number (this may be redundant, but it might also be forward-looking to a time when TRs from multiple runs can be stored in a single file)
@@ -175,7 +175,7 @@ Here are some possibilities for the Group and DataSet Attributes:
    * requested time window end
    * actual time window start
    * actual time window end
-   * Link number or other geographic identifier
+   * Link Number or other geographic identifier
    * checksum?
 
 <details><summary>Configuration parameters that may be needed</summary>
@@ -191,6 +191,8 @@ TBD
 </details>
 
 ### Incorporating Time Slices into these proposals
+
+I suspect that we will not need to support time-slice-based readout of the data in the initial version of the ReadoutApp.  However, it would be ideal if the data structures and HDF5 structure that we create for handling TriggerRecords could also handle TimeSlices.
 
 <details><summary>Ramifications on dunedaq::Fragment</summary>
 None?
