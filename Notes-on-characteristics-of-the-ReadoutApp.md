@@ -204,6 +204,20 @@ As mentioned above, data Fragments will be passed from a Readout DAQModule to th
 ## dunedaq::Fragment header fields
 
 Ideas so far:
+* size
+* _dunedaq::Fragment header_ version
+* TriggerRecord Number
+* TriggerRecord timestamp
+* requested time window start [timestamp]
+* requested time window end [timestamp]
+* actual time window start [timestamp]
+* actual time window end [timestamp]
+* field(s) that indicate which type of detector, and which part of that detector, this fragment came from
+* checksum?
+* flags for completeness and validity?
+* an integer field that helps with the tracking of fragments within the DAQ (fragment ID)?
+
+I expect that efficient ways of represent detector types, and locations within them, should be one of our initial investigations.
 
 ## dunedaq::Fragment optional, detector-specific header fields
 
@@ -241,3 +255,6 @@ To get input from a readout module developer, I talked with Roland.  Based on th
    * resize?
 
 ## Possible re-use of pieces of artdaq::Fragment
+
+As we've recognized previously, there are elements of the existing artdaq::Fragment class (and its helper classes) that match well with what we need for dunedaq::Fragment.  As such, we should investigate what pieces we can/should reuse.
+I propose that this be one of our first topics of investigation.
