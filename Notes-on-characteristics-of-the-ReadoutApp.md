@@ -209,9 +209,9 @@ Ideas so far:
 
 In the Fragment class that was provided in _artdaq_ (artdaq::Fragment), there was support for adding fragment-type-specific additional header information.  In the code, this block was called the fragment "metadata" (e.g. there was a method named `getMetadata()`).  Here is a crude diagram that shows what the layout in memory of an artdaq::Fragment with "metatadata" would look like:
 
-* <artdaq::Fragment header><artdaq::Fragment "metadata"><the data that was read out of the electronics>
+*` <artdaq::Fragment header><artdaq::Fragment "metadata"><the data that was read out of the electronics>`
 
-We should talk about whether we want to support this type of functionality in dunedaq::Fragment, and if we decide that we do want it, I would strongly recommend a different name than "metadata".  This term is quite overloaded, and I'm sure that we can come up with a better name.  "Software-provided fragment-type-specific header information" and "Software-provided detector-specific header information" are much too wordy, but one of them might be a reasonable description of this header information.
+We should talk about whether we want to support this type of functionality in dunedaq::Fragment, and if we decide that we do want it, I would strongly recommend a different name than "metadata".  This term is quite overloaded, and I'm sure that we can come up with a better name.  "Software-provided fragment-type-specific header information" and "Software-provided detector-specific header information" are much too wordy, but one of them might be a reasonable description of this header information that will be useful in the interpretation of the raw electronics data, but will not be needed or typically seen by Dataflow applications.
 
 ## dunedaq::Fragment class interface
 
