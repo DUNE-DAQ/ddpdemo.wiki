@@ -1,8 +1,8 @@
-03-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide to test environments like the ColdBox at CERN and ICEBERG at Fermilab.
+03-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide for test environments like the ColdBox at CERN and ICEBERG at Fermilab.
 
 # Expectations
 
-We expect that the initial ReadoutApp will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.  The data from a single TriggerRecord will be contained within a single raw data file, but over the course of a run, the data may be written to multiple files in order to keep the size of each individual file within a reasonable limit.
+We expect that the initial ReadoutApp will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.  The data from a single TriggerRecord will be contained within a single raw data file, but over the course of a run, the stream of TriggerRecords may be written to multiple files in order to keep the size of each individual file within a reasonable limit.
 
 Inside the ReadoutApp, one or more Readout DAQModules will take care of reading out the electronics, internally triggering, and packaging the data into appropriate structures.  The last-stage Readout module will pass units of data which we will call Fragments to a data-writing DAQModule within the same process, and the data-writing module will store the Fragments on disk.  This is illustrated in this simple diagram:
 
@@ -199,12 +199,24 @@ TBD
 
 # Inter-module communication
 
-As mentioned above, data Fragments will be passed from a Readout DAQModule to the data-writing DAQModule in a structure that we are currently calling `dunedaq::Fragment`.  Our proposal is that the dunedaq::Fragment be represented as a C++ class that is contained in a repository (and library) that is dedicated to data structures that are managed by the DAQ.  This repo/library should contain whatever helper classes are needed for the dunedaq::Fragment, but it should not include Overlay classes (aka unpacker routines) that are used to interpret the data that is produced by detector electronics.
+As mentioned above, data Fragments will be passed from a Readout DAQModule to the data-writing DAQModule in a structure that we are currently calling `dunedaq::Fragment` (a different name is certainly possible).  Our proposal is that the dunedaq::Fragment be represented as a C++ class that is contained in a repository (and library) that is dedicated to data structures that are managed by the DAQ.  This repo/library should contain whatever helper classes are needed for the dunedaq::Fragment, but it should not include Overlay classes (aka unpacker routines) that are used to interpret the data that is produced by detector electronics.
 
 ## dunedaq::Fragment header fields
 
-## dunedaq::Fragment optional, user-defined header fields
+Ideas so far:
+
+## dunedaq::Fragment optional, detector-specific header fields
+
+In the Fragment class that was provided in _artdaq_ (artdaq::Fragment), there was support for adding fragment-type-specific additional header information.  In the code, this block was called the fragment "metadata" (e.g. there was a method named `getMetadata()`).  Here is a crude diagram that shows what the layout in memory of an artdaq::Fragment with "metatadata" would look like:
+
+* <artdaq::Fragment header><artdaq::Fragment "metadata"><the data that was read out of the electronics>
+
+We should talk about whether we want to support this type of functionality in dunedaq::Fragment, and if we decide that we do want it, I would strongly recommend a different name than "metadata".  This term is quite overloaded, and I'm sure that we can come up with a better name.  "Software-provided fragment-type-specific header information" and "Software-provided detector-specific header information" are much too wordy, but one of them might be a reasonable description of this header information.
 
 ## dunedaq::Fragment class interface
+
+Based on some initial discussion with Roland, I propose the following:
+
+* 
 
 ## Possible re-use of pieces of artdaq::Fragment
