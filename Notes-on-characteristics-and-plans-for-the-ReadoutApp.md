@@ -36,21 +36,21 @@ where
 *** 
 </details>
 
+<details><summary>Questions about this part</summary>
+
+1. How will the data-writing DAQModule get the Run Number that it will use in the filename?  Presumably from the `Start` command that is receives.
+1. Should we provide a mechanism to prevent the over-writing of files if the same Run Number is used for two different runs?
+
+</details>
+
 <details><summary>Configuration parameters that I've mentioned so far</summary>
 
 * directory where raw data files will be written
 * filename overall prefix
-* number of _Run Number_ digits in the filename
-* prefix for the _File Index_ substring in the filename
+* number of Run Number digits in the filename
+* prefix for the File Index substring in the filename
 * number of File Index digits in the filename
 * maximum file size
-
-</details>
-
-<details><summary>Questions about this part</summary>
-
-1. How will the data-writing DAQModule get the Run Number that it will use in the filename?  Presumably from the `Start` command that is receives.
-1. Should we provide a mechanism to prevent over-writing of files if the same Run Number is used for two different runs?
 
 </details>
 
@@ -59,11 +59,15 @@ None?
 </details>
 
 <details><summary>Ramifications on the data-writing module</summary>
-In our `write()` methods, we will need to take into account the maximum file size so that we close one file and open another, when that is needed.  We will need to keep track of the File Index as part of this.
+
+We will need to add the confiugure-ability of filenames, if what is proposed here is accepted.
 
 I suspect that we will need to add the Run Number to the StorageKey.
 
+In our `write()` methods, we will need to take into account the maximum file size so that we close one file and open another, when that is needed.  We will need to keep track of the File Index as part of this.
+
 In our `read()` methods, we will need to do some amount of searching for a requested TriggerRecord, if there is more than one raw data file for the requested Run Number.
+
 </details>
 
 ## Raw data file contents
@@ -72,29 +76,29 @@ We plan to write the data in HDF5 format, and we will describe here the details 
 
 ### File Attributes
 
-We propose to have the following File Attributes in each HDF5 file.  Some of these are motivated by the need to produce a "BareBonesFileCatalogueMetadataFile" that is used by the File Transfer System to initially catalogue each raw data file as part of transferring it to offline storage.
+I propose to have the following File Attributes in each HDF5 file.  Some of these are motivated by the need to produce a "BareBonesFileCatalogueMetadataFile" that is used by the File Transfer System to initially catalogue each raw data file as part of transferring it to offline storage.
 * _dunedaq HDF attributes_ version number (this allows us to track changes made to Attributes at any level in these files)
-* _group and dataset_ version number (this allows us to evolve and/or support different layouts of Groups and DataSets in these files)
+* _group and dataset_ version number (this allows us to evolve and/or support different layouts of Groups and DataSets in these files; see the next section for the initial proposed layout)
 * Run Number (for BareBonesFileCatalogueMetadataFile)
 * number of TriggerRecords in the file (for BareBonesFileCatalogueMetadataFile)
 * list of the TriggerRecord numbers contained in this file (for BareBonesFileCatalogueMetadataFile)
 * the first TriggerRecord number in the file (for BareBonesFileCatalogueMetadataFile)
 * the last TriggerRecord number in the file (for BareBonesFileCatalogueMetadataFile)
-* the list of detector components included in the run (for BareBonesFileCatalogueMetadataFile; we'll need to work out how to represent this)
+* the list of detector components included in the run (for BareBonesFileCatalogueMetadataFile; we'll need to work out how to provide this information to the data-writing module and how to represent it in this Attribute)
 
 <details><summary>Comments on these and other possible File Attributes</summary>
 
-Some of the Attributes listed above are not strictly needed to interpret the data in the file.  In particular:
+Some of the Attributes listed above are not strictly needed to interpret the data in the file.  For example:
 
 * In principle, the Run Number could be determined from the name of the file, but it might be risky to count on the filename for that.  
    * If/when there could be TriggerRecords from more than one run in a single file, we will need a way to represent that.
 * The number of TriggerRecords could be determined with an HDF5 library function call.  We will need to understand whether it is easier or faster to have an Attribute that contains the number of TRs.
 
-There were several other fields that we typically stored in the BareBonesFileCatalogueMetadataFiles that we provided to the File Transfer System at protoDUNE Single Phase.  These included the name of the DAQ configuration that was used in the run, the run type (e.g. "test"), and a "data tier" (e.g. "raw").  Some of these might be able to be populated when each BareBonesFileCatalogueMetadataFile is created, but some of them may need to come from the DAQ.  For the latter, we will need to think about how such information might be provided.
+There were several other fields that we typically stored in the BareBonesFileCatalogueMetadataFiles that we provided to the File Transfer System at protoDUNE Single Phase.  These included the name of the DAQ configuration that was used in the run, the run type (e.g. "test"), and a "data tier" (e.g. "raw").  Some of these might be able to be populated with constant strings when each BareBonesFileCatalogueMetadataFile is created, but some of them may need to come from the DAQ.  For the latter, we will need to think about how such information might be provided.
 </details>
 
 <details><summary>Configuration parameters that may be needed</summary>
-TBD
+None additional?
 </details>
 
 <details><summary>Ramifications on dunedaq::Fragment</summary>
@@ -102,17 +106,17 @@ None?
 </details>
 
 <details><summary>Ramifications on the data-writing module</summary>
-TBD
+We will need to add code to determine the values for these attributes and then add them to all of the files that we create.
 </details>
 
 ### Groups and DataSets
 
-For the layout of the data within the file, we propose the following model:
+For the layout of the data within the file, I propose the following model:
 * top-level Groups for each TriggerRecord, with the Group name including the TriggerRecord Number
 * within each TR Group, Groups that identify the detector type, e.g. "FELIX" or "TPC"
 * within each detector type Group, DataSets that contain the individual data fragments.  These DataSets will have names that somehow include the subset of the detector that the data was acquired from (e.g. Link Number). 
 * the contents of the DataSets will be the full contents of whatever Fragments are produced by the DAQ system.  If we choose to package the raw data that is read out of the electronics as a dunedaq::Fragment that has useful information in its header, then we will store the full dunedaq::Fragment contents in the HDF5 DataSets.
-* I propose that the HDF5 data type that will be used for storing data in DataSets will be byte-based.  We can certainly consider alternatives, but I don't know that anyone has done investigations that show that one data type is better than another.  
+* I propose that the HDF5 data type that will be used for storing data in DataSets will be byte-based (e.g. `char` or `int8_t`).  We can certainly consider alternatives, but I don't know that anyone has done investigations that show that one data type is better than another.  
 
 Two examples of this layout of Groups and DataSets, using different patterns for the names, are the following:
 ```
@@ -151,15 +155,16 @@ Two examples of this layout of Groups and DataSets, using different patterns for
 </details>
 
 <details><summary>Configuration parameters that may be needed</summary>
-TBD
+* the data-writing module will need to be told the layout structure to use when storing the data in the HDF5 file
+* depending on the naming convention that is chosen, parameters may be needed to specify Group or DataSet names and the number of digits to be included in the names
 </details>
 
 <details><summary>Ramifications on dunedaq::Fragment</summary>
-None?
+The TriggerRecord Number, the Detector Type, and whatever geographic location information is used for the DataSet names must be available.
 </details>
 
 <details><summary>Ramifications on the data-writing module</summary>
-TBD
+...coming soon...
 </details>
 
 Here are some possibilities for Group and DataSet Attributes:
@@ -191,15 +196,15 @@ Here are some possibilities for Group and DataSet Attributes:
    * checksum?
 
 <details><summary>Configuration parameters that may be needed</summary>
-TBD
-</details>
-
-<details><summary>Ramifications on dunedaq::Fragment</summary>
 None?
 </details>
 
+<details><summary>Ramifications on dunedaq::Fragment</summary>
+All of these fields need to be available.
+</details>
+
 <details><summary>Ramifications on the data-writing module</summary>
-TBD
+The Attributes need to be created.  Beyond that?
 </details>
 
 ### Incorporating Time Slices into these proposals
