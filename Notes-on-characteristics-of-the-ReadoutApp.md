@@ -207,11 +207,13 @@ Ideas so far:
 
 ## dunedaq::Fragment optional, detector-specific header fields
 
-In the Fragment class that was provided in _artdaq_ (artdaq::Fragment), there was support for including fragment-type-specific additional header information.  This block was called the fragment "metadata", and it was stored in memory between the artdaq::Fragment header and the raw data that was read out of the electronics, as shown here:
+In the Fragment class that was provided in _artdaq_ (artdaq::Fragment), there was support for including fragment-type-specific additional header information.  This block was called the "fragment metadata", and it was stored in memory between the artdaq::Fragment header and the raw data that was read out of the electronics, as shown here:
 
 *` <artdaq::Fragment header><artdaq::Fragment "metadata"><the data blob that was read out of the electronics>`
 
-The purpose of this fragment "metadata" was to allow detector-electronics-specific readout software to add header fields to the raw data blob that would help identify it and decode it in later processing.  This fragment "metadata" was **not** seen by the _artdaq_ data-movement code.
+The purpose of this fragment "metadata" was to allow detector-electronics-specific readout software to add header fields to the raw data blob that would help identify it and decode it in later processing.  This "fragment metadata" was **not** seen by the _artdaq_ data-movement code.
+
+When the initial versions of _artdaq_ were being developed, some of its users felt that it would be convenient to have support for this software-provided detector-specific header information included in artdaq::Fragment.  But, of course, that is not strictly necessary.  The readout software for each type of detector could prepend additional header information to the raw electronics data without artdaq::Fragment or dunedaq::Fragment knowing about it.
 
 We should talk about whether we want to support this type of functionality in dunedaq::Fragment, and if we decide that we do want it, I would strongly recommend a different name than "metadata".  This term is quite overloaded, and I'm sure that we can come up with a better name.  "Software-provided fragment-type-specific header information" or "Software-provided detector-specific header information" are much too wordy, but one of them might be a reasonable description of this header information.
 
@@ -219,8 +221,17 @@ If we decide to support this layer of header information, we should agree that i
 
 ## dunedaq::Fragment class interface
 
-Based on some initial discussion with Roland, I propose the following:
+It is obvious that within the ReadoutApp, the two sets of developers who will make use of a dunedaq::Fragment class will be readout module developer(s) and data-writing module developer(s).  
 
-* 
+From the perspective of the data-writing module, I believe that there is just a small amount of feedback for the interface of the dunedaq::Fragment class.  The data-writing code will need to know the starting location of the fragment in memory, and it will need to know the size of the fragment.  I believe that this translates into a request for two methods:
+* get fragment start address
+* get fragment size (in bytes, presumably)
+
+To get input from a readout module developer, I talked with Roland.  Based on that, I propose the following:
+
+* Constructors:
+  * dunedaq::Fragment(void* buffer, size_t size); // copies content into underlying buffer from void* memory location, size bytes.)
+  * dunedaq::Fragment(size_t size=0); // creates underlying user payload buffer with size_t 0 bytes, or if specified, with "number_of_bytes_to_reserver_for_payload", as you mentioned.
+  * dunedaq::Fragment(dunedaq::Fragment&& frag) // move constructor for forwarding
 
 ## Possible re-use of pieces of artdaq::Fragment
