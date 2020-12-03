@@ -1,4 +1,4 @@
-03-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide for test environments like the ColdBox at CERN and ICEBERG at Fermilab, and to provide input for initial discussions about how we will implement the code that will provide the desired characteristics.
+03-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide for test environments like the ColdBox at CERN and ICEBERG at Fermilab, and to provide information for initial discussions about how we will implement the code that will provide the desired characteristics.
 
 # Expectations
 
@@ -91,6 +91,18 @@ Some of the Attributes listed above are not strictly needed to interpret the dat
 * The number of TriggerRecords could be determined with an HDF5 library function call.  We will need to understand whether it is easier or faster to have an Attribute that contains the number of TRs.
 
 There were several other fields that we typically stored in the BareBonesFileCatalogueMetadataFiles that we provided to the File Transfer System at protoDUNE Single Phase.  These included the name of the DAQ configuration that was used in the run, the run type (e.g. "test"), and a "data tier" (e.g. "raw").  Some of these might be able to be populated when each BareBonesFileCatalogueMetadataFile is created, but some of them may need to come from the DAQ.  For the latter, we will need to think about how such information might be provided.
+</details>
+
+<details><summary>Configuration parameters that may be needed</summary>
+TBD
+</details>
+
+<details><summary>Ramifications on dunedaq::Fragment</summary>
+None?
+</details>
+
+<details><summary>Ramifications on the data-writing module</summary>
+TBD
 </details>
 
 ### Groups and DataSets
