@@ -1,14 +1,14 @@
-03-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide for test environments like the ColdBox at CERN and ICEBERG at Fermilab, and to provide input for initial discussions about some of the ways that we will implement the code that will provide the desired characteristics.
+03-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide for test environments like the ColdBox at CERN and ICEBERG at Fermilab, and to provide input for initial discussions about how we will implement the code that will provide the desired characteristics.
 
 # Expectations
 
-We expect that the initial ReadoutApp will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.  The data from a single TriggerRecord will be contained within a single raw data file, but over the course of a run, the stream of TriggerRecords may be written to multiple files in order to keep the size of each individual file within a reasonable limit.
+We expect that the initial ReadoutApp will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write the data into HDF5 files on disk.  The data from a single TriggerRecord will be contained within a single raw data file, but over the course of a run, the stream of TriggerRecords may be written to multiple files in order to keep the size of each individual file within a reasonable limit.
 
 Inside the ReadoutApp, one or more Readout DAQModules will take care of reading out the electronics, internally triggering, and packaging the data into appropriate structures.  The last-stage Readout module will pass units of data which we will call Fragments to a data-writing DAQModule within the same process, and the data-writing module will store the Fragments on disk.  This is illustrated in this simple diagram:
 
 ![SimpleReadoutAppDiagram](https://user-images.githubusercontent.com/36311946/101045948-47971a80-3546-11eb-86b9-af90b9056d9b.png)
 
-The contents of an individual Fragment can, and likely will, vary depending on the type of detector and/or electronics that is being read out, and the configuration of the firmware and software that does that readout.  However, independent of what is inside a Fragment, the ReadoutApp will treat each one as an atomic unit that should be kept intact, and it will provide easy access to each of those Fragments downstream.  In practical terms, someone looking at the data that has been written by the ReadoutApp will be able to access the data at the granularity of Fragments.  The ReadoutApp will not enforce any higher-level grouping (which might make granular access harder), nor will it split up Fragments into smaller pieces.
+The contents of an individual Fragment can, and likely will, vary depending on the type of detector and/or electronics that is being read out and the configuration of the firmware and software that does that readout.  However, independent of what is inside a Fragment, the data-writing module will treat each one as an atomic unit that should be kept intact, and it will package the data in a way that seeks to provide easy access to each of those Fragments downstream.  In practical terms, someone looking at the data that has been written by the ReadoutApp will be able to access the data at the granularity of Fragments.  The ReadoutApp will not enforce any higher-level grouping (which might make granular access harder), nor will it split up Fragments into smaller pieces.
 
 # Output files
 
@@ -16,7 +16,7 @@ Let's start by describing what we want to see at the output of the ReadoutApp, t
 
 ## Raw data file names and locations
 
-Let's say that files will be written to a configurable directory with some amount of configure-ability to the filenames.  We expect that there will be well-defined data-taking runs at these teststands, each with a unique run number, and we don't expect that there will be subruns assigned to the data.  We'll say that the data from each TriggerRecord ("event") should be written to a single file.  Files should have a configurable maximum size, and when that size is reached, the data-writing module will switch to a new file.  Subsequent files for the same run will be identified by an incrementing integer that we will refer to as the "file index".  We will initially only support one data-writing module per run, so we won't have to separately identify files from different Data Loggers.  In the unlikely(?) event that one TriggerRecord is larger than the configured max file size, we will still write that single TR to a single file (we will not commit to splitting individual TRs across files at this point in time).  We plan to write the data in HDF5 format, so we will use a filename extension of ".hdf5".
+Let's say that files will be written to a configurable directory with some amount of configure-ability to the filenames.  We expect that there will be well-defined data-taking runs at these teststands, each with a unique Run Number, and we don't expect that there will be subruns assigned to the data.  We'll say that the data from each TriggerRecord ("event") should be written to a single file.  Files should have a configurable maximum size, and when that size is reached, the data-writing module will switch to a new file.  Subsequent files for the same run will be identified by an incrementing integer that we will refer to as the "File Index".  We will initially only support one data-writing module per ReadoutApp, so we won't have to separately identify files from different Data Loggers.  In the unlikely(?) event that one TriggerRecord is larger than the configured max file size, we will still write that single TR to a single file. (That is, we will not commit to splitting individual TRs across files at this point in time.)  We plan to write the data in HDF5 format, so we will use a filename extension of ".hdf5".
 
 Let's say that filenames will have the form of `<configurable-prefix>_run<zero-padded-run-number>_<configurable-file-index-prefix><zero-padded-file-index-number>.hdf5`.
 * example: coldbox_run00023_index0013.hdf5
@@ -30,8 +30,8 @@ Raw data filenames at protoDUNE Single Phase had the following form:
 
 where 
 * the "np04_raw" prefix was agreed-upon by offline and online folks
-* the "run" prefix to the run number was agreed-upon with the offline, and the zero-padding of the run number to 6 digits was also agreed-upon
-* the "0023" was the 4-digit file index number.  (File indices were needed since a given Data Logger would close one file and open another in a single run when the original file reached a specified maximum file size.)
+* the "run" prefix to the Run Number was agreed-upon with the offline, and the zero-padding of the Run Number to 6 digits was also agreed-upon
+* the "0023" was the 4-digit File Index number.  (File indices were needed since a given Data Logger would close one file and open another in a single run when the original file reached a specified maximum file size.)
 * the "dl4" substring indicated which Data Logger wrote the file.  The "dl" prefix was a constant string, and the associated number varied from 1 to 16.
 *** 
 </details>
@@ -40,16 +40,17 @@ where
 
 * directory where raw data files will be written
 * filename overall prefix
-* number of _run number_ digits in the filename
-* prefix for the _file index_ substring in the filename
-* number of file index digits in the filename
+* number of _Run Number_ digits in the filename
+* prefix for the _File Index_ substring in the filename
+* number of File Index digits in the filename
 * maximum file size
 
 </details>
 
 <details><summary>Questions about this part</summary>
 
-1. How will the data-writing DAQModule get the run number that it will use in the filename?  Presumably from the `Start` command that is receives.
+1. How will the data-writing DAQModule get the Run Number that it will use in the filename?  Presumably from the `Start` command that is receives.
+1. Should we provide a mechanism to prevent over-writing of files if the same Run Number is used for two different runs?
 
 </details>
 
@@ -58,11 +59,11 @@ None?
 </details>
 
 <details><summary>Ramifications on the data-writing module</summary>
-In our `write()` methods, we will need to take into account the maximum file size so that we close one file and open another, when that is needed.  We will need to keep track of the file index as part of this.
+In our `write()` methods, we will need to take into account the maximum file size so that we close one file and open another, when that is needed.  We will need to keep track of the File Index as part of this.
 
-I suspect that we will need to add the run number to the StorageKey.
+I suspect that we will need to add the Run Number to the StorageKey.
 
-In our `read()` methods, we will need to do some amount of searching for a requested TriggerRecord, if there is more than one raw data file for the requested run number.
+In our `read()` methods, we will need to do some amount of searching for a requested TriggerRecord, if there is more than one raw data file for the requested Run Number.
 </details>
 
 ## Raw data file contents
@@ -74,7 +75,7 @@ We plan to write the data in HDF5 format, and we will describe here the details 
 We propose to have the following File Attributes in each HDF5 file.  Some of these are motivated by the need to produce a "BareBonesFileCatalogueMetadataFile" that is used by the File Transfer System to initially catalogue each raw data file as part of transferring it to offline storage.
 * _dunedaq HDF attributes_ version number (this allows us to track changes made to Attributes at any level in these files)
 * _group and dataset_ version number (this allows us to evolve and/or support different layouts of Groups and DataSets in these files)
-* run number (for FileCatalogMetadata)
+* Run Number (for FileCatalogMetadata)
 * number of Trigger Records in the file (for FileCatalogMetadata)
 * list of the Trigger Record numbers contained in this file (for FileCatalogMetadata)
 * the first Trigger Record number in the file (for FileCatalogMetadata)
