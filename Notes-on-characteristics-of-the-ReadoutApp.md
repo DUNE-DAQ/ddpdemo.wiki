@@ -160,6 +160,8 @@ Here are some possibilities for the Group and DataSet Attributes:
       * do we want or need these two times (start and end)?  If so, what would they mean?  The envelope of times that are represented by the data in the Fragments?  Or, do they correspond to the window that was sent to the Dataflow and Upstream DAQ subsystems to specify the data that is read out and stored in the TriggerRecord.  If this latter option is what we want, how do we obtain this information? (Maybe from the "requested" time window values from the Fragments. However, when/if we add in region-of-interest readout, it's not clear what a whole-TR time window would be.)
    * the list of expected fragments (how do we efficiently include this?)
    * the list of actual fragments present (how do we efficiently include this?)
+   * record type (we should talk about what this means)
+   * error bits?
    * [would it be helpful to have?] a datetime string that provides a human-readable copy of the TriggerRecord timestamp
 1. for the Detector Type Groups
    * none?
@@ -212,9 +214,9 @@ Ideas so far:
 * requested time window end [timestamp]
 * actual time window start [timestamp]
 * actual time window end [timestamp]
-* field(s) that indicate which type of detector, and which part of that detector, this fragment came from
+* field(s) that indicate which type of detector, and which part of that detector, this fragment came from (this could be 'fragment type' and 'link ID')
 * checksum?
-* flags for completeness and validity?
+* flags for completeness and validity?  other error bits?
 * an integer field that helps with the tracking of fragments within the DAQ (fragment ID)?
 
 I expect that efficient ways of represent detector types, and locations within them, should be one of our initial investigations.
