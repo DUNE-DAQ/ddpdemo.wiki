@@ -2,7 +2,7 @@
 
 # Expectations
 
-We expect that the initial ReadoutApp will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.  The data from a single TriggerRecord will be contained within a single raw data file, but over the course of a run, TriggerRecords will possibly be written to multiple files in order to keep the size of each individual file within a reasonable limit.
+We expect that the initial ReadoutApp will run as a single DAQProcess, it will internally trigger and produce data that is grouped into TriggerRecords, and it will write data into HDF5 files on disk.  The data from a single TriggerRecord will be contained within a single raw data file, but over the course of a run, the data may be written to multiple files in order to keep the size of each individual file within a reasonable limit.
 
 Inside the ReadoutApp, one or more Readout DAQModules will take care of reading out the electronics, internally triggering, and packaging the data into appropriate structures.  The last-stage Readout module will pass units of data which we will call Fragments to a data-writing DAQModule within the same process, and the data-writing module will store the Fragments on disk.  This is illustrated in this simple diagram:
 
@@ -101,16 +101,16 @@ For the layout of the data within the file, we propose the following model:
 * the contents of the DataSets will be the full contents of whatever Fragments are produced by the DAQ system.  If we choose to package the raw data that is read out of the electronics as a dunedaq::Fragment that has useful information in its header, then we will store the full dunedaq::Fragment contents in the HDF5 DataSets.
 * the HDF5 data type that is used for storing data in DataSets will be "byte"  ??
 
-An example of this layout would be the following:
+Two examples of the layout of Group and DataSet names are the following:
 ```
-/TriggerRecord00001
-  /FELIX
-    /Link00
-    /Link01
-/TriggerRecord00002
-  /FELIX
-    /Link00
-    /Link01
+/TriggerRecord00001                     /00001
+  /FELIX                                  /TPC
+    /Link00                                 /00
+    /Link01                                 /01
+/TriggerRecord00002                     /00002
+  /FELIX                                  /TPC
+    /Link00                                 /00
+    /Link01                                 /01
 ...
 ```
 
@@ -152,7 +152,7 @@ TBD
 Here are some possibilities for the Group and DataSet Attributes:
 
 1. for the top-level, TriggerRecord Groups:
-   * Run Number (this may be redundant, but it also might be forward-looking to a time when TRs from multiple runs can be stored in a single file)
+   * Run Number (this may be redundant, but it might also be forward-looking to a time when TRs from multiple runs can be stored in a single file)
    * TriggerRecord Number (this will be in the Group name, but it might be convenient to have it as an Attribute also)
    * TriggerRecord timestamp (this is the single timestamp that best identifies the TR; this value will presumably be in the raw data Fragment headers, but it might be useful to have it accessible from the top-level group)
    * TriggerRecord time window start
