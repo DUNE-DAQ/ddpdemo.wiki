@@ -137,17 +137,17 @@ Two examples of this layout of Groups and DataSets, using different patterns for
 
 1. We need to work out whether the names of the top-level Groups include a prefix string (e.g. "TriggerRecord") and whether the TriggerRecord Number is zero-padded.  It would be simplest to start with neither of those.  If we do that, we should keep in mind that a request for them may come at a later time.  Possible options include:
    * "1" (bare TriggerRecord Number)
-   * "00001" (zero-padded TriggerRecord Number)
+   * &#x1F499; "00001" (zero-padded TriggerRecord Number) &#x1F499;
    * "TriggerRecord1" (TriggerRecord Number with prefix)
    * "TriggerRecord0001" (zero-padded TriggerRecord Number with prefix)
 1. There is a similar question for the DataSet names (e.g. "Link00"), but there is also a larger question of how to best identify the data fragments.  Should these simply be identified by Link Number, or should it use a more forward-looking approach such as including an APA number or some other geographic identifier.  Some possibilities:
    * "1" (a bare indentifier, which could possibly be interpreted differently for different Detector Types)
-   * "0001" (zero-padded bare identifier)
+   * &#x1F499; "0001" (zero-padded bare identifier) &#x1F499;
    * "Link0001" (a descriptive prefix plus an numeric identifier [zero-padded or not])
    * "APA1/Link01"
    * "APA1.1"
    * "Fragment01"
-1. In the medium-term, we will want the Detector Type string (e.g. "FELIX") to be driven by the data.  If however, we expect to initially be only reading out one type of detector at a time, we could make that string a configuration parameter in the data-writing DAQModule.  
+1. In the medium-term, we will want the Detector Type string (e.g. "FELIX") to be driven by the data.  If however, we expect to initially be only reading out one type of detector at a time, we could make that string &#x1F499; a configuration parameter in the data-writing DAQModule. &#x1F499;
    * in order to support the data-driven Detector Type string in the medium-term, we will likely need a translation between a numeric identifier in the data and the string which should be used in the HDF5 file.
 
 ***
