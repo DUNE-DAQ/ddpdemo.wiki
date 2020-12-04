@@ -1,4 +1,6 @@
-03-Dec-2020, KAB: This page is intended to describe the desired characteristics of the first version of the ReadoutApp that we will provide for test environments like the ColdBox at CERN and ICEBERG at Fermilab, and to provide information for initial discussions about how we will implement the code that will provide the desired characteristics.
+03-Dec-2020, KAB: This page is intended to describe some of the desired characteristics of the _downstream_ part of the first version of the ReadoutApp, and to provide information that will help us make choices about the design of those downstream parts.  (We expect that the ReadoutApp will be used at test environments like the ColdBox at CERN and ICEBERG at Fermilab.)
+
+I'm hopeful that it covers most of the topics that we need to plan in the short term, but I'm sure that there will be changes as we go.
 
 # Expectations
 
