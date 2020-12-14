@@ -1,3 +1,22 @@
+14-Dec-2020, Monday, discussion of ReadoutApp DF Scope, Kurt's notes
+* We talked about the need to have methods in the `Fragment` class to allow us to fetch its overall start address and overall size:
+```
+Fragment
+ Void* getStartAddress
+ size_t getOverallSize
+ void* getPayloadAddress
+ size_t getPayloadSize
+```
+* With this, we can construct KeyedDataBlocks with calls like `KeyedDataBlock(frag.getStartAddress(), frag.getOverallSize(), …)`
+* We discussed that we will not create a KeyedDataBlock constructor that takes a Fragment as an argument, at this itme.
+* Adam comment: for configuration, we will need to add max file size
+* Adam needs to follow up with Alessandro about what goes into the "dataflow" GitHub repo.  Here are some of our expectations:
+   * DAQModules (i.e. FragmentReceiver, RequestGenerator, and DataWriter)
+   * KeyedDataBlock, StorageKey, other C++ classes that are used by the above DAQModules\
+      * we expect that these will be packaged in a library
+   * tests (interactive/system) and unit tests
+   * we also talked about mentioning what packages we expect this one to depend on:  DataFlowMessages, CommonDataFormats, HighFive, etc
+
 10-Dec-2020, Thursday (?), discussion of ReadoutApp DF Scope, Kurt's notes
 * Ask Roland about the order in which Fragments will be delivered to the FragmentReceiver.  Also, out of curiosity, ask him why he would like the Fragment constructor to accept a ist of pointers.
 * Adam: new repo; DataWritingModule changes
