@@ -8,7 +8,6 @@
 01-Dec-2020, Meeting to catch up on recent work, developments; Kurt's notes
 * Adam, Marco, Kurt
 * here are notes from the meeting
-
 ```
 Topics:
 * ddpdemo v0.3.0 (updates for dunedaq-v2.0.0 and dynamic DataStore creation)
