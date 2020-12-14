@@ -16,6 +16,7 @@ Fragment
       * we expect that these will be packaged in a library
    * tests (interactive/system) and unit tests
    * we also talked about mentioning what packages we expect this one to depend on:  DataFlowMessages, CommonDataFormats, HighFive, etc
+* We talked about the usefulness of a skeleton 'application' that would show how to start working on modules within an app that has numerous Queues.
 
 10-Dec-2020, Thursday (?), discussion of ReadoutApp DF Scope, Kurt's notes
 * Ask Roland about the order in which Fragments will be delivered to the FragmentReceiver.  Also, out of curiosity, ask him why he would like the Fragment constructor to accept a ist of pointers.
