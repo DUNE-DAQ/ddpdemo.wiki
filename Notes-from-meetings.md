@@ -1,3 +1,10 @@
+10-Dec-2020, Thursday (?), discussion of ReadoutApp DF Scope, Kurt's notes
+* Ask Roland about the order in which Fragments will be delivered to the FragmentReceiver.  Also, out of curiosity, ask him why he would like the Fragment constructor to accept a ist of pointers.
+* Adam: new repo; DataWritingModule changes
+* Kurt: take one last look at DataStoreFactory branch; will think about config of ReadoutApp/DF parts
+* Marco: FragmentReceiver
+* Carlos: RequestGenerator
+
 01-Dec-2020, Meeting to catch up on recent work, developments; Kurt's notes
 * Adam, Marco, Kurt
 * here are notes from the meeting
