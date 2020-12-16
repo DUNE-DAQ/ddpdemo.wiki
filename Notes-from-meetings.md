@@ -7,11 +7,18 @@ Notes for 17-Dec-2020 discussion (KAB):
    * &#x1F539;APA number&#x1F539; (available from fragment.get_link_ID().APA_number)
    * &#x1F539;link number&#x1F539; (available from fragment.get_link_ID().link_number)
 * Also, I believe that we will at least the following &#x1F538;configuration parameters for the DataWriter module&#x1F538;:
-   * &#x1F538;output directory&#x1F538;
-   * &#x1F538;filename prefix&#x1F538;
-   * &#x1F538;number of run number digits to include in the filename&#x1F538;
-   * &#x1F538;prefix for the file index part of the filename&#x1F538;
-   * &#x1F538;number of digits to use for the file index in the filename&#x1F538;
+   * &#x1F538;operational mode&#x1F538; (we already have this in _ddpdemo_)
+   * &#x1F538;directory where raw data files will be written&#x1F538; (we already have this in _ddpdemo_)
+   * &#x1F538;filename overall prefix&#x1F538; (we already have this in _ddpdemo_, I believe)
+   * &#x1F538;number of Run Number digits in the filename&#x1F538;
+   * &#x1F538;prefix for the File Index substring in the filename&#x1F538;
+   * &#x1F538;number of File Index digits in the filename&#x1F538;
+   * &#x1F538;maximum file size&#x1F538;
+   * &#x1F538;HDF5 Group/DataSet layout model&#x1F538; (are the Links the DataSets or are Detector Types the DataSets? At the start, we will only have one, but folks may ask for alternatives)
+   * &#x1F538;number of digits in the TriggerRecord number&#x1F538;
+   * &#x1F538;number of digits in the APA number&#x1F538;
+   * &#x1F538;number of digits in the Link number&#x1F538;
+   * do we want to allow configuration of the "APA" and "Link" prefix strings?
 
 14-Dec-2020, Monday, discussion of ReadoutApp DF Scope, Kurt's notes
 * We talked about the need to have methods in the `Fragment` class to allow us to fetch its overall start address and overall size:
