@@ -1,5 +1,5 @@
 Notes for 17-Dec-2020 discussion (KAB):
-* For reference, I'm looking at [the data structures in Eric's repo](https://github.com/eflumerf/cdf/tree/main/include/cdf), as of 16-Dec 14:30 CST...
+* For reference, I'm looking at [the data structures in Eric's repo](https://github.com/eflumerf/dataformats/tree/eflumerf/MergeCDFIntoDataFormats/include/dataformats), as of 16-Dec 14:30 CST...
 * For the DataWriter module in the MiniDAQApp, I believe that we want the following &#x1F539;StorageKey fields&#x1F539; :
    1. &#x1F539;run number&#x1F539; (which is given to the DataWriter module at the "start" transition; actually, I see that it is also in Fragment and TriggerRecord)
    1. &#x1F539;trigger number&#x1F539; (available from the TriggerRecord and Fragment objects)
