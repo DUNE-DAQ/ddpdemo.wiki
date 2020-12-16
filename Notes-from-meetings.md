@@ -24,6 +24,8 @@ Notes for 17-Dec-2020 discussion (KAB):
       1. do we want to allow configuration of the "APA" and "Link" prefix strings?
    * a comment on implementation details:  thanks to our code-generation facility, we will have structures that encapsulate these parameters.  This will make the utility methods that we create (described below) a little easier to deal with.
 * As I've mentioned before, I would like to see routines that translate between filenames and StorageKeys, and between HDF5 internals and StorageKeys, be organized in a way that is easy to maintain.  (Those routines could accept arguments of the StorageKey in question and whichever of the configuration parameter sets listed above are appropriate.)
+* To get the start address and size from a Fragment (to put in our KeyedDataBlocks), we would use the get_storage_location() and get_size() methods
+* I see that TriggerRecord has a method that returns a vector of pointers to Fragments.  So, we can iterate over those for our calls to DataStore::write().
 
 14-Dec-2020, Monday, discussion of ReadoutApp DF Scope, Kurt's notes
 * We talked about the need to have methods in the `Fragment` class to allow us to fetch its overall start address and overall size:
