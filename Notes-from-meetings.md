@@ -1,26 +1,28 @@
 Notes for 17-Dec-2020 discussion (KAB):
-* For reference, I'm looking at [the data structures in Eric's repo](https://github.com/eflumerf/cdf/tree/main/include/cdf), for now...
+* For reference, I'm looking at [the data structures in Eric's repo](https://github.com/eflumerf/cdf/tree/main/include/cdf), as of 16-Dec 14:30 CST...
 * For the DataWriter module in the MiniDAQApp, I believe that we want the following &#x1F539;StorageKey fields&#x1F539; :
-   * &#x1F539;run number&#x1F539; (which is given to the DataWriter module at the "start" transition; actually, I see that it is also in Fragment and TriggerRecord)
-   * &#x1F539;trigger number&#x1F539; (available from the TriggerRecord and Fragment objects)
-   * &#x1F539;detector type&#x1F539; (the Fragment class has a get_fragment_type() method which returns a number.  For the HDF5 file, we want to store a detector type string, so we will need a translation between the fragment type number and the detector type string.  We can hard-code this for now, and talk with Roland soon about what numbers he will populate these fragment_types with.  In any case, my sense is that we want StorageKey to contain a string detector_type.)
-   * &#x1F539;APA number&#x1F539; (available from fragment.get_link_ID().APA_number)
-   * &#x1F539;link number&#x1F539; (available from fragment.get_link_ID().link_number)
-* Also, I believe that we will want at least the following &#x1F538;configuration parameters for the DataWriter module&#x1F538; (of course, we will provide reasonable default values for all of these so users won't have to specify them unless they want to do so):
+   1. &#x1F539;run number&#x1F539; (which is given to the DataWriter module at the "start" transition; actually, I see that it is also in Fragment and TriggerRecord)
+   1. &#x1F539;trigger number&#x1F539; (available from the TriggerRecord and Fragment objects)
+   1. &#x1F539;detector type&#x1F539; (the Fragment class has a get_fragment_type() method which returns a number.  For the HDF5 file, we want to store a detector type string, so we will need a translation between the fragment type number and the detector type string.  We can hard-code this for now, and talk with Roland soon about what numbers he will populate these fragment_types with.  In any case, my sense is that we want StorageKey to contain a string detector_type.)
+   1. &#x1F539;APA number&#x1F539; (available from fragment.get_link_ID().APA_number)
+   1. &#x1F539;link number&#x1F539; (available from fragment.get_link_ID().link_number)
+* Also, I believe that we will want at least the following &#x1F538;configuration parameters for the DataWriter module&#x1F538;:
+   * (of course, we will provide reasonable default values for all of these so users won't have to specify them unless they want to do so)
    * file-related parameters
-      * &#x1F538;operational mode&#x1F538; (we already have this in _ddpdemo_)
-      * &#x1F538;directory where raw data files will be written&#x1F538; (we already have this in _ddpdemo_)
-      * &#x1F538;filename overall prefix&#x1F538; (we already have this in _ddpdemo_, I believe)
-      * &#x1F538;number of Run Number digits in the filename&#x1F538;
-      * &#x1F538;prefix for the File Index substring in the filename&#x1F538;
-      * &#x1F538;number of File Index digits in the filename&#x1F538;
-      * &#x1F538;maximum file size&#x1F538;
+      1. &#x1F538;operational mode&#x1F538; (we already have this in _ddpdemo_)
+      1. &#x1F538;directory where raw data files will be written&#x1F538; (we already have this in _ddpdemo_)
+      1. &#x1F538;filename overall prefix&#x1F538; (we already have this in _ddpdemo_, I believe)
+      1. &#x1F538;number of Run Number digits in the filename&#x1F538;
+      1. &#x1F538;prefix for the File Index substring in the filename&#x1F538;
+      1. &#x1F538;number of File Index digits in the filename&#x1F538;
+      1. &#x1F538;maximum file size&#x1F538;
    * parameters related to HDF5 internals:
-      * &#x1F538;HDF5 Group/DataSet layout model&#x1F538; (are the Links the DataSets or are Detector Types the DataSets? At the start, we will only have one, but folks may ask for alternatives)
-      * &#x1F538;number of digits in the TriggerRecord number&#x1F538;
-      * &#x1F538;number of digits in the APA number&#x1F538;
-      * &#x1F538;number of digits in the Link number&#x1F538;
-      * do we want to allow configuration of the "APA" and "Link" prefix strings?
+      1. &#x1F538;HDF5 Group/DataSet layout model&#x1F538; (for example, will the Links be the DataSets or will Detector Types be the DataSets? At the start, we will only have one model, but folks may ask for alternatives)
+      1. &#x1F538;number of digits in the TriggerRecord number&#x1F538;
+      1. &#x1F538;number of digits in the APA number&#x1F538;
+      1. &#x1F538;number of digits in the Link number&#x1F538;
+      1. do we want to allow configuration of the "APA" and "Link" prefix strings?
+   * a comment on implementation details:  thanks to our code-generation facility, we will have structures that encapsulate these parameters.  This will make the utility methods that we create (described below) a little easier to deal with.
 
 14-Dec-2020, Monday, discussion of ReadoutApp DF Scope, Kurt's notes
 * We talked about the need to have methods in the `Fragment` class to allow us to fetch its overall start address and overall size:
