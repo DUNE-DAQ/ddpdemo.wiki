@@ -23,7 +23,7 @@ Notes for 17-Dec-2020 discussion (KAB):
       1. &#x1F538;number of digits in the Link number&#x1F538;
       1. do we want to allow configuration of the "APA" and "Link" prefix strings?
    * a comment on implementation details:  thanks to our code-generation facility, we will have structures that encapsulate these parameters.  This will make the utility methods that we create (described below) a little easier to deal with.
-* As I've mentioned before, I would like to see routines that translate between filenames and StorageKeys, and between HDF5 internals and StorageKeys, be grouped together.  They could accept arguments of the StorageKey in question and whichever of the configuration parameter sets listed above are appropriate.
+* As I've mentioned before, I would like to see routines that translate between filenames and StorageKeys, and between HDF5 internals and StorageKeys, be organized in a way that is easy to maintain.  (Those routines could accept arguments of the StorageKey in question and whichever of the configuration parameter sets listed above are appropriate.)
 
 14-Dec-2020, Monday, discussion of ReadoutApp DF Scope, Kurt's notes
 * We talked about the need to have methods in the `Fragment` class to allow us to fetch its overall start address and overall size:
