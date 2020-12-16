@@ -8,7 +8,7 @@ Notes for 17-Dec-2020 discussion (KAB):
    1. &#x1F539;link number&#x1F539; (available from fragment.get_link_ID().link_number)
 * Also, I believe that we will want at least the following &#x1F538;configuration parameters for the DataWriter module&#x1F538;:
    * (of course, we will provide reasonable default values for all of these so users won't have to specify them unless they want to do so)
-   * file-related parameters
+   * file-related parameters ([reference](https://github.com/DUNE-DAQ/ddpdemo/wiki/Notes-on-characteristics-and-plans-for-the-ReadoutApp#raw-data-file-names-and-locations))
       1. &#x1F538;operational mode&#x1F538; (we already have this in _ddpdemo_)
       1. &#x1F538;directory where raw data files will be written&#x1F538; (we already have this in _ddpdemo_)
       1. &#x1F538;filename overall prefix&#x1F538; (we already have this in _ddpdemo_, I believe)
@@ -16,7 +16,7 @@ Notes for 17-Dec-2020 discussion (KAB):
       1. &#x1F538;prefix for the File Index substring in the filename&#x1F538;
       1. &#x1F538;number of File Index digits in the filename&#x1F538;
       1. &#x1F538;maximum file size&#x1F538;
-   * parameters related to HDF5 internals:
+   * parameters related to HDF5 internals ([reference](https://github.com/DUNE-DAQ/ddpdemo/wiki/Notes-on-characteristics-and-plans-for-the-ReadoutApp#groups-and-datasets))
       1. &#x1F538;HDF5 Group/DataSet layout model&#x1F538; (for example, will the Links be the DataSets or will Detector Types be the DataSets? At the start, we will only have one model, but folks may ask for alternatives)
       1. &#x1F538;number of digits in the TriggerRecord number&#x1F538;
       1. &#x1F538;number of digits in the APA number&#x1F538;
