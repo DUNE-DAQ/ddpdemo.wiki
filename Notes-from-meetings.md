@@ -1,11 +1,11 @@
 Notes for 17-Dec-2020 discussion (KAB):
 * For reference, I'm looking at [the data structures in Eric's repo](https://github.com/eflumerf/cdf/tree/main/include/cdf), for now...
-* For the DataWriter module in the MiniDAQApp, I believe that &#x1F53A;StorageKey&#x1F53A; should have the following fields:
-   * &#x1F53A;run number&#x1F53A; (which is given to the DataWriter module at the "start" transition; actually, I see that it is also in Fragment and TriggerRecord)
-   * &#x1F53A;trigger number&#x1F53A; (available from the TriggerRecord and Fragment objects)
-   * &#x1F53A;detector type&#x1F53A; (the Fragment class has a get_fragment_type() method which returns a number.  For the HDF5 file, we want to store a detector type string, so we will need a translation between the fragment type number and the detector type string.  We can hard-code this for now, and talk with Roland soon about what numbers he will populate these fragment_types with.  In any case, my sense is that we want StorageKey to contain a string detector_type.)
-   * &#x1F53A;APA number&#x1F53A; (available from fragment.get_link_ID().APA_number)
-   * &#x1F53A;link number&#x1F53A; (available from fragment.get_link_ID().link_number)
+* For the DataWriter module in the MiniDAQApp, I believe that we want the following &#x1F539;StorageKey fields&#x1F539; :
+   * &#x1F539;run number&#x1F539; (which is given to the DataWriter module at the "start" transition; actually, I see that it is also in Fragment and TriggerRecord)
+   * &#x1F539;trigger number&#x1F539; (available from the TriggerRecord and Fragment objects)
+   * &#x1F539;detector type&#x1F539; (the Fragment class has a get_fragment_type() method which returns a number.  For the HDF5 file, we want to store a detector type string, so we will need a translation between the fragment type number and the detector type string.  We can hard-code this for now, and talk with Roland soon about what numbers he will populate these fragment_types with.  In any case, my sense is that we want StorageKey to contain a string detector_type.)
+   * &#x1F539;APA number&#x1F539; (available from fragment.get_link_ID().APA_number)
+   * &#x1F539;link number&#x1F539; (available from fragment.get_link_ID().link_number)
 * Also, I believe that we will at least the following &#x1F538;configuration parameters for the DataWriter module&#x1F538;:
    * &#x1F538;output directory&#x1F538;
    * &#x1F538;filename prefix&#x1F538;
