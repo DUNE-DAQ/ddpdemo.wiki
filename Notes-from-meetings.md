@@ -1,3 +1,12 @@
+Notes for 17-Dec-2020 discussion (KAB):
+* For reference, I'm looking at [the data structures in Eric's repo](https://github.com/eflumerf/cdf/tree/main/include/cdf), for now...
+* For the DataWriter module in the MiniDAQApp, I believe that StorageKey should have the following fields:
+   * run number (which is given to the DataWriter module at the "start" transition; actually, I see that it is also in Fragment and TriggerRecord)
+   * trigger number (available from the TriggerRecord and Fragment objects)
+   * detector type (the Fragment class has a get_fragment_type() method which returns a number.  For the HDF5 file, we want to store a detector type string, so we will need a translation between the fragment type number and the detector type string.  We can hard-code this for now, and talk with Roland soon about what numbers he will populate these fragment_types with.  In any case, my sense is that we want StorageKey to contain a string detector_type.)
+   * APA number (available from fragment.get_link_ID().APA_number)
+   * link number (available from fragment.get_link_ID().link_number)
+
 14-Dec-2020, Monday, discussion of ReadoutApp DF Scope, Kurt's notes
 * We talked about the need to have methods in the `Fragment` class to allow us to fetch its overall start address and overall size:
 ```
