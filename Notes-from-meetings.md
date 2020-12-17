@@ -1,3 +1,8 @@
+1) update the skeleton in ddpdemo to use dataformats and dfmessages (switch from FakeTrigDec to TriggerDecision)
+2) populate the dfmodules repo with most of the stuff from ddpdemo
+3) verify that the minidaq-app.jsonnet in the new minidaqapp repo works
+
+
 Notes for 17-Dec-2020 discussion (KAB):
 * For reference, I'm looking at [the data structures in Eric's repo](https://github.com/eflumerf/dataformats/tree/eflumerf/MergeCDFIntoDataFormats/include/dataformats), as of 16-Dec 15:15 CST...
 * For the DataWriter module in the MiniDAQApp, I believe that we want the following &#x1F539;StorageKey fields&#x1F539; :
