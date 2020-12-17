@@ -3,7 +3,7 @@
 3) verify that the minidaq-app.jsonnet in the new minidaqapp repo works
 
 
-RequestGenerator sends TriggerDecision to FragmentReceiver before sending DataRequests to Readout Scope?
+RequestGenerator sends TriggerDecision to FragmentReceiver before sending DataRequests to Readout Scope? yes!
 
 
 Notes for 17-Dec-2020 discussion (KAB):
