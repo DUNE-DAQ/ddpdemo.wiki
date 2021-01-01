@@ -1,94 +1,81 @@
 Notes for 17-Dec-2020 (items for discussion, AAA)
 
-Discussed with Alessandro, we have a repository now
+> Discussed with Alessandro, we have a repository now
 
-Skeleton of module, preparing all the logic
+> Skeleton of module, preparing all the logic
 
-configuration max file size is READY
+> configuration max file size is READY
 
-Storage Key is READY. Thanks a lot to the wiki page 
+> Storage Key is READY. Thanks a lot to the wiki page
 
+> Shall we keep the operational modes? I think yes, we can delete it later
 
+> Giovanna a few months ago said we should not use "event". Is it still the 
 
-Shall we keep the operational modes? I think yes, we can delete it later
+> What if geoID does not exist or link number does not exist? 
+> |
+> |
+> .----> add a dummy value? Don't worry for now
 
-Giovanna a few months ago said we should not use "event". Is it still the case? 
+> Discuss adding a flag option for writing
+> write(datablock) ---> write(datablock, count) --> remove count and reimplement
 
+> What about the following:     outputDataStore_->write(TriggerRecordHeaderObject); ?? 
+> |
+> |
+> .----> add a special write method only for TriggerRecordHeaderObject ? 
 
+> HDF5 mapping proposal: group within group 
 
-What if geoID does not exist or link number does not exist? 
-|
-|
-.----> add a dummy value? Don't worry for now
+> /TriggerRecord0000001   --->  HDF5 GROUP
+>   /TriggerRecordHeader  --->  HDF5 DATASET
+>   /TPC (GeoID)          --->  HDF5 GROUP
+>     /APA###             --->  HDF5 GROUP
+>       /Link##           --->  HDF5 DATASET
+>   /PDS                  --->  HDF5 GROUP
+>     /APA###             --->  HDF5 GROUP
+>       /Link##           --->  HDF5 DATASET
 
-Discuss adding a flag option for writing
-write(datablock) ---> write(datablock, count) --> remove count and reimplement
+> OR the following one
 
+> TriggerNumber                  --->  HDF5 GROUP
+> 	TriggerRecordHeader    --->  HDF5 DATASET
+> 	DetectorType.......... --->  HDF5 GROUP
+> 		APANumber  --->  HDF5 GROUP
+> 			LinkNumber --->  HDF5 DATASET
 
-What about the following:     outputDataStore_->write(TriggerRecordHeaderObject); ?? 
-|
-|
-.----> add a special write method only for TriggerRecordHeaderObject ? 
+> How to add the trigger record Header? 
 
+> What is "prefix for the File Index substring in the filename"? And how different is it from the filename overall prefix?
 
-HDF5 mapping proposal: group within group 
+> 🔸number of Run Number digits in the filename🔸
+> 🔸number of File Index digits in the filename🔸
 
-/TriggerRecord0000001   --->  HDF5 GROUP
-  /TriggerRecordHeader  --->  HDF5 DATASET
-  /TPC (GeoID)          --->  HDF5 GROUP
-    /APA###             --->  HDF5 GROUP
-      /Link##           --->  HDF5 DATASET
-  /PDS                  --->  HDF5 GROUP
-    /APA###             --->  HDF5 GROUP
-      /Link##           --->  HDF5 DATASET
+> I AGREE WITH ALL OF THESE:
+> -- As I've mentioned before, I would like to see routines that translate between filenames and StorageKeys, and between HDF5 internals and StorageKeys, be organized in a way that is easy to maintain. (Those routines could accept arguments of the StorageKey in question and whichever of the configuration parameter sets listed above are appropriate.)
 
-OR the following one
+> -- To get the start address and size from a Fragment (to put in our KeyedDataBlocks), we would use the get_storage_location() and get_size() methods
 
-TriggerNumber                  --->  HDF5 GROUP
-	TriggerRecordHeader    --->  HDF5 DATASET
-	DetectorType.......... --->  HDF5 GROUP
-		APANumber  --->  HDF5 GROUP
-			LinkNumber --->  HDF5 DATASET
+> -- I see that TriggerRecord has a method that returns a vector of pointers to Fragments. So, we can iterate over those for our calls to DataStore::write().
 
+> Next steps:
 
-How to add the trigger record Header? 
+> -- Implement the HDF5 layout
+> -- Use the "right methods names" that Eric has implemented
+> -- Check all the HDF5 utilities and translation tools (I checked 40% of them)
+> -- 1 day to implement and 1 day to debug. I can do it 
 
-What is "prefix for the File Index substring in the filename"? And how different is it from the filename overall prefix?
+> Ask Kurt for skeleton of a module
 
-🔸number of Run Number digits in the filename🔸
-🔸number of File Index digits in the filename🔸
+> Future: fix also the unit tests for storage keys, etc.
 
-I AGREE WITH ALL OF THESE:
--- As I've mentioned before, I would like to see routines that translate between filenames and StorageKeys, and between HDF5 internals and StorageKeys, be organized in a way that is easy to maintain. (Those routines could accept arguments of the StorageKey in question and whichever of the configuration parameter sets listed above are appropriate.)
-
--- To get the start address and size from a Fragment (to put in our KeyedDataBlocks), we would use the get_storage_location() and get_size() methods
-
--- I see that TriggerRecord has a method that returns a vector of pointers to Fragments. So, we can iterate over those for our calls to DataStore::write().
-
-Next steps:
-
--- Implement the HDF5 layout
--- Use the "right methods names" that Eric has implemented
--- Check all the HDF5 utilities and translation tools (I checked 40% of them)
--- 1 day to implement and 1 day to debug. I can do it 
-
-
-Ask Kurt for skeleton of a module
-
-
-Future: fix also the unit tests for storage keys, etc.
-
-
-
-Notes for 17-Dec-2020 DDPDEMO meeting (KAB):
+Notes from 17-Dec-2020 DDPDEMO meeting (KAB):
 
 1) update the skeleton in ddpdemo to use dataformats and dfmessages (switch from FakeTrigDec to TriggerDecision)
 2) populate the dfmodules repo with most of the stuff from ddpdemo
 3) verify that the minidaq-app.jsonnet in the new minidaqapp repo works
 
-
 RequestGenerator sends TriggerDecision to FragmentReceiver before sending DataRequests to Readout Scope? yes!
-
 
 Notes for 17-Dec-2020 discussion (KAB):
 * For reference, I'm looking at [the data structures in Eric's repo](https://github.com/eflumerf/dataformats/tree/eflumerf/MergeCDFIntoDataFormats/include/dataformats), as of 16-Dec 15:15 CST...
